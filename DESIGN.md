@@ -415,6 +415,17 @@ Poopy Goose) are the template for the game's look.
   upright on both legs, neck straight up, beak in the air, a flat lid over a pale yellow eye (offended, never
   angry), about 3 m tall. In its last second awake it shows its drowsy frame (lids nearly shut, beak sunk
   level) and wobbles, then flips back to asleep. A plop falling on it asleep wakes it the same way.
+- **The pigeons (game):** The Picnic Park's flock (GAME.md section 23), plump park pigeons about 0.55 m tall
+  (big enough to read beside the goose), from the side facing right: a pale grey body (`#B6BCC7`), a darker
+  folded wing (`#9AA2B0`) with two black-grey bars and a dark tail tip (`#565C69`), a grey head (`#9097A6`), and
+  a neck with a sheen running green (`#5FA88A`) into purple (`#8C66AE`), the one shiny thing about them. An orange
+  eye (`#F29A3A`), a small dark bill with its white cere, and pink feet (`#D9707C`). Smug, never sinister. Frames:
+  strutting head up, the strut's bob (head thrust forward), pecking (head down at the grass), and flying with
+  wings up and down (feet tucked); they move by flipping between them with no tweening, so the head-bob is a
+  quick pop forward and back, as a real pigeon's is. Mobbing a scone they're a jostling heap, pecking out of step
+  with each other, one or two flapping; honked, they all go up at once in a clatter of wing frames. A mobbed scone
+  leaves **crumbs** on the grass (the scone's bake `#E2A55C`, and one blueberry), which pop away after a few
+  seconds.
 - **The feeding spot (game):** level 2's park at The Pond's far end, where people feed the ducks (GAME.md
   section 16), drawn at the goose's 300 px a metre to match the rocks and jetty: a **park bench** (wood slats
   `#E9C79A` on dark navy iron, a little brass plaque, crumbs left on the seat); a green **litter bin** (`#6E9A78`)
