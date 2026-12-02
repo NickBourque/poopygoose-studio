@@ -71,7 +71,7 @@ Orange hover: `#FF9A3D`. Placeholder text: `#A08A80`.
 | Gold / deep gold (game) | `#FFC56B` / `#F0A43A` | The golden loaf and the HUD's infinity sign: a prize, never "use this" |
 | Stone (game) | `#C9C4BA`, lit `#E2DED5`, shade `#ADA79C` | Statues (section 7): grey card, with gilt (the gold) for anything pompous |
 | Tummy pink (game) | `#F5B4A0` / `#E99A86`, tube `#F9CDBE`, pouch inside `#FCE3D8` | The goose's stomach, intestine and bowel on the plop HUD, and the plop's cheeks; only there |
-| Plop | Body `#7F9A5A`, halo `#B9C59E`, cap `#F4F1E2` | The poop: goose-poop olive with an off-white cap, the logo's chest splash grown up, the halo halfway between so the cap blends in with no line (always with white googly eyes, pink cheeks and a little smile). Kept a deeper green than the grass so it never sinks into it. Other foods (game) swap all three: a body, a halo halfway to the cap, and a pale cap; the golden loaf's are deep gold `#F0A43A`, gold `#FFC56B` and `#FFF3D6`. Seed plops (game) are a fresher, yellower olive (`#A6AB4F`, halo `#D0D2A0`, the plain cap) with the sunflower seeds he ate showing in them (little dark teardrops, `#4A3B2E`, with a cream stripe) and a **seedling sprouting from the peak**: a short sage-deep stem and two inked sage leaves, on every frame and on its goo. Bean plops (game) are a rusty orange-brown (`#B5552F`, halo `#D98B5F`, cap `#F6E6CF`) with fat pale beans showing in them and a **curly tendril** springing from the peak (a sage-deep stem curling into a spiral, one little inked sage leaf off it). **Every kind of plop differs in shape, not only colour** (game): at HUD size, and for colour-blind players, colour alone doesn't tell two greens apart, so each food that changes what a plop does gets a mark of its own on its silhouette (seeds: the sprout; beans: the tendril) |
+| Plop | Body `#7F9A5A`, halo `#B9C59E`, cap `#F4F1E2` | The poop: goose-poop olive with an off-white cap, the logo's chest splash grown up, the halo halfway between so the cap blends in with no line (always with white googly eyes, pink cheeks and a little smile). Kept a deeper green than the grass so it never sinks into it. Other foods (game) swap all three: a body, a halo halfway to the cap, and a pale cap; the golden loaf's are deep gold `#F0A43A`, gold `#FFC56B` and `#FFF3D6`. Seed plops (game) are a fresher, yellower olive (`#A6AB4F`, halo `#D0D2A0`, the plain cap) with the sunflower seeds he ate showing in them (little dark teardrops, `#4A3B2E`, with a cream stripe) and a **seedling sprouting from the peak**: a short sage-deep stem and two inked sage leaves, on every frame and on its goo. Bean plops (game) are a rusty orange-brown (`#B5552F`, halo `#D98B5F`, cap `#F6E6CF`) with fat pale beans showing in them and a **curly tendril** springing from the peak (a sage-deep stem curling into a spiral, one little inked sage leaf off it). **Every kind of plop differs in shape, not only colour** (game): at HUD size, and for colour-blind players, colour alone doesn't tell two greens apart, so each food that changes what a plop does gets a mark of its own on its silhouette (seeds: the sprout; beans: the tendril; jelly: the cherry). Jelly plops (game) are a glossy raspberry red (`#E0505C`, halo `#F28A8E`, cap `#FCE1DD`) with a white shine streaked down the left shoulder and a **glacé cherry** sitting on the peak (deep crimson `#9A1832`, a pink shine `#F5B9BF`, a short sage-deep stem curving up off it, inked) |
 | Gingham | `#FFF6EA` + orange at 45% | Picnic blanket, with an ink border |
 | Shadow | `rgba(60,40,25, .32–.40)` | Soft blob shadows on the ground |
 
@@ -355,6 +355,15 @@ Poopy Goose) are the template for the game's look.
   the sides taking turns up the stalk, with a curly tendril off the other side; the base sits in a mound of earth
   (`#8A5A3C`) with a few beans in it, and the top tapers into a tight curl with one little leaf. It pops up a segment
   at a time like stickers, quick spurts from the bottom, and lasts.
+- **Jelly (game):** a bouncy food (GAME.md section 23), its plop a little trampoline. A raspberry-red jelly turned out
+  of a castle mould (`JELLY`, `drawJelly` in `site/paper-art.js`: body `#E0505C`, deeper `#B8303E` low on each tier,
+  three lighter flutes `#F28A8E` running up its front, a white shine `#FFF6F2` down its left and a dot on its domed
+  top), standing on a white **paper plate** seen nearly edge on (`drawPaperPlate`: `#FFFDF8`, its well `#F1E9DE`,
+  crimps `#D9CCBB` round its front rim). Eaten, the plate stays where it stood with a smear of red on it. On the
+  HUD, in his stomach, it's a wobbly lump of jelly (`drawJellyLump`). Bounced on, a jelly plop **squashes flat and
+  quivers back up**: flat to 40% of its height for 0.06s, then wobbling back past sitting and down to it (16 rad/s,
+  dying away over 0.8s), slower and longer than a plop settling, so it reads as jelly; a jumped bounce squashes it
+  flatter (to 20%).
 - **The plop HUD (game):** the game's one always-on piece of HUD, in the top left corner: the goose's
   insides as a cute diagram, never gross (no colours of real insides beyond a soft pink, nothing wet). A
   paper panel drawn like the site's cards (paper `#FFFDF8`, 7px ink border at 600 px a metre, round
@@ -651,7 +660,10 @@ These rules are fixed. Changing them needs the creator's sign-off.
   front of his neck in three steps, eyes shutting, satisfied, at the end (0.54s). About 2.4s in all.
   A crumb he bolts down: a quicker gape (0.2s) and hold (0.15s), no chews, then the gulp, about 1.4s. A heap of
   seeds he bolts down the same way, his bill clamped on a beakful of sunflower seeds (dark, a cream stripe each,
-  sticking out where the chunk would) with a couple flying off, never a chunk of bread. Bill's blueberry scone
+  sticking out where the chunk would) with a couple flying off, never a chunk of bread. A jelly (game) he slurps down
+  the same way, his bill clamped on a quivering lump of raspberry-red jelly (`#E0505C`, deeper underneath `#B8303E`, a
+  lighter flute `#F28A8E`, a white shine `#FFF6F2`) bulging out above and below it, wobble lines beside it and two red
+  droplets flying off; the plate stays behind on the ground. Bill's blueberry scone
   (game) is eaten like the slice was, but what he bites off is a craggy chunk of scone (scone bake `#E2A55C`, a
   paler torn end `#F6DDAA`, a blueberry or two in it) with scone crumbs and a blueberry flying off. A can of beans
   (game) he grabs by its top end, the can sticking straight out of his bill along it; biting it he **cracks it open**

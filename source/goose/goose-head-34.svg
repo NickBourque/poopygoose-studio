@@ -174,6 +174,25 @@
     <path fill="#f6ddaa" stroke="#462418" stroke-width="4" d="M1376 660L1386 656L1390 666L1380 670Z"/>
     <circle fill="#4e4c86" stroke="#462418" stroke-width="4" cx="1374" cy="700" r="8"/>
   </g>
+  <!-- the bite on a jelly instead (GAME.md section 23; colours are paper-art.js's JELLY): a quivering lump of
+       raspberry-red jelly clamped in the bill and bulging out of it where the bread's chunk would be, a lighter
+       flute up it, a white shine on it, wobble lines either side and two red droplets flying off -->
+  <g id="bill-bite-jelly" display="none" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#e0505c" stroke="#462418" stroke-width="14" d="M1160 652C1172 592 1250 562 1312 574C1372 586 1400 632 1388 678C1404 714 1392 762 1350 782C1302 808 1230 802 1188 774Z"/>
+    <path fill="#b8303e" d="M1196 768C1240 790 1300 794 1342 774C1370 760 1384 740 1386 722C1352 752 1270 764 1200 750Z"/>
+    <path fill="#f28a8e" d="M1300 586C1336 594 1358 640 1354 694C1350 730 1338 752 1324 758C1340 716 1336 640 1300 586Z"/>
+    <ellipse fill="#fff6f2" cx="1238" cy="612" rx="34" ry="11" transform="rotate(-16 1238 612)"/>
+    <circle fill="#fff6f2" cx="1196" cy="640" r="7"/>
+    <g transform="rotate(10 1060 700)">
+      <use href="#tq-bill-lower-shape" class="orange-deep" fill="#f56f23" stroke="#462418" stroke-width="17"/>
+    </g>
+    <use href="#tq-bill-upper-shape" class="orange" fill="#f88b2d" stroke="#462418" stroke-width="18"/>
+    <use href="#tq-bill-upper-marks"/>
+    <!-- wobble lines, and droplets of jelly flying off -->
+    <path fill="none" stroke="#462418" stroke-width="8" d="M1414 630C1424 646 1424 664 1414 680M1434 614C1450 640 1450 670 1434 696M1412 726C1422 738 1422 752 1412 764"/>
+    <circle fill="#e0505c" stroke="#462418" stroke-width="5" cx="1400" cy="566" r="10"/>
+    <circle fill="#e0505c" stroke="#462418" stroke-width="5" cx="1446" cy="740" r="8"/>
+  </g>
   <!-- a can of baked beans instead (GAME.md section 15; colours are paper-art.js's BEANS): he grabs it by its top
        end, the can sticking straight out of his bill along it (so tipping his head back to chug it upends it), its
        sauce-red label with the cream oval, its bottom's ribbed end showing. bill-bite-can is the crack as he bites

@@ -450,6 +450,95 @@ export function drawBean(g, x, y, rot = 0, size = 1, lw = 4) {
   g.restore();
 }
 
+// Jelly (GAME.md section 23), the food and its colours: a raspberry-red jelly turned out of a castle mould, its
+// fluted sides lighter, a white shine down its left, on a white paper plate with a crimped rim; the glacé cherry
+// on a jelly plop's peak is a deeper crimson. The game's pickup, the goose's bite, the HUD and the plop use these.
+export const JELLY = {
+  body: '#E0505C', light: '#F28A8E', pale: '#FCE1DD', deep: '#B8303E', shine: '#FFF6F2',
+  cherry: '#9A1832', cherryShine: '#F5B9BF', plate: '#FFFDF8', plateWell: '#F1E9DE', plateCrimp: '#D9CCBB',
+};
+
+// A white paper plate seen nearly edge on, its bottom's middle at (cx, bottom): a shallow oval with a crimped rim,
+// the well inside it a shade darker. w is its width, lw its ink.
+export function drawPaperPlate(g, cx, bottom, { w = 110, lw = 5 } = {}) {
+  const rx = w / 2, ry = w * 0.11, cy = bottom - ry;
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+  g.fillStyle = JELLY.plate; g.fill(); g.strokeStyle = INK; g.lineWidth = lw; g.stroke();
+  g.beginPath(); g.ellipse(cx, cy - ry * 0.12, rx * 0.68, ry * 0.55, 0, 0, Math.PI * 2);
+  g.fillStyle = JELLY.plateWell; g.fill();
+  // the crimps round its front edge
+  g.strokeStyle = JELLY.plateCrimp; g.lineWidth = lw * 0.45;
+  for (let i = 1; i < 12; i++) {
+    const a = Math.PI * (i / 12);
+    const x = cx - Math.cos(a) * rx, y = cy + Math.sin(a) * ry;
+    g.beginPath(); g.moveTo(x, y - lw * 0.4); g.lineTo(cx - Math.cos(a) * rx * 0.86, cy + Math.sin(a) * ry * 0.7); g.stroke();
+  }
+  g.restore();
+}
+
+// A jelly turned out of a castle mould, standing with its bottom's middle at (cx, bottom): two rounded tiers
+// stepping in to a domed top, three lighter flutes running up its front, a white shine down its left and a dot
+// of shine on top, inked round. w and h are its size; wobble leans its top (a share of its width) as it quivers.
+export function drawJelly(g, cx, bottom, { w = 78, h = 64, lw = 5, wobble = 0 } = {}) {
+  const x0 = cx - w / 2, top = bottom - h, lean = wobble * w;
+  // (u, v) are shares of its box, u across from the left and v down from the top; the top leans with the wobble
+  const X = (u, v) => x0 + u * w + lean * (1 - v), Y = v => top + v * h;
+  // its outline from the bottom left, up round the two tiers and the top and down the right: curves of (u, v) points
+  const p = new Path2D(), pts = [
+    [[0.02, 1]],
+    [[-0.04, 0.82], [0.02, 0.62], [0.12, 0.6]], [[0.08, 0.5], [0.12, 0.34], [0.22, 0.3]],
+    [[0.24, 0.06], [0.4, -0.02], [0.5, -0.02]], [[0.6, -0.02], [0.76, 0.06], [0.78, 0.3]],
+    [[0.88, 0.34], [0.92, 0.5], [0.88, 0.6]], [[0.98, 0.62], [1.04, 0.82], [0.98, 1]],
+  ];
+  p.moveTo(X(...pts[0][0]), Y(pts[0][0][1]));
+  for (const seg of pts.slice(1)) p.bezierCurveTo(...seg.flatMap(([u, v]) => [X(u, v), Y(v)]));
+  p.closePath();
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  g.fillStyle = JELLY.body; g.fill(p);
+  g.save(); g.clip(p);
+  // the deeper red low on each tier, and the lighter flutes running up the front
+  g.fillStyle = JELLY.deep;
+  g.beginPath(); g.ellipse(X(0.5, 1), Y(1), w * 0.6, h * 0.14, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(X(0.5, 0.6), Y(0.62), w * 0.42, h * 0.08, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = JELLY.light;
+  for (const u of [0.32, 0.5, 0.68]) {
+    g.beginPath(); g.ellipse(X(u, 0.5), Y(0.52), w * 0.045, h * 0.42, (u - 0.5) * 0.5, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+  g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p);
+  // the shine down its left and a dot on its top
+  g.fillStyle = JELLY.shine;
+  g.beginPath(); g.ellipse(X(0.16, 0.72), Y(0.74), w * 0.04, h * 0.13, 0.15, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(X(0.36, 0.12), Y(0.12), w * 0.07, h * 0.04, -0.4, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+
+// A lump of jelly on its own, its middle at (cx, cy), r across (half): a wobbly rounded blob, deeper red
+// underneath, a shine on it. What's in the goose's stomach on the HUD.
+export function drawJellyLump(g, cx, cy, { r = 34, lw = 5 } = {}) {
+  const p = new Path2D(), n = 7;
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2, k = 1 + 0.08 * Math.sin(i * 2.7);
+    const x = cx + Math.cos(a) * r * k, y = cy + Math.sin(a) * r * 0.8 * k;
+    if (i === 0) p.moveTo(x, y);
+    else {
+      const am = a - Math.PI / n, km = 1.12;
+      p.quadraticCurveTo(cx + Math.cos(am) * r * km, cy + Math.sin(am) * r * 0.8 * km, x, y);
+    }
+  }
+  p.closePath();
+  g.save(); g.lineJoin = 'round';
+  g.fillStyle = JELLY.body; g.fill(p);
+  g.save(); g.clip(p);
+  g.fillStyle = JELLY.deep; g.beginPath(); g.ellipse(cx + r * 0.1, cy + r * 0.62, r * 0.95, r * 0.36, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = JELLY.light; g.beginPath(); g.ellipse(cx - r * 0.12, cy - r * 0.22, r * 0.5, r * 0.3, -0.3, 0, Math.PI * 2); g.fill();
+  g.restore();
+  g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p);
+  g.fillStyle = JELLY.shine; g.beginPath(); g.ellipse(cx - r * 0.38, cy - r * 0.28, r * 0.16, r * 0.09, -0.5, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+
 // The colours of each food's plops (GAME.md section 15): a new food is a new row here, and every frame below
 // draws in it. Gold for the golden loaf, purple for blueberries. Their order is the game's PlopFood order.
 export const PLOP_FOODS = {
@@ -463,6 +552,9 @@ export const PLOP_FOODS = {
   // Beans: a rusty orange-brown, the baked beans he ate showing in it (fat and pale), and a curly green tendril
   // springing from its peak, a bean plant's: it grows a beanstalk.
   bean: { body: '#B5552F', halo: '#D98B5F', cap: '#F6E6CF', beans: BEANS.bean, tendril: true },
+  // Jelly (GAME.md section 23): a glossy raspberry red, a white shine on its shoulder, and a glacé cherry sitting on
+  // its peak like a pudding's: it's the bouncy one (a trampoline), and the cherry says "pudding" at a glance.
+  jelly: { body: JELLY.body, halo: JELLY.light, cap: JELLY.pale, gloss: true, cherry: true },
 };
 
 // Sunflower seeds showing in a plop whose colours have them (colours.seeds): little dark teardrops with a pale
@@ -472,6 +564,7 @@ const PLOP_SEED_SPOTS = [[46, 112, 0.4], [70, 98, -0.6], [100, 108, 0.9], [122, 
   [112, 88, -1], [32, 104, -0.9], [138, 102, 0.6], [78, 120, 1.6], [96, 52, -0.3], [52, 64, 0.8]];
 function plopSeeds(g, colours, scale = 1, dx = 0, dy = 0) {
   if (colours.beans) return plopBeans(g, colours, scale, dx, dy);
+  if (colours.gloss) return plopGloss(g, scale, dx, dy);
   if (!colours.seeds) return;
   g.save(); g.scale(scale, scale); g.translate(dx, dy);
   for (const [x, y, rot] of PLOP_SEED_SPOTS) {
@@ -488,6 +581,7 @@ function plopSeeds(g, colours, scale = 1, dx = 0, dy = 0) {
 // size scales it; drawn on top, after the plop's outline, so it reads by its shape at any size.
 function plopSprout(g, colours, x, y, lw, tilt = 0, size = 1) {
   if (colours.tendril) return plopTendril(g, x, y, lw, tilt, size);
+  if (colours.cherry) return plopCherry(g, x, y, lw, tilt, size);
   if (!colours.sprout) return;
   g.save(); g.translate(x, y); g.rotate(tilt); g.scale(size, size);
   g.lineCap = 'round'; g.lineJoin = 'round';
@@ -526,6 +620,32 @@ function plopTendril(g, x, y, lw, tilt = 0, size = 1) {
   const leaf = path('M 2 -12 C 8 -20 22 -22 26 -14 C 28 -8 22 -2 14 -4 C 10 -2 4 -6 2 -12 Z');
   g.fillStyle = PAL.sage; g.fill(leaf);
   g.lineWidth = Math.max(3, lw * 0.6); g.strokeStyle = INK; g.stroke(leaf);
+  g.restore();
+}
+
+// A jelly plop's gloss (colours.gloss): a white shine streaked down its left shoulder and a dot beside it, as on
+// the jelly he ate, clipped to its body by the caller. Over the plop's box (160 x 130), moved as the seeds are.
+function plopGloss(g, scale = 1, dx = 0, dy = 0) {
+  g.save(); g.scale(scale, scale); g.translate(dx, dy);
+  g.fillStyle = JELLY.shine;
+  g.beginPath(); g.ellipse(48, 100, 12, 4.5, -0.75, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(38, 112, 3.2, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(72, 66, 7, 3, -1.1, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+
+// A glacé cherry sitting on a jelly plop's peak (colours.cherry): a round deep-crimson cherry just above (x, y)
+// with a shine, its short stem curving up off it, inked. Like the seedling, drawn on top, so it reads by its shape.
+function plopCherry(g, x, y, lw, tilt = 0, size = 1) {
+  g.save(); g.translate(x, y); g.rotate(tilt); g.scale(size, size);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const stem = path('M 1 -18 C 3 -28 9 -34 16 -36');
+  g.strokeStyle = INK; g.lineWidth = 8; g.stroke(stem);
+  g.strokeStyle = PAL.sageDeep; g.lineWidth = 3.5; g.stroke(stem);
+  g.beginPath(); g.arc(0, -8, 12, 0, Math.PI * 2);
+  g.fillStyle = JELLY.cherry; g.fill();
+  g.lineWidth = Math.max(3, lw * 0.6); g.strokeStyle = INK; g.stroke();
+  g.fillStyle = JELLY.cherryShine; g.beginPath(); g.ellipse(-4, -12, 3.6, 2.2, -0.6, 0, Math.PI * 2); g.fill();
   g.restore();
 }
 
