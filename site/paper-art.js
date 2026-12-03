@@ -581,7 +581,9 @@ export function drawBlueberryHeap(g, cx, bottom, { w = 80, lw = 4 } = {}) {
 export const PLOP_FOODS = {
   plain: PLOP,
   golden: { body: '#F0A43A', halo: '#FFC56B', cap: '#FFF3D6' },
-  blueberry: { body: '#7E5A9B', halo: '#B9A5BE', cap: '#F4F1E2' },
+  // Blueberries (GAME.md section 23): purple, and round as a blueberry, a ball with a blueberry's five-pointed crown on
+  // top: it's the one that rolls, and it's shaped like it (drawPlopBall).
+  blueberry: { body: '#7E5A9B', halo: '#B9A5BE', cap: '#F4F1E2', round: true, crown: true },
   // Seeds: a fresher, yellower olive than the plain plop, the sunflower seeds he ate showing in it, and a seedling
   // sprouting from its peak: told apart by its shape, not only its colour (DESIGN.md: every kind of plop has its own
   // shape), and it reads as "this one grows" at a glance.
@@ -619,6 +621,7 @@ function plopSeeds(g, colours, scale = 1, dx = 0, dy = 0) {
 function plopSprout(g, colours, x, y, lw, tilt = 0, size = 1) {
   if (colours.tendril) return plopTendril(g, x, y, lw, tilt, size);
   if (colours.cherry) return plopCherry(g, x, y, lw, tilt, size);
+  if (colours.crown) return plopCrown(g, x, y, lw, tilt, size);
   if (!colours.sprout) return;
   g.save(); g.translate(x, y); g.rotate(tilt); g.scale(size, size);
   g.lineCap = 'round'; g.lineJoin = 'round';
@@ -686,6 +689,49 @@ function plopCherry(g, x, y, lw, tilt = 0, size = 1) {
   g.restore();
 }
 
+
+// A blueberry's crown on a round plop's top (colours.crown): five little pointed sepals round a dark hollow, like the
+// top of a real blueberry, inked, in the plop's own purple a shade darker. Drawn on top, so it reads by its shape.
+function plopCrown(g, x, y, lw, tilt = 0, size = 1) {
+  g.save(); g.translate(x, y); g.rotate(tilt); g.scale(size, size);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const crown = new Path2D();
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2 - Math.PI / 2, b = a + Math.PI / 5;
+    const tip = [Math.cos(a) * 12, Math.sin(a) * 7 - 6], dip = [Math.cos(b) * 5, Math.sin(b) * 3 - 6];
+    if (i === 0) crown.moveTo(...tip); else crown.lineTo(...tip);
+    crown.lineTo(...dip);
+  }
+  crown.closePath();
+  g.fillStyle = BLUEBERRIES.crown; g.fill(crown);
+  g.lineWidth = Math.max(3, lw * 0.5); g.strokeStyle = INK; g.stroke(crown);
+  g.fillStyle = INK; g.beginPath(); g.ellipse(0, -6, 3, 2, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+
+// A round plop (colours.round: blueberry, GAME.md section 23), a ball 0.19 m round sitting on its bottom (y 124) in the
+// plop's box, its middle 45.6 up (the game tumbles it round that point as it rolls). sx and sy squash or stretch it
+// about its bottom. The pale cap is a shine on its upper left, blending in through the halo; the face on its middle;
+// its crown on top. Its frames: sitting, falling (stretched tall), squashed landing and splashed flat, with drops.
+const PLOP_BALL_R = 45.6;
+function drawPlopBall(g, frame, lw, colours) {
+  const k = lw / 9, r = PLOP_BALL_R;
+  const shape = { rest: [1, 1], fall: [0.88, 1.14], squash: [1.3, 0.72], splash: [1.55, 0.5] }[frame];
+  const [sx, sy] = shape, cx = 80, cy = 124 - r * sy;
+  const body = new Path2D(); body.ellipse(cx, cy, r * sx, r * sy, 0, 0, Math.PI * 2);
+  const halo = new Path2D(); halo.ellipse(cx - r * 0.28 * sx, cy - r * 0.32 * sy, r * 0.62 * sx, r * 0.5 * sy, -0.4, 0, Math.PI * 2);
+  const cap = new Path2D(); cap.ellipse(cx - r * 0.36 * sx, cy - r * 0.42 * sy, r * 0.32 * sx, r * 0.22 * sy, -0.5, 0, Math.PI * 2);
+  plopBody(g, lw, colours, body, halo, cap);
+  if (frame === 'fall') plopDrops(g, lw, colours, [[64, 20, 5], [100, 28, 3.5]]);
+  if (frame === 'splash') plopDrops(g, lw, colours, [[2, 92, 5], [36, 72, 4], [124, 70, 4.5], [158, 90, 4]]);
+  const face = {
+    rest: { look: [1, 2], mouth: 'smile' }, fall: { spread: 12, eye: 7.5, look: [0, 3], mouth: 'o' },
+    squash: { spread: 15, mouth: 'squeeze' }, splash: { spread: 14, eye: 6.5, mouth: 'dazed' },
+  }[frame];
+  plopFace(g, cx, cy + r * 0.12 * sy, k, face);
+  plopSprout(g, colours, cx, 124 - 2 * r * sy + 4, lw, 0, frame === 'splash' ? 0.8 : 1);
+}
+
 // A plop's frames, in the order the game's sheets hold them: sitting (drawPlop), falling, squashed as it
 // lands, splashed out flat the instant after, splatted face on against a wall, and trodden flat by Bill (in front
 // of his feet, so they look sunk in it). All share the sitting
@@ -700,14 +746,16 @@ export const PLOP_WALL_CENTRE = { x: 80, y: 64 };
 // The back of a plop peeling up: plain paper, a shade darker where it bends over.
 const PLOP_BACK = '#EFE8D4';
 
-// A plop peeling up off the ground like a sticker: the sitting plop, cut along the fold from a to b, the part on
+// A plop peeling up off the ground like a sticker: the sitting plop (the ball, for a round one), cut along the fold from a to b, the part on
 // the far side of it (the side holding `from`) turned over onto the rest, showing its plain paper back, inked round,
 // shaded where it bends and casting a soft shadow on the front.
 function plopPeel(g, lw, colours, a, b, from) {
   const W = 240, H = 180, ox = 40, oy = 20;
   const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
   const front = canvas(), fg = front.getContext('2d');
-  fg.translate(ox, oy); drawPlop(fg, lw, colours);
+  // a round plop (a blueberry's) peels as the ball it is, not the splat
+  fg.translate(ox, oy);
+  if (colours.round) drawPlopBall(fg, 'rest', lw, colours); else drawPlop(fg, lw, colours);
   const silhouette = colour => {
     const c = canvas(), x = c.getContext('2d');
     x.drawImage(front, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = colour; x.fillRect(0, 0, W, H);
@@ -789,6 +837,7 @@ function plopDrops(g, lw, colours, drops) {
 // Draws one of PLOP_FRAMES.
 export function drawPlopFrame(g, frame, lw = 9, colours = PLOP) {
   const k = lw / 9;
+  if (colours.round && ['rest', 'fall', 'squash', 'splash'].includes(frame)) return drawPlopBall(g, frame, lw, colours);
   if (frame === 'rest') return drawPlop(g, lw, colours);
   if (frame === 'fall') {
     // a fat drop, round at the bottom, its peak streaming up behind it and flicked over, two drops trailing
