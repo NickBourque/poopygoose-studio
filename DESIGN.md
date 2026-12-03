@@ -426,6 +426,24 @@ Poopy Goose) are the template for the game's look.
   with each other, one or two flapping; honked, they all go up at once in a clatter of wing frames. A mobbed scone
   leaves **crumbs** on the grass (the scone's bake `#E2A55C`, and one blueberry), which pop away after a few
   seconds.
+- **The sailboat (game):** The Picnic Park's boat on the boating lake (GAME.md section 23): a newspaper folded into
+  a paper boat, seen side on, 3.7 m point to point, in newsprint (`#EFEADD`) with grey print lines (`#B8B1A3`), the
+  classic boat's middle triangle creased into its side, and a headline running down into the water ("BLUSTERY" and
+  "WEEKEND", the park's own weather). Its deck is flat between its two folded points, 0.6 m over the water. A
+  lolly-stick mast (`#E9C79A`) carries a cream card sail with an orange band and an orange pennant: slack, the card
+  hangs flat and the pennant droops; full, it bellies out and the pennant streams (turned round on the mast to fill
+  the other way). It bobs gently. Under a low bridge the mast folds flat along the deck round its foot, quickly (0.3
+  s), a paper boat's way. The footbridge is wooden plank ends with a white railing, seen end on. It's moored by a
+  twisted tan rope (`#D9B98C`, its twists `#A8875A`), never stretched (short pieces laid end to end, its twists
+  travelling with it), to a **reel** on the jetty: a wooden wheel with spokes and the
+  rope wound round it, a red-knobbed crank, on a brown trestle; the wheel turns as the rope pays out and winds in.
+- **The fishing boat and piranhas (game):** a later world's (GAME.md section 23), built in the sandbox on the
+  sailboat's hull for now. A **bamboo fishing rod** (`#E4CB7E`, its joints `#B3964A`) with a cork handle, a navy reel
+  and white guide rings; the line is the kite string's thin ink line. A round **bobber**, red (`#D9533F`) over white
+  with a little white stick. **Piranhas**, 0.7 m nose to tail so they read leaping: a deep round silver-grey body
+  (`#8E9AA6`) speckled darker, a fiery red-orange belly (`#E2553A`), a dark slate tail and dorsal fin (`#566270`), a
+  yellow eye under a heavy angry brow, and a jutting underbite of white teeth; shut, or chomping wide. They leap in
+  arcs, nose up going out and down coming in, chomping at the top.
 - **The feeding spot (game):** level 2's park at The Pond's far end, where people feed the ducks (GAME.md
   section 16), drawn at the goose's 300 px a metre to match the rocks and jetty: a **park bench** (wood slats
   `#E9C79A` on dark navy iron, a little brass plaque, crumbs left on the seat); a green **litter bin** (`#6E9A78`)
