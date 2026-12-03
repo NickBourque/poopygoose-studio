@@ -452,6 +452,24 @@ Poopy Goose) are the template for the game's look.
   (`#8E9AA6`) speckled darker, a fiery red-orange belly (`#E2553A`), a dark slate tail and dorsal fin (`#566270`), a
   yellow eye under a heavy angry brow, and a jutting underbite of white teeth; shut, or chomping wide. They leap in
   arcs, nose up going out and down coming in, chomping at the top.
+- **"Jelly on a Plate"'s things (game):** The Picnic Park's level 2 (GAME.md section 23), drawn in props.html.
+  **Neptune** is the level's statue, on the statues' plinth ("NEPTUNE / On loan from the sea."), in the heron's tall
+  cell: a bearded sea god in **sea-green bronze** (`#9CC7B4`, shaded `#77A592`, his beard and highlights `#C6E2D5`),
+  as if the sea had him first, with a gilt three-pointed crown, a robe from the waist in folds, a fist on his hip and
+  his gilt trident held up behind him; he faces left and frowns down at the goose coming, and improved his eyes pop
+  and his mouth drops open in his beard. He stands on **his fountain**, a stone basin 7 m across in the middle of the
+  boating lake (the statue stone, a moulded lip, blocks, moss in the joints), little water jets arcing off its rim
+  either side of him, and **a pigeon** on his crown, which flies off as the boat comes in. **The boathouse** at the
+  back of the stage: green clapboard (`#86AE8F`) with white trim, a red pitched roof (`#C96A5A`), its big doors open
+  on the dark inside and a hire boat's bow, "BOATS FOR HIRE / By the hour." on a board, a lifebuoy in the gable.
+  **The nest** sits on **an upturned copper jelly mould** (`#D98A4E`, its flutes in `#F2B27A` and `#B0663A`), left
+  behind by a picnic. **The man flying a very serious kite** stands at the back of the stage, upwind of it: a navy
+  anorak, a grey flat cap, braced on his heels, both hands on the winder, eyes on his kite; **his box kite** is red
+  (`#E2564B`) cloth in two bands on a frame of four sticks, 1.6 m long, flown flat (a top to land on). **Picnic
+  blankets** are the hamper's gingham in red (`#E2564B` over cream) spread on the lawn, their upwind corner lifting
+  in a gust and blowing up and over, showing the plain underside (`#F1E3CF`). Its **keeper's signs**: "NO GEESE."
+  ("Ducks welcome."), "PLEASE DO NOT BOUNCE ON THE JELLY." ("It's a pudding, not a trampoline."), "NO KITE FLYING NEAR
+  THE TREES." ("Tell him.") and "KITES ONLY." ("You're not a kite.").
 - **The feeding spot (game):** level 2's park at The Pond's far end, where people feed the ducks (GAME.md
   section 16), drawn at the goose's 300 px a metre to match the rocks and jetty: a **park bench** (wood slats
   `#E9C79A` on dark navy iron, a little brass plaque, crumbs left on the seat); a green **litter bin** (`#6E9A78`)
