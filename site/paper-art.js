@@ -539,6 +539,43 @@ export function drawJellyLump(g, cx, cy, { r = 34, lw = 5 } = {}) {
   g.restore();
 }
 
+// Blueberries (GAME.md section 23), the food and its colours: plump dusky blueberries (the blueberry scone's berry),
+// each with a pale bloom shine and a little dark crown, growing on a bush of small leaves. The game's bush, the goose's
+// beakful, the HUD's heap in his stomach and Bill's purple plops use these.
+export const BLUEBERRIES = {
+  berry: '#4E4C86', shine: '#8E8CC4', crown: '#2E2C5A', unripe: '#9FB7A0',
+  leaf: '#7FA36E', leafDeep: '#5E8452', stem: '#7A5A44',
+};
+
+// One blueberry centred at (cx, cy), radius r: inked, its bloom shine up and to the left, and (crown) its little
+// five-pointed crown showing as a dark star where it faces you.
+export function drawBlueberry(g, cx, cy, r, { lw = 4, crown = true } = {}) {
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2);
+  g.fillStyle = BLUEBERRIES.berry; g.fill(); g.strokeStyle = INK; g.lineWidth = lw; g.stroke();
+  g.fillStyle = BLUEBERRIES.shine; g.beginPath(); g.ellipse(cx - r * 0.35, cy - r * 0.38, r * 0.34, r * 0.2, -0.5, 0, Math.PI * 2); g.fill();
+  if (crown) {
+    g.strokeStyle = BLUEBERRIES.crown; g.lineWidth = Math.max(2, r * 0.14);
+    const sx = cx + r * 0.3, sy = cy + r * 0.2, k = r * 0.22;
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+      g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + Math.cos(a) * k, sy + Math.sin(a) * k); g.stroke();
+    }
+  }
+  g.restore();
+}
+
+// A little heap of blueberries, its bottom's middle at (cx, bottom), about w across: what the HUD shows in his
+// stomach after a beakful. Back row first, so the front berries overlap it.
+export function drawBlueberryHeap(g, cx, bottom, { w = 80, lw = 4 } = {}) {
+  const r = w * 0.19;
+  const berries = [
+    [-0.42, -2.15, 0.9], [0.05, -2.45, 1], [0.45, -2.1, 0.85],
+    [-0.62, -1.05, 1], [-0.1, -1.15, 1.08], [0.4, -1.0, 1], [0.78, -0.95, 0.82],
+  ];
+  for (const [dx, dy, k] of berries) drawBlueberry(g, cx + dx * w * 0.5, bottom + dy * r, r * k, { lw, crown: k >= 1 });
+}
+
 // The colours of each food's plops (GAME.md section 15): a new food is a new row here, and every frame below
 // draws in it. Gold for the golden loaf, purple for blueberries. Their order is the game's PlopFood order.
 export const PLOP_FOODS = {

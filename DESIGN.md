@@ -364,6 +364,14 @@ Poopy Goose) are the template for the game's look.
   quivers back up**: flat to 40% of its height for 0.06s, then wobbling back past sitting and down to it (16 rad/s,
   dying away over 0.8s), slower and longer than a plop settling, so it reads as jelly; a jumped bounce squashes it
   flatter (to 20%).
+- **Blueberries (game):** The Picnic Park's breather food (GAME.md section 23), purple plops (the blueberry plops a
+  scone already makes, nothing new about them). A blueberry bush about 1.1 m across (`BLUEBERRIES` in
+  `site/paper-art.js`): a mound of small leaves, `#5E8452` underneath and `#7FA36E` over it, one ink outline round
+  it all and a few pointed leaves with a vein on top, hung with clusters of three ripe blueberries (`drawBlueberry`:
+  `#4E4C86`, the scone's berry, a pale bloom shine `#8E8CC4` and a dark five-pointed crown `#2E2C5A`). Picked, it
+  stays, with only a few small pale unripe berries (`#9FB7A0`) left. On the HUD, in his stomach, it's a little heap of
+  blueberries (`drawBlueberryHeap`). The keeper's sign by it: "PLEASE DO NOT PICK THE BLUEBERRIES.", its back "They're
+  for the ducks."
 - **The plop HUD (game):** the game's one always-on piece of HUD, in the top left corner: the goose's
   insides as a cute diagram, never gross (no colours of real insides beyond a soft pink, nothing wet). A
   paper panel drawn like the site's cards (paper `#FFFDF8`, 7px ink border at 600 px a metre, round
@@ -692,7 +700,9 @@ These rules are fixed. Changing them needs the creator's sign-off.
   sticking out where the chunk would) with a couple flying off, never a chunk of bread. A jelly (game) he slurps down
   the same way, his bill clamped on a quivering lump of raspberry-red jelly (`#E0505C`, deeper underneath `#B8303E`, a
   lighter flute `#F28A8E`, a white shine `#FFF6F2`) bulging out above and below it, wobble lines beside it and two red
-  droplets flying off; the plate stays behind on the ground. Bill's blueberry scone
+  droplets flying off; the plate stays behind on the ground. A beakful of blueberries (game) he munches like a
+  scone, his bill clamped on five plump blueberries bulging out of it (each with its bloom shine and crown) and two
+  flying off, then chews; the bush stays behind, picked. Bill's blueberry scone
   (game) is eaten like the slice was, but what he bites off is a craggy chunk of scone (scone bake `#E2A55C`, a
   paler torn end `#F6DDAA`, a blueberry or two in it) with scone crumbs and a blueberry flying off. A can of beans
   (game) he grabs by its top end, the can sticking straight out of his bill along it; biting it he **cracks it open**
