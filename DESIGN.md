@@ -236,8 +236,10 @@ Poopy Goose) are the template for the game's look.
   held beats. Sound words ("nnngh!", "thud.") are Baloo 2 800 ink with a thick white sticker edge, popping in with
   the playful overshoot. A time is a caption tag on the top left corner, a paper pill with a hard ink shadow.
   The story's own words are Nunito 800 in ink, about 48px on a 1100px page, with a soft paper halo so they
-  stay clear over the picture, set left-aligned in a calm patch of sky or grass on one page (never across the
-  spine), a line or two at a time. Each fades in (0.5s, rising a touch) when its moment in the picture comes.
+  stay clear over the picture, set left-aligned on plain paper sky on one page (never across the spine), a line or
+  two at a time. **Never over the picture's busy parts** (Nick, 2026-12-04): trees, reeds, grass, signs, or anything
+  that moves through the sky while the words are up (a flock, a gust, a cartwheeling deckchair). Where they'd meet,
+  the scenery or its path moves, or the line moves or wraps narrower; a world's trees stand at the spread's edges. Each fades in (0.5s, rising a touch) when its moment in the picture comes.
   The sky is left clear for them: no clouds, the sun tucked small in the top corner. The words are in the
   game's voice: plain, then a wink ("Bill sighed, and followed along. After all, he had nothing better to do.").
   In the game the book is drawn at 86% of its picture's size on a 1080 screen, the table (`#ECE5D8`) round it;
@@ -254,6 +256,17 @@ Poopy Goose) are the template for the game's look.
   the right page and curls it over the spine (0.75s in the browser preview, 1.1s in the game; smoothstep), shading as it turns edge-on and casting
   a shadow on the page under it, the next spread already playing beneath. Played by the game repo's
   `Tools/ArtExport/storybook.html`.
+- **A world's storybook (game; The Picnic Park's passed by Nick).** The same book, words, page turns and rules as
+  the opening's, four spreads, no cover, set in that world (`storybook-park.js`, `storybook.html?book=park`), played
+  over the world's board the first time there, then dropping away onto it.
+  The park's spreads stand in a midday park: paper sky, the sun small in the top corner, round and tall trees over a
+  long clipped hedge (`#7FA36E`, ink-edged, its top a row of soft bumps, darker `#5E8452` leaf curls on it), the lawn
+  in front. The wind shows as the game's own swooshes blowing left to right, the windsock out straight and things
+  cartwheeling past (a deckchair). The game's prop sheets stand in it as drawn (the keeper's signs, the kite, the
+  blueberry bush, the flock's steam). The flock's splats there are purple: the three splats in the blueberry plop's
+  colours. **The park keeper is only ever half seen,** until he's designed: a bottle-green peaked cap (`#2F5A45`, a
+  darker band `#22443A`, a small gold badge, an ink peak) over two wide glaring eyes, brows down hard, peeking over a
+  hedge, and a bottle-green sleeve with a darker cuff and a pale fist (`#F2C9A8`), curled fingers inked.
 - **The flock (game): Canada geese,** not copies of the goose, so he's the odd one out of his own flock: a black
   head and neck (`#2F2A27`) with a white chinstrap round the cheek and throat, a black bill and feet, a brown body
   (`#8C6E55`, lighter `#B39A80` below) with a darker folded wing (`#6F5643`) scalloped in the light brown, a pale
@@ -568,8 +581,13 @@ Poopy Goose) are the template for the game's look.
   thing (the heron, a crumb, a scone, a can of beans), its number on an orange disc over the rim. Not reached, one
   lies face down, card-edge hatched in `#E3D0AE` inside a dashed ring. The path is **webbed footprints**, a faint green
   (`#9FB295`) until they ink in one by one (0.09 s each). A sticker turns over like a honked sign, rolling on its side with a
-  hop. A few small cut-outs stand up off it like pop-up pieces, leaning back 20° so they aren't squashed from so high, and the birds are its playing pieces. Drawn by the game
-  repo's `Tools/ArtExport/map.html`.
+  hop. A few small cut-outs stand up off it like pop-up pieces, leaning back 20° so they aren't squashed from so high, and the birds are its playing pieces. **The Picnic Park's
+  board** is the same card: its lawns mown in stripes (sage and `#DCE6D3`), round rose beds in clipped box edging, the
+  bandstand seen from above (a green and white hexagonal roof with a sunny finial, on a round of gravel `#EDE3D0`),
+  gingham picnic blankets, a clipped hedge along its far side, and the boating lake (a stone edge, water with a deeper
+  middle, two paper boats, Neptune's round fountain in the middle). Its stickers are Blustery's kite on sky blue and
+  Jelly on a Plate's jelly on pink. Each board ends in a fingerpost: The Pond's leads on to the park's, and the park's
+  starts at one back to The Pond. Drawn by the game repo's `Tools/ArtExport/map.html`.
 
 ### Drawing new art (characters, props, scenery)
 
