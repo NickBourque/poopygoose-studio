@@ -50,6 +50,41 @@ form.addEventListener('submit', async e => {
   }
 });
 
+/* ---------- the moves' clips ---------- */
+// Each clip plays while it's on screen. With reduced motion they wait for their Play button.
+// A clip that can't load (not made yet) stays hidden, and its card shows its icon.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const clips = [...document.querySelectorAll('.clip')];
+const onScreen = new IntersectionObserver(entries => {
+  for (const { target: card, isIntersecting } of entries) {
+    const target = card.querySelector('.clip');
+    const video = target.querySelector('video');
+    if (!isIntersecting) { video.pause(); continue; }
+    if (!target.classList.contains('ready')) {
+      if (video.preload !== 'auto') { video.preload = 'auto'; video.load(); }
+    }
+    else if (!target.dataset.stopped && !calm.matches) video.play().catch(() => {});
+  }
+}, { rootMargin: '200px 0px' });
+for (const clip of clips) {
+  const video = clip.querySelector('video');
+  const toggle = clip.querySelector('.clip-toggle');
+  const label = () => { toggle.textContent = video.paused ? 'Play' : 'Pause'; };
+  video.addEventListener('loadeddata', () => {
+    clip.classList.add('ready');
+    toggle.hidden = false;
+    if (!calm.matches) video.play().catch(() => {});
+    label();
+  }, { once: true });
+  video.addEventListener('play', label);
+  video.addEventListener('pause', label);
+  toggle.addEventListener('click', () => {
+    if (video.paused) { delete clip.dataset.stopped; video.play().catch(() => {}); }
+    else { clip.dataset.stopped = '1'; video.pause(); }
+  });
+  onScreen.observe(clip.parentElement); // the card: a hidden clip never counts as on screen
+}
+
 /* ---------- small things ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
 const nav = document.querySelector('.nav');

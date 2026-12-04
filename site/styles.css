@@ -195,10 +195,30 @@ p { margin: 0 0 1em; }
 .feature:hover { transform: translateY(-6px) rotate(-1deg); }
 .feature svg { width: 56px; height: 56px; margin-bottom: 14px; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .feature:nth-child(1) svg { fill: var(--orange); }
-.feature:nth-child(2) svg { fill: var(--orange); }
-.feature:nth-child(3) svg path:first-child { fill: var(--ink); }
-.feature:nth-child(3) svg path:last-child { stroke: var(--cream); }
+.feature:nth-child(2) svg path:first-child { fill: var(--ink); }
+.feature:nth-child(2) svg path:last-child { stroke: var(--cream); }
+.feature:nth-child(3) svg path { fill: var(--paper); }
+.feature:nth-child(3) svg circle { fill: var(--ink); }
 .feature p { color: var(--ink-soft); margin: 0; }
+.section-lede { color: var(--ink-soft); font-weight: 700; margin: 0 auto; max-width: 44ch; }
+
+/* A move's clip from the game: a 16:9 photo stuck to the top of its card. Hidden until it can play
+   (main.js adds .ready), so a card with no clip shows its icon instead. */
+.clip { display: none; position: relative; margin: -12px -10px 18px; }
+.clip.ready { display: block; }
+.clip.ready ~ svg { display: none; }
+.clip video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  border: 3px solid var(--ink); border-radius: 16px; background: var(--cream-deep);
+}
+.clip-toggle {
+  position: absolute; right: 10px; bottom: 10px;
+  font: 800 .8rem/1 var(--body); color: var(--ink); background: var(--paper);
+  padding: .5em .9em; border: 2.5px solid var(--ink); border-radius: 999px; cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease;
+}
+.clip-toggle:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
+.clip-toggle:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
 .tba { text-align: center; margin: 36px 0 0; font-weight: 700; color: var(--ink-soft); }
 .tba strong { color: var(--ink); }
 

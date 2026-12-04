@@ -75,6 +75,42 @@ Keeping them in step:
 - **The site's copy follows the game's facts**: the character file, the moves and the loop
   (Honk ✦ Waddle ✦ Plop ✦ Repeat) shouldn't promise anything GAME.md doesn't.
 
+## Game clips
+
+The home page's "What we're making" section has a card for each of three moves, and each plays a short muted
+loop from the game. They live in `site/assets/clips/` as `<name>.webm`, `<name>.mp4` and a poster,
+`<name>.jpg`. Until a clip is there, its card shows its icon instead, so they can go up one at a time.
+
+| Clip | What to record |
+| --- | --- |
+| `honk` | The goose walks up to a shut paper gate, honks, it flips open, and he waddles through. |
+| `drop` | The goose jumps, leaves a plop in mid-air, and it hops him up onto a ledge he couldn't reach. |
+| `stare` | Bill stares at moving planks until they stop, and the goose (or Bill) crosses on them. Co-op shows both birds best. |
+
+What makes a good one: 4 to 8 seconds, one idea, no menus, nothing on screen the game hasn't announced
+(and nothing GAME.md doesn't back up). If you can, end where it started so the loop is seamless. Record at
+16:9, 1080p or bigger.
+
+1. Record the game: Xbox Game Bar's Record (Win+Alt+R) records the window in front, or use OBS. A build
+   or a maximised Game view at 16:9 both work.
+2. Install ffmpeg once (`winget install Gyan.FFmpeg`), then cut the clip, say 6 seconds from 12.5s in:
+
+   ```
+   powershell -ExecutionPolicy Bypass -File tools\make-clip.ps1 -In recording.mp4 -Name honk -Start 12.5 -Length 6
+   ```
+
+   It makes all three files at 960×540, 30fps, with no sound. `-Crop w:h:x:y` cuts a piece out first. The
+   cards are small, and the game's camera is wide, so crop a 1280×720 piece of a 1080p recording around
+   the action: the birds come out half as big again, and the HUD falls outside it. The clips up now were
+   cut from `_scratch/clips-raw/` like this:
+
+   | Clip | `-Start` | `-Length` | `-Crop` |
+   | --- | --- | --- | --- |
+   | `honk` (The Pond, level 1) | 1.5 | 6.5 | `1280:720:600:200` |
+   | `drop` (The Pond) | 1.5 | 5 | `1280:720:560:140` |
+   | `stare` (The Pond, level 3's planks) | 2 | 7.5 | `1280:720:380:220` |
+3. Check the card on the local server, then commit the clips with the page.
+
 ## Publishing
 
 The site is hosted on GitHub Pages at <https://poopygoose.studio>. Any push to `main` that changes `site/`

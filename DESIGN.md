@@ -127,6 +127,7 @@ Both are free Google Fonts (SIL Open Font License), so they can ship in the game
 | Nav | Cream, slightly see-through with a blur; a faint ink hairline appears once scrolled. Links get an orange 3px underline that grows on hover. |
 | Brand mark | Goose-head sticker + "Poopy Goose" (Baloo 2) over "STUDIO" (Nunito, tracked, navy). On hover the head tips -10° and grows 8%, with a bounce. |
 | FAQ | "You asked. / We *honked.*" under a "Good questions" eyebrow: question cards in two columns (one on phones), the questions in Baloo 2, each answered in one `ink-soft` paragraph of 40 to 60 words, plain then a wink, that makes sense lifted out on its own (search and AI answers quote it whole). The first question (what the game is) is a bordered card across the top, tilted -0.4°, the rest soft-shadowed paper tilted ±0.6°, flat on phones. Links underlined 3px in orange. |
+| Move cards | Under "What we're making", one feature tile per move (Honk at paper, The Drop, Bill's Stare), soft-shadowed paper tilted ±1°, each topped by a muted 16:9 loop from the game: a 3px ink border, 16px radius, `cream-deep` behind it, nudged out to the card's edges like a photo stuck on. It plays while on screen and has a small paper Pause / Play pill in its corner; with reduced motion it waits for Play. A card without its clip shows its line icon instead (a star, a plop, Bill's eye). |
 | Dev diary | The site's nav and footer around a 760px column. The head: tracked navy caps with the diary's number in `orange-deep` ("DEV DIARY #001 · 17 NOVEMBER 2026"), a two-line Baloo 2 headline with the squiggle under its last word, an `ink-soft` lede. The body: Nunito at 1.12rem, Baloo 2 subheads, links underlined 3px in orange. Game art sits in the text as stickers, floated and tilted ±3° (alternating sides) with the soft drop shadow and a caption in Nunito 800 `ink-soft`; on phones they centre. It ends on a "What's next" card (tilted -1°), the loop in Baloo 2 caps, and the Join the flock band. The list of diaries is cards, newest first, tilted ±0.6°, the latest's sticker beside it. |
 | Focus | 3px orange outline, 3px offset. Always visible for keyboard use. |
 | Decorative blob | Sage at ~55%, wobbling shape and slow 12° rotation over 12s. |
@@ -483,6 +484,23 @@ Poopy Goose) are the template for the game's look.
   in a gust and blowing up and over, showing the plain underside (`#F1E3CF`). Its **keeper's signs**: "NO GEESE."
   ("Ducks welcome."), "PLEASE DO NOT BOUNCE ON THE JELLY." ("It's a pudding, not a trampoline."), "NO KITE FLYING NEAR
   THE TREES." ("Tell him.") and "KITES ONLY." ("You're not a kite.").
+- **The shower and the guard dog (game):** The Picnic Park's level 3 (GAME.md section 21), drawn in props.html, first
+  in the sandbox. **The shower** is the park's cloud shape at 2.6 times the size, 3.7 m across, in **dark grey card**
+  (`#A3AAB1`, its belly `#868E97`, edged `#737B84`), hung on the kite's string laid end to end up out of sight, sliding
+  to and fro. **Its rain** is **falling paper drops** (Nick's pick, over teardrops on threads and paper streaks; the
+  first try, threads and blue tissue strips, read as a cage): little cut-out teardrops (`#BFDDEB`, a highlight
+  `#F2FAFD`, each with its own white border and ink outline) in two sizes, about ten to a 1.5 m piece, never a
+  stretched sheet: pieces laid end to end down to the ground. They fall **stop-motion**, six frames at 10 a second,
+  the big drops a third of a piece a frame and the small ones a sixth; a drop is only drawn whole, so no drop crosses a
+  seam, and each piece plays a few frames along from the one above, every other one mirrored, so the stack never shows
+  a repeat. **Wet paper** is washed a darker blue-grey
+  (`#B3C2DB`, multiplied over the art, on top of any Stare frost) and fades back to dry in its last 0.75 s.
+  **The guard dog** is big, soft and shaggy, never scary: cream fur (`#EFDDBE`, the far legs `#D6B98E`, his muzzle
+  `#FAF0DE`) with a **tufty scalloped outline**, floppy brown ears (`#A87A52`), a round ink nose, a red collar
+  (`#E2564B`) with a sunny tag (`#FFC56B`), and his pink tongue out whenever he's up. Facing right, 1.1 m sitting:
+  asleep curled with his head on his paws (eyes shut arcs), sitting up (ears lifted, a brow over a round shiny eye),
+  bounding stretched out (ears flying back) and gathered, eating with his head down at the ground and his tail up,
+  and drowsy (head up, eyes half shut). Turning is a paper flip like the birds'.
 - **The feeding spot (game):** level 2's park at The Pond's far end, where people feed the ducks (GAME.md
   section 16), drawn at the goose's 300 px a metre to match the rocks and jetty: a **park bench** (wood slats
   `#E9C79A` on dark navy iron, a little brass plaque, crumbs left on the seat); a green **litter bin** (`#6E9A78`)
