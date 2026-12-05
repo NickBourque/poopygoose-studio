@@ -1,0 +1,61 @@
+POOPY GOOSE: PRESS FACT SHEET
+https://poopygoose.studio/press/
+
+Game:           Poopy Goose
+Developer:      Poopy Goose Studio (Nick Bourque)
+Genre:          Side-scrolling platformer, in a little world made of paper
+Players:        1 or 2, with local couch co-op
+Status:         In development
+Platforms:      To be honked (not announced yet)
+Release date:   To be honked (not announced yet)
+Engine:         Unity
+Website:        https://poopygoose.studio/
+Press contact:  hello@poopygoose.studio
+
+
+IN ONE LINE
+
+Poopy Goose is a cozy-chaos platformer about a very cute goose with a very bad habit, waddling through a little world made of paper, for one or two players.
+
+
+IN A FEW PARAGRAPHS
+
+Poopy Goose is a side-scrolling platformer set in a little world made of paper: a diorama of flat cut-outs and stickers, from the reeds by the pond to the sun in the sky. It looks cozy. It plays properly tricky, never mean.
+
+The goose has missed his flock's flight south, after a long story involving a slice of bread, and his flight feathers picked that same week to fall out. So he's walking, with Bill, a grumpy mallard who has seen everything and wasn't impressed by any of it. Play alone and swap between the two birds whenever you like (whoever isn't walking rides in a backpack), or bring a friend for couch co-op.
+
+The goose honks at paper and it flips over: a shut gate swings open. He eats, and leaves plops behind him that hop him higher and hold switches down. Bill stares at things until they stop moving, and tosses scones from his backpack to anything hungry. Honk, waddle, plop, repeat.
+
+
+FEATURES
+
+- Honk at paper: the goose's honk flips paper cut-outs over to their other side.
+- The Drop: what comes out depends on what went in. Bread gives a plop that hops him higher in mid-air and holds switches down; beans plant a beanstalk.
+- Bill's Stare freezes what he looks at, and his Bread Toss feeds whatever's hungry, a leaping koi included.
+- Play alone, swapping between the birds whenever you like, or with a friend on the couch.
+- A world made of paper: flat cut-outs and stickers standing in a little diorama.
+- Properly tricky, never mean: tight controls, quick retries, and mishaps that are always yours.
+- Statues to improve and golden loaves to find.
+- Worlds: The Pond, and The Picnic Park, where the wind blows (always told before it comes).
+
+
+THE CHARACTERS
+
+Poopy Goose: a very cute goose with a very bad habit. Class: agent of chaos. Home: the pond (allegedly). Likes: bread, puddles, picnics. Signature move: The Drop.
+
+Bill: a mallard who has seen everything and wasn't impressed by any of it. The goose's partner, the second player in co-op, and the straight man to the chaos. Home: the pond (he was here first). Likes: quiet, order, not being honked at. Signature move: The Stare.
+
+
+THE STUDIO
+
+Poopy Goose Studio is the small independent game studio of Nick Bourque (https://nick-bourque.ca). The dev diary follows the game as it hatches: https://poopygoose.studio/devlog/
+
+
+IN THIS KIT
+
+- logo.png: the Poopy Goose Studio logo, on a transparent background
+- goose.png, bill.png: the two birds, on transparent backgrounds
+- poopy-goose-honk.jpg, poopy-goose-drop.jpg, poopy-goose-stare.jpg: stills from the game (1280 x 720, in development)
+- poopy-goose-honk.mp4, poopy-goose-drop.mp4, poopy-goose-stare.mp4: short clips from the game (1280 x 720, no sound, in development)
+
+You're welcome to use anything in this kit in coverage of Poopy Goose. For anything you don't see here, write to hello@poopygoose.studio.

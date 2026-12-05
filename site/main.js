@@ -91,3 +91,18 @@ const nav = document.querySelector('.nav');
 const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+/* ---------- copy buttons (the press kit's descriptions) ---------- */
+// A button with data-copy="<id>" copies that element's text, paragraphs kept apart. Shown only where the
+// clipboard can be written to.
+for (const button of document.querySelectorAll('[data-copy]')) {
+  const source = document.getElementById(button.dataset.copy);
+  if (!source || !navigator.clipboard) continue;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const text = [...source.querySelectorAll('p')].map(p => p.textContent.trim()).join('\n\n');
+    try { await navigator.clipboard.writeText(text); button.textContent = 'Copied!'; }
+    catch { button.textContent = 'Select it and copy'; }
+    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+  });
+}

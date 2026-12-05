@@ -28,9 +28,10 @@ itself, but the dev pages in `tools/` save their output through `serve.ps1`.
 | `site/paper-diorama.js` | The 3D paper world: island, pond, camera, and the goose's walking, turning, honking and flapping. |
 | `site/assets/goose-sprite.png` | The goose sprite, generated from `source/logo.jpg` (see below). |
 | `site/assets/bill-sprite.png` | Bill for his character file: the game's exported frames of him (standing about, and the Bread Toss), wearing the backpack, laid out by `tools/make-bill-sprite.html`. It reads the game repo, checked out next door, through `serve.ps1`'s `/game/`; re-export Bill and the backpack there first, then run it again. |
-| `site/main.js` | Sign-up form, footer year, header shadow. |
+| `site/main.js` | Sign-up form, the move clips, the press kit's Copy buttons, footer year, header shadow. |
 | `site/robots.txt`, `site/sitemap.xml`, `site/llms.txt` | For search engines and AI assistants (see "Search and AI"). |
 | `site/devlog/` | The dev diary: its list (`index.html`), one folder per diary, their stickers (`img/`) and the RSS feed, which also holds each diary's email (`feed.xml`). |
+| `site/press/` | The press kit: its page, `fact-sheet.txt` (the same words, for the zip), the stills and clips (`media/`) and the zip of everything, made by `tools/make-press-kit.ps1` (see "Press kit"). |
 | `source/` | The original artwork: logo, 3D render, turnaround video. |
 | `tools/` | Dev pages for building and checking the art (open them through the local server). |
 | `assets-3d/`, `image-to-3d/`, `explorations/` | The earlier 3D-goose experiments, kept for reference. |
@@ -111,6 +112,25 @@ What makes a good one: 4 to 8 seconds, one idea, no menus, nothing on screen the
    | `drop` (The Pond) | 1.5 | 5 | `1280:720:560:140` |
    | `stare` (The Pond, level 3's planks) | 2 | 7.5 | `1280:720:380:220` |
 3. Check the card on the local server, then commit the clips with the page.
+
+## Press kit
+
+<https://poopygoose.studio/press/> is for anyone writing about the game: the fact sheet, a one-line and a
+few-paragraph description (each with a Copy button), the features, three stills and clips, the logo and both
+birds, and a zip of all of it. It is linked from every page's footer. Its words follow the same rule as the
+rest of the site (nothing GAME.md doesn't back up, platforms and date "to be honked"), and
+`site/press/index.html` and `site/press/fact-sheet.txt` say the same things: change them together.
+
+The stills and clips (1280 x 720, no sound) are cut from the same recordings and crops as the home page's
+move clips ("Game clips"), and the zip holds them with the fact sheet, `assets/logo.png` and the two birds'
+`*-paper.png`. After changing any of them, build it all again:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\make-press-kit.ps1
+```
+
+It reads the recordings from `_scratch/clips-raw/` (or `-Raw <folder>`); `-ZipOnly` just zips what's there.
+If the zip's size changes, change it on the page's "Download everything" button too.
 
 ## Publishing
 

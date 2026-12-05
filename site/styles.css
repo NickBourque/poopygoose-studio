@@ -349,3 +349,41 @@ p { margin: 0 0 1em; }
   .post-card { grid-template-columns: 1fr; }
   .post-card img { display: none; }
 }
+
+/* ---------- Press kit (site/press/) ---------- */
+.press-head { max-width: 1080px; }
+.press-head .lede { max-width: 52ch; }
+.press { max-width: 1080px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) clamp(56px, 8vw, 96px); display: grid; gap: clamp(40px, 6vw, 72px); }
+.press h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.press-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 48px); align-items: start; }
+.press-row:first-child { grid-template-columns: .9fr 1.1fr; }
+.press-facts { rotate: -.6deg; }
+.press-facts .facts { margin-bottom: 18px; }
+.press-facts dd a, .press-section a, .press-ask a { font-weight: 800; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.press-small { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+.press-words h2 + .press-quote { margin-top: .4em; }
+.press-words h2:not(:first-child) { margin-top: 1.4em; }
+.press-quote { margin: 0 0 12px; padding: 4px 0 4px 20px; border-left: 4px solid var(--orange); color: var(--ink-soft); }
+.press-quote p { margin: 0 0 .8em; }
+.press-quote p:last-child { margin-bottom: 0; }
+.press-list { padding-left: 1.2em; display: grid; gap: .5em; max-width: 70ch; }
+.press-list li::marker { color: var(--orange); }
+.press-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 18px; }
+.press-shots figure { margin: 0; }
+.press-shots img { width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); }
+.press-shots figcaption, .press-art figcaption { font-weight: 700; color: var(--ink-soft); margin-top: 12px; font-size: .98rem; }
+.press-shots figcaption a, .press-art figcaption a { display: inline-block; }
+.press-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 18px; align-items: start; }
+.press-art .card { margin: 0; padding: 22px; display: grid; gap: 4px; }
+.press-art .card:nth-child(odd) { rotate: -1deg; }
+.press-art .card:nth-child(even) { rotate: 1deg; }
+.press-art img { height: 200px; width: auto; max-width: 100%; margin: 0 auto 8px; object-fit: contain; }
+.press-art strong { color: var(--ink); }
+.press-ask { rotate: .8deg; }
+.press-ask h2 { margin-top: 0; }
+.press-ask p:last-child { margin-bottom: 0; }
+
+@media (max-width: 860px) {
+  .press-row, .press-row:first-child, .press-shots, .press-art { grid-template-columns: 1fr; }
+  .press-art img { height: 180px; }
+}
