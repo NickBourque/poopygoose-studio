@@ -116,21 +116,32 @@ What makes a good one: 4 to 8 seconds, one idea, no menus, nothing on screen the
 ## Press kit
 
 <https://poopygoose.studio/press/> is for anyone writing about the game: the fact sheet, a one-line and a
-few-paragraph description (each with a Copy button), the features, three stills and clips, the logo and both
-birds, and a zip of all of it. It is linked from every page's footer. Its words follow the same rule as the
+few-paragraph description (each with a Copy button), the features, nine screenshots, three clips, the logo
+and both birds, and a zip of all of it. It is linked from every page's footer. Its words follow the same rule as the
 rest of the site (nothing GAME.md doesn't back up, platforms and date "to be honked"), and
 `site/press/index.html` and `site/press/fact-sheet.txt` say the same things: change them together.
 
-The stills and clips (1280 x 720, no sound) are cut from the same recordings and crops as the home page's
-move clips ("Game clips"), and the zip holds them with the fact sheet, `assets/logo.png` and the two birds'
-`*-paper.png`. After changing any of them, build it all again:
+What's in `site/press/media/`, and where it comes from:
+
+- `screens/poopy-goose-<shot>.png`: the screenshots, 1920 x 1080, captured in the game by the game's agent
+  (the originals and two not used, `park-jelly` and `scone-toss`, are in `_scratch/press-raw/`, gitignored).
+  Keep to what the site has already shown: nothing of giving up, nor of The Picnic Park past its first two levels.
+- `goose.png`, `bill.png`, `birds.png`: the birds about 1500 px tall on transparent backgrounds, exported
+  from the game's art.
+- `poopy-goose-<move>.mp4` and `.jpg`: the clips (1280 x 720, no sound) and their thumbnails, cut from the
+  same recordings and crops as the home page's move clips ("Game clips").
+- `thumbs/`: the page's WebP thumbnails of the screenshots and birds.
+
+The zip holds the screenshots, clips, birds, `assets/logo.png` and the fact sheet. After adding or changing
+any of them, build it all again:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\make-press-kit.ps1
 ```
 
-It reads the recordings from `_scratch/clips-raw/` (or `-Raw <folder>`); `-ZipOnly` just zips what's there.
-If the zip's size changes, change it on the page's "Download everything" button too.
+It recuts the clips from `_scratch/clips-raw/` (or `-Raw <folder>`; `-ZipOnly` keeps the ones there), then
+makes the thumbnails and the zip. A new screenshot also needs its `<figure>` on the page. If the zip's size
+changes, change it on the page's "Download everything" button too.
 
 ## Publishing
 

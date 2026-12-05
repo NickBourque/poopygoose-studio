@@ -54,8 +54,8 @@ Poopy Goose Studio is the small independent game studio of Nick Bourque (https:/
 IN THIS KIT
 
 - logo.png: the Poopy Goose Studio logo, on a transparent background
-- goose.png, bill.png: the two birds, on transparent backgrounds
-- poopy-goose-honk.jpg, poopy-goose-drop.jpg, poopy-goose-stare.jpg: stills from the game (1280 x 720, in development)
+- goose.png, bill.png, birds.png: the two birds, alone and together, about 1500 px tall, on transparent backgrounds
+- screenshots/: nine screenshots from the game (1920 x 1080 PNG, in development)
 - poopy-goose-honk.mp4, poopy-goose-drop.mp4, poopy-goose-stare.mp4: short clips from the game (1280 x 720, no sound, in development)
 
 You're welcome to use anything in this kit in coverage of Poopy Goose. For anything you don't see here, write to hello@poopygoose.studio.

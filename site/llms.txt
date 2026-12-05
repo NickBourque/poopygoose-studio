@@ -51,7 +51,7 @@ Poopy Goose Studio, the small independent game studio of Nick Bourque. The game 
 - [Home](https://poopygoose.studio/): the game, the goose's and Bill's character files, and the questions above
 - [Dev diary](https://poopygoose.studio/devlog/): notes from development, newest first
 - [Dev diary RSS feed](https://poopygoose.studio/devlog/feed.xml): every diary in full
-- [Press kit](https://poopygoose.studio/press/): the fact sheet, descriptions to copy, the logo, the two birds, and stills and clips from the game, free to use in coverage
+- [Press kit](https://poopygoose.studio/press/): the fact sheet, descriptions to copy, the logo, the two birds, and screenshots and clips from the game, free to use in coverage
 - [Fact sheet](https://poopygoose.studio/press/fact-sheet.txt): the press kit as plain text
 
 ## Dev diaries
