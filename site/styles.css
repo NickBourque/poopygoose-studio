@@ -330,6 +330,7 @@ p { margin: 0 0 1em; }
 .sticker { float: right; width: min(38%, 220px); margin: .2em 0 1em 28px; text-align: center; rotate: 3deg; }
 .sticker.left { float: left; margin: .2em 28px 1em 0; rotate: -3deg; }
 .sticker.tall { width: min(30%, 160px); }
+.sticker.wide { float: none; clear: both; width: min(100%, 560px); margin: 1.4em auto 1.6em; rotate: -1deg; } /* a row of art, between paragraphs */
 .nav nav a[aria-current="page"] { background-size: 100% 3px; }
 .sticker img { margin: 0 auto; filter: drop-shadow(0 10px 12px rgba(72, 35, 25, .2)); }
 .sticker figcaption { font: 800 .85rem/1.3 var(--body); color: var(--ink-soft); margin-top: 10px; }
@@ -344,6 +345,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 560px) {
   .sticker, .sticker.left { float: none; width: min(60%, 220px); margin: 1.2em auto; }
   .sticker.tall { width: min(45%, 160px); }
+  .sticker.wide { width: 100%; }
   .post-card { grid-template-columns: 1fr; }
   .post-card img { display: none; }
 }

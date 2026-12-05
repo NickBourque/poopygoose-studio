@@ -54,6 +54,7 @@ Poopy Goose Studio, the small independent game studio of Nick Bourque. The game 
 
 ## Dev diaries
 
+- [#002 That's The Pond. Mind the wind. (5 December 2026)](https://poopygoose.studio/devlog/mind-the-wind/): The Pond, the first world, is finished at four levels. Level 3, "Throw Me a Scone", gives Bill the Bread Toss (blueberry scones from his backpack) and a koi that leaps for them and can be frozen mid-leap with The Stare and climbed. Level 4, "Full of Beans", has a can of beans: a bean plop plants a beanstalk, and 30 seconds of Super Toots cross wide gaps. The levels are picked from a map that's a paper board game, and progress is saved. Plus new plop animations and sounds, and a way to give up. The next world, The Picnic Park, is a blustery town park where the wind (never random, always told 0.75 s ahead) pushes birds in the air; its first two levels are "Blustery" and "Jelly on a Plate".
 - [#001 Two birds. One backpack. (17 November 2026)](https://poopygoose.studio/devlog/two-birds-one-backpack/): Bill the mallard joins the goose and rides in a backpack, The Drop gets a rethink (plops give a hop in mid-air and hold pressure plates down), a stone swan statue gets improved, a second level called Crumbs hatches, and the game gets its sounds.
 
 ## Optional
