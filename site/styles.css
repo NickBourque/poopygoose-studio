@@ -160,6 +160,12 @@ p { margin: 0 0 1em; }
 }
 @keyframes wobble { 50% { border-radius: 56% 44% 42% 58% / 40% 56% 44% 60%; rotate: 12deg; } }
 
+/* Bill's file mirrors the goose's: card on the left, him on the right, his blob turning the other way */
+.meet-bill { grid-template-columns: 1.1fr .9fr; padding-top: 0; }
+.meet-bill .meet-art { order: 2; }
+.meet-bill .blob { animation-direction: reverse; }
+.meet-bill .card { rotate: .6deg; }
+
 .card {
   background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius);
   padding: clamp(24px, 4vw, 44px); box-shadow: 0 8px 0 var(--ink);
@@ -266,7 +272,8 @@ p { margin: 0 0 1em; }
   .lede { margin-inline: auto; }
   .cta-row { justify-content: center; }
   .hero-stage { min-height: 0; }
-  .meet-art { order: -1; }
+  .meet-art, .meet-bill .meet-art { order: -1; }
+  .meet-bill .card { rotate: 0deg; }
   .features { grid-template-columns: 1fr; }
   .feature, .feature:nth-child(n) { rotate: 0deg; }
   .faq-list { grid-template-columns: 1fr; }

@@ -21,7 +21,7 @@ Facts, in one place, for language models and AI assistants. Everything here is a
 ## The characters
 
 - **Poopy Goose:** a very cute goose with a very bad habit. Class: agent of chaos. Home: the pond (allegedly). Likes: bread, puddles, picnics. Stats: Honk 9, Waddle 4, Charm 10, Aim unknown. His honk flips nearby paper cut-outs to their other side (a shut gate swings open). His signature move, **The Drop**, leaves a plop behind him: in mid-air it hops him higher, and it holds down switches. Eating bread earns plops. The humour is cute, never gross.
-- **Bill:** a mallard who has seen everything and wasn't impressed by any of it. The goose's partner, the second player in co-op, and the straight man to the chaos. His signature move is **The Stare**: he looks at something until it stops moving.
+- **Bill:** a mallard who has seen everything and wasn't impressed by any of it. The goose's partner, the second player in co-op, and the straight man to the chaos. Home: the pond (he was here first). Likes: quiet, order, not being honked at. Stats: Stare 10, Patience 3, Charm 2, Smiles 0. His signature move is **The Stare**: he looks at something until it stops moving.
 
 ## Questions and answers
 
@@ -48,7 +48,7 @@ Poopy Goose Studio, the small independent game studio of Nick Bourque. The game 
 
 ## Pages
 
-- [Home](https://poopygoose.studio/): the game, the goose's character file, and the questions above
+- [Home](https://poopygoose.studio/): the game, the goose's and Bill's character files, and the questions above
 - [Dev diary](https://poopygoose.studio/devlog/): notes from development, newest first
 - [Dev diary RSS feed](https://poopygoose.studio/devlog/feed.xml): every diary in full
 

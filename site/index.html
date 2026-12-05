@@ -133,7 +133,7 @@
       <div class="hero-copy">
         <p class="pill"><span class="dot" aria-hidden="true"></span> A game in the nest</p>
         <h1>One goose.<br>Zero <span class="squiggle">manners.</span></h1>
-        <p class="lede">Poopy Goose is a cozy-chaos platformer about a very cute goose with a very bad habit, waddling through a little world made of paper. We're hatching it right now. Come waddle along.</p>
+        <p class="lede">Poopy Goose is a cozy-chaos platformer about a very cute goose with a very bad habit, waddling through a little world made of paper. For one or two players: bring a friend on the couch, and they're Bill, a grumpy mallard. We're hatching it right now.</p>
         <div class="cta-row">
           <a class="btn" href="#flock">Join the flock</a>
           <a class="btn btn-ghost" href="#goose">Meet the goose</a>
@@ -201,6 +201,43 @@
           <li><span>Waddle</span><meter min="0" max="10" value="4">4 of 10</meter><b>4</b></li>
           <li><span>Charm</span><meter min="0" max="10" value="10">10 of 10</meter><b>10</b></li>
           <li class="stat-unknown"><span>Aim</span><span class="bar-unknown" role="img" aria-label="unknown"></span><b>???</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MEET BILL -->
+    <section class="meet meet-bill" id="bill">
+      <div class="meet-art">
+        <div class="blob" aria-hidden="true"></div>
+        <div class="paper-solo" id="meet-bill" role="img"
+             aria-label="Close-up of Bill, a grumpy paper mallard, standing with his wings crossed and his backpack on, on a little patch of grass. Use the buttons below to make him move.">
+          <img class="paper-fallback" src="assets/bill-paper.png" alt="" width="330" height="396">
+        </div>
+        <div class="moves" role="group" aria-label="Make Bill move">
+          <button type="button" class="move" data-bill="stare">Stare</button>
+          <button type="button" class="move" data-bill="flip">Flip</button>
+          <button type="button" class="move" data-bill="look">Look about</button>
+          <button type="button" class="move" data-bill="toss">Toss</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Character file #002</p>
+        <h2>Meet Bill</h2>
+        <p>A mallard who has seen everything and wasn't impressed by any of it. Bring a friend to play him, or swap to him whenever you like. He'd rather not say why he's helping.</p>
+
+        <dl class="facts">
+          <div><dt>Class</dt><dd>The straight man</dd></div>
+          <div><dt>Home</dt><dd>The pond (he was here first)</dd></div>
+          <div><dt>Likes</dt><dd>Quiet. Order. Not being honked at</dd></div>
+          <div><dt>Signature move</dt><dd>The Stare</dd></div>
+        </dl>
+
+        <ul class="stats" aria-label="Bill's stats">
+          <li><span>Stare</span><meter min="0" max="10" value="10">10 of 10</meter><b>10</b></li>
+          <li><span>Patience</span><meter min="0" max="10" value="3">3 of 10</meter><b>3</b></li>
+          <li><span>Charm</span><meter min="0" max="10" value="2">2 of 10</meter><b>2</b></li>
+          <li><span>Smiles</span><meter min="0" max="10" value="0">0 of 10</meter><b>0</b></li>
         </ul>
       </div>
     </section>
@@ -328,12 +365,14 @@
 
   <script src="main.js" defer></script>
   <script type="module">
-    import { mountPaperGoose } from './paper-diorama.js';
-    const [, meet] = await Promise.all([
+    import { mountPaperGoose, mountPaperBill } from './paper-diorama.js';
+    const [, meet, bill] = await Promise.all([
       mountPaperGoose(document.getElementById('paper-world')),
       mountPaperGoose(document.getElementById('meet-goose'), { mode: 'solo' }),
+      mountPaperBill(document.getElementById('meet-bill')),
     ]);
     for (const b of document.querySelectorAll('[data-move]')) b.addEventListener('click', () => meet[b.dataset.move]());
+    for (const b of document.querySelectorAll('[data-bill]')) b.addEventListener('click', () => bill[b.dataset.bill]());
     document.documentElement.classList.add('has-paper');
   </script>
 </body>

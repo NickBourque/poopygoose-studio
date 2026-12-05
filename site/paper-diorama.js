@@ -2,7 +2,7 @@
 // the 2D goose waddling about. When he turns, the sheet flips round and its reverse side (the same
 // drawing, mirrored) shows him facing the other way.
 import * as THREE from 'three';
-import { gooseAtlas, loadGoose, GOOSE_FRAME, scenery, PAL } from './paper-art.js';
+import { gooseAtlas, loadGoose, GOOSE_FRAME, scenery, PAL, INK, sticker, drawScone } from './paper-art.js';
 
 const tex = canvas => { const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 const smooth = p => p * p * (3 - 2 * p);
@@ -327,4 +327,203 @@ export async function mountPaperGoose(container, opts = {}) {
   requestAnimationFrame(frame);
 
   return { honk, flip, waddle, flap, renderer, scene, camera, goose, _update: update };
+}
+
+// ---------- Bill ----------
+// His frames from the game's own sheets, wearing his backpack as he does in the game (shut: nobody's in it),
+// laid out by tools/make-bill-sprite.html (the site can't load the game's sheets: only site/ is published):
+// standing about facing us, and the Bread Toss's reach, pull and throw. Keep in step with it.
+const BILL = {
+  url: new URL('./assets/bill-sprite.png', import.meta.url).href,
+  frames: ['idle', 'blink', 'stare', 'glance-left', 'glance-right', 'brow', 'toss-reach', 'toss-pull', 'toss'],
+  cell: { w: 330, h: 396 }, groundY: 361.3, centerX: 180,
+  fist: [310, 130], // where his fist is in the throw frame (cell px), where the scone leaves it
+};
+// The Bread Toss's timing (the game's BreadToss and BirdAnimator, at 1.5 times as long, so it reads on a page):
+// reaching into the bag, then pulling a scone out, then the throw frame, swinging forward 10° and back.
+const TOSS = { reach: 0.18, throwAt: 0.36, throwFor: 0.53, lean: 10 * Math.PI / 180, leanFor: 0.38 };
+
+// Bill's "…" bubble from The Stare: the honk bubble's shape with three dots in it.
+function dotsBubble() {
+  const c = document.createElement('canvas'); c.width = 360; c.height = 230;
+  const g = c.getContext('2d');
+  g.translate(10, 4); g.lineJoin = g.lineCap = 'round';
+  const p = new Path2D('M 40 30 L 320 22 C 344 22 350 40 348 60 L 340 150 C 338 170 322 178 300 178 L 150 180 L 90 222 L 104 180 L 50 180 C 28 180 18 166 20 146 L 20 52 C 20 36 28 30 40 30 Z');
+  g.fillStyle = PAL.white; g.fill(p); g.strokeStyle = INK; g.lineWidth = 11; g.stroke(p);
+  g.fillStyle = INK;
+  for (const x of [124, 184, 244]) { g.beginPath(); g.arc(x, 104, 15, 0, Math.PI * 2); g.fill(); }
+  return sticker(c, 12);
+}
+
+/**
+ * Bill on his own little grass disc, for his character file: he stands about facing us, blinks, and now
+ * and then looks about or puts his brows up (DESIGN.md, Bill's motion), wearing his backpack. Returns { stare, flip, look,
+ * scowl, toss }
+ * for buttons; tapping him stares too.
+ */
+export async function mountPaperBill(container) {
+  const img = new Image(); img.src = BILL.url;
+  await Promise.all([img.decode(), document.fonts.ready]);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y';
+  container.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight('#ffffff', '#d8c8ae', 1.55));
+  const sun = new THREE.DirectionalLight('#fff6e8', 0.8); sun.position.set(-4, 8, 6); scene.add(sun);
+  // the same close-up camera as the goose's
+  const FOV = 24, camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
+  const lookAt = new THREE.Vector3(0, 1.35, 0), camDir = new THREE.Vector3(0, 1.05, 8.3).normalize();
+  const minDist = 6.4, fitW = 4.8, fitH = 3.3, camBase = new THREE.Vector3();
+
+  scene.add(island(blobShape(2.4, 1.2, 0.04, 5), 0.3));
+  const sway = [];
+  for (const [x, z, c] of [[-1.8, -0.3, '#FFC56B'], [1.7, -0.4, PAL.white], [-1.2, 0.6, PAL.white]]) {
+    const f = standee(scenery.flower(c), 0.55, { shadow: 0.4 }); f.position.set(x, 0, z); scene.add(f);
+    sway.push({ obj: f.userData.sheet, phase: Math.random() * 6 });
+  }
+
+  // Bill: one sheet showing one frame of the row; feet at y = 0, his middle on the turning axis
+  const map = tex(img); map.repeat.set(1 / BILL.frames.length, 1);
+  const H = 2.41, W = H * BILL.cell.w / BILL.cell.h;
+  const geo = new THREE.PlaneGeometry(W, H);
+  geo.translate(W * (0.5 - BILL.centerX / BILL.cell.w), H / 2 - H * (1 - BILL.groundY / BILL.cell.h), 0);
+  const sheet = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }));
+  const bill = new THREE.Group(); bill.add(sheet); bill.position.z = 0.25; scene.add(bill);
+  const shadow = blobShadow(W * 0.6, W * 0.2, 0.4); shadow.position.set(0, 0.025, 0.25); scene.add(shadow);
+  const setFrame = name => map.offset.set(BILL.frames.indexOf(name) / BILL.frames.length, 0);
+  setFrame('idle');
+  const bubble = standee(dotsBubble(), 0.8, { shadow: 0 }); bubble.visible = false; scene.add(bubble);
+  const sconeCanvas = (() => { const c = document.createElement('canvas'); c.width = 200; c.height = 200; drawScone(c.getContext('2d')); return sticker(c, 10); })();
+
+  // ---------- behaviour ----------
+  let t = 0, dir = 1, turnT = -1, turnFrom = 0;
+  let stareUntil = -1, browUntil = -1, blinkUntil = -1, nextBlink = 1.8, look = null, nextFidget = 5 + Math.random() * 6;
+  const stare = () => { stareUntil = t + 1.6; look = null; bubble.visible = true; bubble.userData.t0 = t; };
+  const flip = () => { if (turnT < 0) { turnT = 0; turnFrom = bill.rotation.y; } };
+  // looking about, paranoid: a darting glance one way, then the other, each held a moment
+  const lookAbout = () => { const first = Math.random() < 0.5 ? 'glance-left' : 'glance-right'; look = { t0: t, first, second: first === 'glance-left' ? 'glance-right' : 'glance-left' }; };
+  const scowl = () => { browUntil = t + 1.3; look = null; };
+  // The Bread Toss (GAME.md section 4): he reaches back over his shoulder into the backpack, pulls out a blueberry
+  // scone and lobs it forward, the way he faces, onto the grass. It sits a while, then pops away; a few at most.
+  let tossedAt = -Infinity;
+  const scones = [];
+  const toss = () => {
+    if (t - tossedAt < TOSS.throwAt + TOSS.throwFor) return;
+    tossedAt = t; look = null; stareUntil = browUntil = -1;
+    const s = standee(sconeCanvas, 0.58, { groundPx: 192, shadow: 0.5 });
+    const k = H / BILL.cell.h, fist = [(BILL.fist[0] - BILL.centerX) * k, (BILL.groundY - BILL.fist[1]) * k];
+    s.userData = { ...s.userData, t0: t + TOSS.throwAt, from: [dir * fist[0], fist[1], 0.35],
+      to: [dir * (1.3 + Math.random() * 0.3), 0, 0.75 + Math.random() * 0.2] /* in front of the flowers */, spin: dir * (5 + Math.random() * 3) };
+    s.visible = false; scene.add(s); scones.push(s);
+    while (scones.length > 4) scene.remove(scones.shift());
+  };
+
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  renderer.domElement.addEventListener('pointerdown', e => {
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    if (ray.intersectObject(sheet).length) stare();
+  });
+  let lean = new THREE.Vector2(), leanTarget = new THREE.Vector2();
+  container.addEventListener('pointermove', e => {
+    const r = container.getBoundingClientRect();
+    leanTarget.set(((e.clientX - r.left) / r.width - 0.5) * 2, ((e.clientY - r.top) / r.height - 0.5) * 2);
+  });
+  container.addEventListener('pointerleave', () => leanTarget.set(0, 0));
+
+  function update(dt) {
+    t += dt;
+    // every 5-11s he either looks about or puts his brows up, never both (not with reduced motion)
+    if (!reduceMotion && t > nextFidget) {
+      if (t > stareUntil && t > browUntil && !look) (Math.random() < 0.5 ? lookAbout : scowl)();
+      nextFidget = t + 5 + Math.random() * 6;
+    }
+    let frame = 'idle', jolt = 0;
+    if (look) {
+      const age = t - look.t0;
+      if (age < 0.7) frame = look.first;
+      else if (age < 1.4) frame = look.second;
+      else look = null;
+      // his body jolts about 2° after each glance
+      for (const at of [0, 0.7]) if (age > at && age < at + 0.15) jolt = Math.sin((age - at) / 0.15 * Math.PI) * 0.035 * (at ? -1 : 1);
+    }
+    if (t < browUntil) frame = 'brow';
+    const sinceToss = t - tossedAt;
+    if (sinceToss < TOSS.reach) frame = 'toss-reach';
+    else if (sinceToss < TOSS.throwAt) frame = 'toss-pull';
+    else if (sinceToss < TOSS.throwAt + TOSS.throwFor) frame = 'toss';
+    const swing = sinceToss - TOSS.throwAt, tossLean = swing > 0 && swing < TOSS.leanFor ? Math.sin(swing / TOSS.leanFor * Math.PI) * TOSS.lean : 0;
+    if (t < stareUntil) frame = 'stare';
+    // scones in flight: a lob from his shoulder, spinning, a bump on landing; then they sit, and pop away after 6s
+    for (const s of scones) {
+      const { t0, from, to, spin } = s.userData, age = t - t0, FLIGHT = 0.55;
+      s.visible = age >= 0;
+      if (age < 0) continue;
+      const p = Math.min(1, age / FLIGHT);
+      s.position.set(from[0] + (to[0] - from[0]) * p, from[1] * (1 - p) + Math.sin(p * Math.PI) * 0.9, from[2] + (to[2] - from[2]) * p);
+      const sheetS = s.userData.sheet;
+      s.children[1].visible = p >= 1; // its shadow, once it's down
+      sheetS.rotation.z = p < 1 ? -spin * age : 0;
+      const bump = age > FLIGHT && age < FLIGHT + 0.2 ? Math.sin((age - FLIGHT) / 0.2 * Math.PI) * 0.12 : 0;
+      sheetS.scale.set(1 + bump, 1 - bump, 1);
+      if (age > 6) s.scale.setScalar(Math.max(0.001, 1 - (age - 6) / 0.3));
+      if (age > 6.3) s.visible = false;
+    }
+    if (frame === 'idle' && t < blinkUntil) frame = 'blink';
+    if (t > nextBlink) { blinkUntil = t + 0.14; nextBlink = t + 2 + Math.random() * 3; }
+    setFrame(frame);
+
+    // the paper flip: half a turn in 0.34s with a little hop, darkening edge-on
+    if (turnT >= 0) {
+      turnT += dt;
+      const p = Math.min(1, turnT / 0.34);
+      bill.rotation.y = turnFrom + Math.PI * smooth(p);
+      bill.position.y = Math.sin(p * Math.PI) * 0.2;
+      if (p >= 1) { dir = -dir; bill.rotation.y = dir > 0 ? 0 : Math.PI; bill.position.y = 0; turnT = -1; }
+    }
+    sheet.rotation.z = jolt - tossLean; // swinging forward as he throws
+    sheet.material.color.setScalar(1 - 0.28 * Math.abs(Math.sin(bill.rotation.y)));
+    shadow.scale.setScalar(1 - bill.position.y * 0.8);
+
+    if (bubble.visible) {
+      const age = t - bubble.userData.t0;
+      const s = age < 0.15 ? smooth(age / 0.15) * 1.1 : age < 1.4 ? 1 : Math.max(0, 1 - (age - 1.4) / 0.2);
+      bubble.scale.setScalar(Math.max(0.001, s));
+      bubble.position.set(0.55 * dir, H * 0.86, 0.3);
+      if (age > 1.6) bubble.visible = false;
+    }
+    for (const s of sway) s.obj.rotation.z = reduceMotion ? 0 : Math.sin(t * 1.3 + s.phase) * 0.04;
+
+    lean.lerp(leanTarget, 1 - Math.pow(0.02, dt));
+    camera.position.set(camBase.x + lean.x * 0.8, camBase.y - lean.y * 0.5, camBase.z);
+    camera.lookAt(lookAt);
+  }
+
+  const resize = () => {
+    const w = container.clientWidth, h = container.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const tanV = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+    camBase.copy(lookAt).addScaledVector(camDir, Math.max(minDist, fitW / 2 / (tanV * camera.aspect), fitH / 2 / tanV));
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(container); resize();
+
+  let visible = true, last = performance.now();
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { last = performance.now(); requestAnimationFrame(frame); } }).observe(container);
+  function frame(now) {
+    if (!visible) return;
+    update(Math.min(0.05, (now - last) / 1000)); last = now;
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  return { stare, flip, look: lookAbout, scowl, toss };
 }

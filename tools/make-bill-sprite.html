@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make Bill sprite</title>
+<!--
+  Dev page: lays out the site's Bill (his character file on the home page) from the game's own exported sheets,
+  wearing his backpack the way the game wears it (the game repo's Tools/ArtExport/backpack.html preview, and
+  BackpackLayer in Unity): the shut bag behind him, his frame, the strap over it, then his arm on top. Saves
+  through the local preview server's PUT route:
+  - site/assets/bill-sprite.png: one row of FRAMES below (the site can't load the rig or the game's sheets: only
+    site/ is published)
+  - site/assets/bill-paper.png: his idle frame alone, shown until the diorama runs
+  It reads the game repo (checked out next to this one) through serve.ps1's /game/. Re-export Bill and the
+  backpack in the game first when their art changes, then run this again. Keep FRAMES, CELL and the feet in step
+  with BILL in site/paper-diorama.js.
+-->
+<style>body { font: 14px/1.5 system-ui; margin: 16px; background: #9DB38F; } canvas { max-width: 100%; display: block; margin-top: 8px; }</style>
+</head>
+<body>
+<pre id="log">working…</pre>
+<script type="module">
+  import { BACKPACK_WORN, BACKPACK_BOTTOM, BACKPACK_M_PER_UNIT } from '../site/paper-art.js';
+  // The site's frames, by their number in the game's bill-frames.png (ProjectSetup.cs sets the same numbers):
+  // standing about facing us (his Stare is in the honk's frame), then the Bread Toss: reaching into the bag,
+  // pulling a scone out, and the throw.
+  const FRAMES = [
+    ['idle', 0], ['blink', 1], ['stare', 2], ['glance-left', 58], ['glance-right', 59], ['brow', 60],
+    ['toss-reach', 78], ['toss-pull', 79], ['toss', 42],
+  ];
+  // The game's sheets (Tools/ArtExport/bill-frames.html and backpack.html).
+  const BILL = { sheet: '/game/Assets/Art/Bill/bill-frames.png', arm: '/game/Assets/Art/Bill/bill-arm.png',
+    bounce: '/game/Assets/Art/Bill/bill-bounce.json', straps: '/game/Assets/Art/Bill/bill-straps.json',
+    cols: 7, cell: [300, 396], height: 1.59, pivot: [0.5, 0.0875] };
+  // the backpack's sheet: 300 x 400 cells at 300 px a metre, its 280 x 240 box drawn at (20, 95), scaled by BAG_S
+  const BAG = { sheet: '/game/Assets/Art/Props/backpack.png', cols: 6, cell: [300, 400], pxPerM: 300, x: 20, y: 95,
+    shut: 0, strap: 11, standingStrap: 12 };
+  const BAG_S = BACKPACK_M_PER_UNIT * BAG.pxPerM;
+  // The site's cell: the game's, with room on the left for the bag, which hangs out behind him.
+  const PAD = 30, CELL = { w: BILL.cell[0] + PAD, h: BILL.cell[1] };
+
+  const lines = [], log = s => { lines.push(s); document.getElementById('log').textContent = lines.join('\n'); };
+  const put = async (file, canvas) => (await fetch('/' + file, { method: 'PUT', body: await new Promise(r => canvas.toBlob(r, 'image/png')) })).status;
+  const image = async url => { const i = new Image(); i.src = url + '?' + Date.now(); await i.decode(); return i; };
+  const json = async url => (await fetch(url + '?' + Date.now())).json();
+  // Unity draws paper with an alpha clip at 0.4 (DESIGN.md section 11), so a layer laid over him has no
+  // see-through fringe; cut the arm the same way, as the game's preview does.
+  function alphaClip(img) {
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height);
+    for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] >= 0.4 * 255 ? 255 : 0;
+    g.putImageData(d, 0, 0);
+    return c;
+  }
+
+  try {
+    const [sheet, arm, bag, bounce, straps] = await Promise.all([
+      image(BILL.sheet), image(BILL.arm).then(alphaClip), image(BAG.sheet), json(BILL.bounce), json(BILL.straps)]);
+    const [cw, ch] = BILL.cell, mPerPx = BILL.height / ch, bagScale = 1 / BAG.pxPerM / mPerPx;
+    const bagPivot = { x: (BAG.x + BACKPACK_BOTTOM.x * BAG_S) / BAG.cell[0], y: 1 - (BAG.y + BACKPACK_BOTTOM.y * BAG_S) / BAG.cell[1] };
+    const [atX, atY] = BACKPACK_WORN.bill;
+
+    const out = document.createElement('canvas'); out.width = CELL.w * FRAMES.length; out.height = CELL.h;
+    const og = out.getContext('2d');
+    const cells = [];
+    for (const [i, [name, frame]] of FRAMES.entries()) {
+      const c = document.createElement('canvas'); c.width = CELL.w; c.height = CELL.h;
+      const g = c.getContext('2d');
+      const fx = (frame % BILL.cols) * cw, fy = Math.floor(frame / BILL.cols) * ch;
+      const feet = [PAD + BILL.pivot[0] * cw, (1 - BILL.pivot[1]) * ch];
+      const bx = feet[0] + atX / mPerPx - bagPivot.x * BAG.cell[0] * bagScale;
+      const by = feet[1] - (atY + (bounce[frame] ?? 0)) / mPerPx - (1 - bagPivot.y) * BAG.cell[1] * bagScale;
+      const bagCell = k => g.drawImage(bag, (k % BAG.cols) * BAG.cell[0], Math.floor(k / BAG.cols) * BAG.cell[1], ...BAG.cell,
+        bx, by, BAG.cell[0] * bagScale, BAG.cell[1] * bagScale);
+      bagCell(BAG.shut);                                   // the bag, behind him
+      g.drawImage(sheet, fx, fy, cw, ch, PAD, 0, cw, ch);  // Bill
+      bagCell(straps[frame] ? BAG.standingStrap : BAG.strap);
+      g.drawImage(arm, fx, fy, cw, ch, PAD, 0, cw, ch);    // his arm, over the strap
+      og.drawImage(c, i * CELL.w, 0);
+      cells.push(c);
+      log(`${i} ${name} (game frame ${frame})`);
+    }
+    document.body.append(out);
+    log(`bill-sprite.png: ${await put('site/assets/bill-sprite.png', out)} (${out.width} x ${out.height}, cells ${CELL.w} x ${CELL.h})`);
+    log(`bill-paper.png: ${await put('site/assets/bill-paper.png', cells[0])}`);
+    log(`his feet: y ${((1 - BILL.pivot[1]) * ch).toFixed(1)}, his middle: x ${PAD + BILL.pivot[0] * cw}; ${BILL.height} m is ${ch} px`);
+  } catch (e) {
+    log('error: ' + (e.stack || e) + '\n(Is the game repo checked out next to this one, with Bill and the backpack exported?)');
+  }
+</script>
+</body>
+</html>

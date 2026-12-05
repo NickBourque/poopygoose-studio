@@ -909,6 +909,18 @@ every bit of it, the goose most of all. These rules are fixed; changing them nee
 | Home | The pond (he was here first) |
 | Likes | Quiet. Order. Not being honked at |
 | Signature move | The Stare |
+| Stats | Stare 10 · Patience 3 · Charm 2 · Smiles 0 (Proposed by Claude, 2026-12-05, for the site's character file) |
+
+On the site (`#bill`, under the goose's file and mirroring it), he stands about on his own grass disc wearing his
+backpack, shut, as in the game with nobody in it. His frames are the game's own (`bill-frames.png`, `bill-arm.png` and
+the backpack's sheet), laid out the way the game wears the bag (the bag behind him, his frame, the strap, his arm on
+top) into `site/assets/bill-sprite.png` by `tools/make-bill-sprite.html`, so re-export them in the game first when
+his art changes. He blinks, and every 5–11s looks about or puts his brows up, as in the game. His buttons are Stare
+(his Stare face for 1.6s under his "…" bubble; tapping him does it too), Flip, Look about and Toss: the Bread Toss
+as the game plays it, at 1.5 times as long so it reads on a page (reaching back into the bag 0.18s, pulling a
+blueberry scone out until 0.36s, then the throw frame for 0.53s, swinging forward 10° and back over 0.38s). The
+scone (`drawScone`, a little bigger than the one in his fist) leaves his fist spinning, in a 0.55s arc onto the grass
+the way he faces, with a little squash as it lands; it sits 6s, then pops away, four at most.
 
 ### Phil D. Bin (character rules)
 

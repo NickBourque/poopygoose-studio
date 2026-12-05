@@ -27,6 +27,7 @@ itself, but the dev pages in `tools/` save their output through `serve.ps1`.
 | `site/paper-art.js` | The paper art: the goose (head and body cut from the logo, plus drawn walking legs) and the scenery. |
 | `site/paper-diorama.js` | The 3D paper world: island, pond, camera, and the goose's walking, turning, honking and flapping. |
 | `site/assets/goose-sprite.png` | The goose sprite, generated from `source/logo.jpg` (see below). |
+| `site/assets/bill-sprite.png` | Bill for his character file: the game's exported frames of him (standing about, and the Bread Toss), wearing the backpack, laid out by `tools/make-bill-sprite.html`. It reads the game repo, checked out next door, through `serve.ps1`'s `/game/`; re-export Bill and the backpack there first, then run it again. |
 | `site/main.js` | Sign-up form, footer year, header shadow. |
 | `site/robots.txt`, `site/sitemap.xml`, `site/llms.txt` | For search engines and AI assistants (see "Search and AI"). |
 | `site/devlog/` | The dev diary: its list (`index.html`), one folder per diary, their stickers (`img/`) and the RSS feed, which also holds each diary's email (`feed.xml`). |
