@@ -438,3 +438,23 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) {
   .world { grid-template-columns: 1fr; }
 }
+
+/* ---------- About (site/about/), on the press kit's layout ---------- */
+.press-row.about-who { grid-template-columns: 1.3fr .7fr; align-items: center; }
+.about-birds { margin: 0; padding: 22px; rotate: 1.2deg; text-align: center; }
+.about-birds img { width: 100%; max-width: 300px; height: auto; margin: 0 auto 8px; }
+.about-birds figcaption { font-weight: 700; color: var(--ink-soft); font-size: .98rem; }
+.about-pillars { list-style: none; counter-reset: pillar; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+.about-pillars li { grid-column: span 2; margin: 0; padding: 22px 22px 22px 64px; position: relative; counter-increment: pillar; }
+.about-pillars li:nth-child(n+4) { grid-column: span 3; }
+.about-pillars li:nth-child(odd) { rotate: -.8deg; }
+.about-pillars li:nth-child(even) { rotate: .8deg; }
+.about-pillars li::before { content: counter(pillar); position: absolute; left: 18px; top: 20px; width: 32px; height: 32px; display: grid; place-items: center; font: 800 1.1rem/1 var(--display); color: var(--ink); background: var(--orange); border: 2px solid var(--ink); border-radius: 50%; }
+.about-pillars strong { display: block; color: var(--ink); font: 800 1.15rem/1.25 var(--display); margin-bottom: 4px; }
+.about-shot { margin: 0; }
+.about-shot img { width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); rotate: -1deg; }
+@media (max-width: 860px) {
+  .press-row.about-who { grid-template-columns: 1fr; }
+  .about-pillars { grid-template-columns: 1fr; }
+  .about-pillars li, .about-pillars li:nth-child(n+4) { grid-column: auto; }
+}
