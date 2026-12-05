@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make the papercraft</title>
+<!--
+  Dev page: lays out the printable papercraft (site/papercraft/, README.md "Papercraft") from the game's own art
+  and saves it through the local preview server's PUT route:
+  - site/papercraft/poopy-goose-papercraft-a4.pdf and -letter.pdf: two sheets each, the same 190 x 257 mm
+    layout centred on the page, drawn at 300 dpi
+  - site/papercraft/sheet-1.webp, sheet-2.webp: previews for the page
+  Each piece is a fold-over stand-up, like the game's cut-outs: the front above a strip of grass, the back below
+  it, mirrored (a cut-out's back is the same drawing, facing the other way) or, for the sign, turned round so
+  its back reads. Fold in the middle of the grass, glue, snip the fold, bend the flaps out, and it stands.
+  It reads the birds from site/press/media/ (exported from the game) and the props from the game repo, checked
+  out next door, through serve.ps1's /game/.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>body { font: 14px/1.5 system-ui; margin: 16px; background: #9DB38F; } canvas { max-width: 48%; margin: 8px 1% 0 0; background: #fff; }</style>
+</head>
+<body>
+<pre id="log">working…</pre>
+<script type="module">
+  import { INK, PAL } from '../site/paper-art.js';
+
+  const DPI = 300, MM = DPI / 25.4;            // px per mm
+  const BOX = { w: 190, h: 257 };              // the layout, mm: fits inside A4 and US Letter with room to spare
+  const PAGES = { a4: [210, 297], letter: [215.9, 279.4] };
+  const NAVY = '#26394E', GREY = '#8C8C8C', INK_SOFT = '#6E4B3F';
+
+  const lines = [], log = s => { lines.push(s); document.getElementById('log').textContent = lines.join('\n'); };
+  const put = async (file, blob) => (await fetch('/' + file, { method: 'PUT', body: blob })).status;
+  const image = async url => { const i = new Image(); i.src = url + '?' + Date.now(); await i.decode(); return i; };
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+  const blob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+
+  // One cell of a sheet, cut to what's drawn in it.
+  function cell(img, i, w, h) {
+    const c = canvas(w, h); c.getContext('2d').drawImage(img, i * w, 0, w, h, 0, 0, w, h);
+    return trim(c);
+  }
+  function trim(c) {
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 20) {
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    const t = canvas(x1 - x0 + 1, y1 - y0 + 1); t.getContext('2d').drawImage(c, -x0, -y0);
+    return t;
+  }
+  const layered = (...imgs) => { const c = canvas(imgs[0].width, imgs[0].height); const g = c.getContext('2d'); imgs.forEach(i => g.drawImage(i, 0, 0)); return c; };
+
+  // A shape grown by r px all round, in one colour: the mask drawn at 32 offsets round a circle.
+  function grown(mask, r, colour) {
+    const c = canvas(mask.width, mask.height), g = c.getContext('2d');
+    for (let k = 0; k < 32; k++) { const a = k / 32 * Math.PI * 2; g.drawImage(mask, Math.cos(a) * r, Math.sin(a) * r); }
+    g.drawImage(mask, 0, 0);
+    g.globalCompositeOperation = 'source-in'; g.fillStyle = colour; g.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+
+  // A fold-over stand-up. front and back are images standing on their bottom edge; heightMm is the front's
+  // height. back: 'mirror' (the back of a cut-out) or 'turn' (turned round, so its words read from behind).
+  function piece({ front, back = front, heightMm, bandMm = 10, bandWidthMm, backMode = 'mirror' }) {
+    const s = heightMm * MM / front.height;
+    const fw = front.width * s, fh = heightMm * MM, bw = back.width * s, bh = back.height * s;
+    const band = bandMm * MM, bandW = Math.max(bandWidthMm * MM, 18 * MM);
+    const cut = 1.6 * MM, pad = cut + 1.2 * MM;
+    const W = Math.max(fw, bw, bandW) + pad * 2, H = pad * 2 + fh + band * 2 + bh, cx = W / 2;
+    const F1 = pad + fh, F2 = F1 + band, F3 = F2 + band;
+
+    const art = canvas(W, H), g = art.getContext('2d');
+    // the grass strip, a touch under the feet either side so the outline joins up
+    const strip = (gg, fill) => { gg.fillStyle = fill; gg.fillRect(cx - bandW / 2, F1 - 1.5 * MM, bandW, band * 2 + 3 * MM); };
+    strip(g, PAL.grass);
+    g.strokeStyle = PAL.grassDeep; g.lineWidth = 0.35 * MM; g.lineCap = 'round';
+    for (let k = 0; k < 7; k++) for (const [y, dir] of [[F1 + band * 0.55, 1], [F3 - band * 0.55, -1]]) {
+      const x = cx - bandW / 2 + (k + 0.5) * bandW / 7 + (k % 2 ? 0.6 : -0.6) * MM;
+      g.beginPath(); g.moveTo(x - 0.8 * MM, y + dir * 0.9 * MM); g.lineTo(x, y - dir * 0.9 * MM); g.lineTo(x + 0.8 * MM, y + dir * 0.9 * MM); g.stroke();
+    }
+    g.drawImage(front, cx - fw / 2, pad, fw, fh);
+    g.save();
+    if (backMode === 'turn') { g.translate(cx, F3); g.scale(-1, -1); g.drawImage(back, -bw / 2, -bh, bw, bh); }
+    else { g.translate(cx, F3); g.scale(1, -1); g.drawImage(back, -bw / 2, -bh, bw, bh); }
+    g.restore();
+
+    // the outline to cut round, grown out from everything drawn
+    const mask = canvas(W, H); const m = mask.getContext('2d'); m.drawImage(art, 0, 0);
+    const out = canvas(W, H), o = out.getContext('2d');
+    o.drawImage(grown(mask, cut + 0.28 * MM, GREY), 0, 0);
+    o.drawImage(grown(mask, cut, '#FFFFFF'), 0, 0);
+    o.drawImage(art, 0, 0);
+    // fold lines across the grass: the middle one longer-dashed, the two at the feet shorter
+    o.strokeStyle = INK; o.lineWidth = 0.3 * MM;
+    for (const [y, dash] of [[F1, [1.2, 1]], [F2, [3, 1.4]], [F3, [1.2, 1]]]) {
+      o.setLineDash(dash.map(d => d * MM)); o.beginPath(); o.moveTo(cx - bandW / 2 - cut, y); o.lineTo(cx + bandW / 2 + cut, y); o.stroke();
+    }
+    o.setLineDash([]);
+    return { canvas: out, w: W / MM, h: H / MM };
+  }
+
+  // Words, wrapped to a width (mm), at size (pt). Returns the y (mm) under the last line.
+  function words(g, text, x, y, widthMm, pt, { weight = 700, colour = INK_SOFT, font = 'Nunito', lead = 1.35 } = {}) {
+    const px = pt / 72 * DPI; g.font = `${weight} ${px}px "${font}"`; g.fillStyle = colour; g.textBaseline = 'alphabetic';
+    let line = '', yy = y * MM + px;
+    for (const word of text.split(' ')) {
+      const t = line ? line + ' ' + word : word;
+      if (g.measureText(t).width > widthMm * MM && line) { g.fillText(line, x * MM, yy); line = word; yy += px * lead; } else line = t;
+    }
+    g.fillText(line, x * MM, yy);
+    return yy / MM + (px * (lead - 1)) / MM;
+  }
+  function place(g, p, x, y) { g.drawImage(p.canvas, x * MM, y * MM); }
+
+  function sheet(n, title, subtitle) {
+    const c = canvas(BOX.w * MM, BOX.h * MM), g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.font = `800 ${22 / 72 * DPI}px "Baloo 2"`; g.fillStyle = INK; g.fillText(title, 0, 9 * MM);
+    g.font = `800 ${8 / 72 * DPI}px Nunito`; g.fillStyle = '#E06A10';
+    g.fillText(`POOPY GOOSE PAPERCRAFT · SHEET ${n} OF 2`, 0, 2.6 * MM);
+    words(g, subtitle, 0, 11.5, 120, 9.5);
+    g.font = `700 ${7.5 / 72 * DPI}px Nunito`; g.fillStyle = GREY; g.textAlign = 'right';
+    g.fillText('poopygoose.studio · print at actual size (100%)', BOX.w * MM, BOX.h * MM - 0.5 * MM);
+    g.textAlign = 'left';
+    return { c, g };
+  }
+  function caption(g, x, y, w, head, text) {
+    const yy = words(g, head, x, y, w, 9.5, { weight: 800, colour: INK });
+    return words(g, text, x, yy - 1, w, 8.5);
+  }
+  // Pieces in a row from (x, y), bottoms lined up, each captioned under it. Returns the y under the lowest caption.
+  function side(g, x, y, items) {
+    const tallest = Math.max(...items.map(([p]) => p.h));
+    let low = 0;
+    for (const [p, head, text] of items) {
+      place(g, p, x, y + tallest - p.h);
+      low = Math.max(low, caption(g, x + 1, y + tallest + 1, Math.max(p.w - 2, 30), head, text));
+      x += p.w + 6;
+    }
+    return low;
+  }
+
+  // ---- a tiny PDF writer: one JPEG per page, filling the page
+  async function pdf(pages, [wMm, hMm]) {
+    const pt = v => (v / 25.4 * 72).toFixed(2);
+    const enc = new TextEncoder(), parts = [], offsets = [];
+    let length = 0;
+    const add = p => { const b = typeof p === 'string' ? enc.encode(p) : p; parts.push(b); length += b.length; };
+    const obj = (n, body) => { offsets[n] = length; add(`${n} 0 obj\n`); body(); add('\nendobj\n'); };
+    add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    const kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+    obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+    obj(2, () => add(`<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>`));
+    for (const [i, { jpeg, w, h }] of pages.entries()) {
+      const n = 3 + i * 3, draw = `q ${pt(wMm)} 0 0 ${pt(hMm)} 0 0 cm /Im0 Do Q`;
+      obj(n, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pt(wMm)} ${pt(hMm)}] /Resources << /XObject << /Im0 ${n + 2} 0 R >> >> /Contents ${n + 1} 0 R >>`));
+      obj(n + 1, () => add(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`));
+      obj(n + 2, () => { add(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`); add(jpeg); add('\nendstream'); });
+    }
+    const count = 3 + pages.length * 3, xref = length;
+    add(`xref\n0 ${count}\n0000000000 65535 f \n` + offsets.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+    add(`trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  try {
+    await Promise.all(['800 40px "Baloo 2"', '700 20px Nunito', '800 20px Nunito'].map(f => document.fonts.load(f)));
+    const G = '/game/Assets/Art/Props/';
+    const [goose, bill, plopImg, sconeImg, signImg, statueImg, gooImg] = await Promise.all([
+      image('/site/press/media/goose.png'), image('/site/press/media/bill.png'), image(G + 'plop.png'), image(G + 'scone.png'),
+      image(G + 'sign.png'), image(G + 'statue.png'), image(G + 'statue-goo.png')]);
+    const t = img => trim(layered(img));
+    // the sign's two sides (props.html: 520 x 480 cells, "Honk at paper." and, honked, "POND ->")
+    const signFront = cell(signImg, 0, 520, 480), signBack = cell(signImg, 1, 520, 480);
+    // the swan statue: as found, and improved (its shocked side with the plain goo over it; 560 x 860 cells)
+    const statueFront = cell(statueImg, 0, 560, 860);
+    const improved = canvas(560, 860); improved.getContext('2d').drawImage(statueImg, 560, 0, 560, 860, 0, 0, 560, 860);
+    improved.getContext('2d').drawImage(gooImg, 0, 0, 560, 860, 0, 0, 560, 860);
+    const statueBack = trim(improved);
+
+    // ---- sheet 1: the goose, a plop, the sign
+    const s1 = sheet(1, 'The goose', 'A very cute goose with a very bad habit, his plop, and a sign to honk at.');
+    const pGoose = piece({ front: t(goose), heightMm: 92, bandMm: 12, bandWidthMm: 46 });
+    const pPlop = piece({ front: t(plopImg), heightMm: 24, bandMm: 8, bandWidthMm: 24 });
+    const pSign = piece({ front: signFront, back: signBack, heightMm: 44, bandMm: 8, bandWidthMm: 30, backMode: 'turn' });
+    place(s1.g, pGoose, 2, 24);
+    const col = 2 + pGoose.w + 12, colW = BOX.w - col;
+    // the props side by side, each with its caption under it
+    const row1 = side(s1.g, col, 24, [[pPlop, 'A plop.', 'Looking pleased with itself.'],
+      [pSign, 'A sign.', 'Honk at it, then turn it round. That\'s what a honk does to paper.']]);
+    const howY = row1 + 8;
+    const steps = ['Print at actual size (100%). Thin card (160 to 200 gsm) stands best; paper works too.',
+      'Cut each piece out round its grey line.',
+      'Fold it in half on the long dashes in the middle of the grass, pictures on the outside.',
+      'Glue the picture halves together. Not the grass.',
+      'Snip along the fold at the bottom of the grass, so it opens into two flaps.',
+      'Bend one flap forward and one back on the short dashes, and stand it up.'];
+    let y = words(s1.g, 'How to make them', col, howY, colW, 13, { weight: 800, colour: INK, font: 'Baloo 2' }) + 1;
+    for (const [i, step] of steps.entries()) {
+      s1.g.font = `800 ${9 / 72 * DPI}px Nunito`; s1.g.fillStyle = '#E06A10'; s1.g.fillText(`${i + 1}`, col * MM, y * MM + 9 / 72 * DPI);
+      y = words(s1.g, step, col + 5, y, colW - 5, 9) + 1.6;
+    }
+    log(`sheet 1: goose ${pGoose.w.toFixed(0)} x ${pGoose.h.toFixed(0)} mm, plop ${pPlop.w.toFixed(0)} x ${pPlop.h.toFixed(0)}, sign ${pSign.w.toFixed(0)} x ${pSign.h.toFixed(0)}; steps end at ${y.toFixed(0)} mm (of ${BOX.h}), column ${colW.toFixed(0)} mm wide`);
+
+    // ---- sheet 2: Bill, a scone, the statue
+    const s2 = sheet(2, 'Bill', 'A mallard who wasn\'t impressed by any of it, a scone from his backpack, and a public monument.');
+    const pBill = piece({ front: t(bill), heightMm: 88, bandMm: 12, bandWidthMm: 46 });
+    const pScone = piece({ front: t(sconeImg), heightMm: 22, bandMm: 8, bandWidthMm: 24 });
+    // turned round, not mirrored, so the plaque reads from behind too
+    const pStatue = piece({ front: statueFront, back: statueBack, heightMm: 70, bandMm: 8, bandWidthMm: 36, backMode: 'turn' });
+    place(s2.g, pBill, 2, 24);
+    const col2 = 2 + pBill.w + 12, colW2 = BOX.w - col2;
+    const row2 = side(s2.g, col2, 24, [[pScone, 'A scone.', 'Blueberry. He\'ll throw it. He won\'t be happy about it.'],
+      [pStatue, 'The swan.', 'Better than you, says the plaque. Turn it round: someone has improved it.']]);
+    let y2 = words(s2.g, 'Show us', col2, row2 + 8, colW2, 13, { weight: 800, colour: INK, font: 'Baloo 2' }) + 1;
+    y2 = words(s2.g, 'Made them? Stand them round a saucer of water and send us a photo: hello@poopygoose.studio. We\'d love to see your pond.', col2, y2, colW2, 9);
+    log(`sheet 2: Bill ${pBill.w.toFixed(0)} x ${pBill.h.toFixed(0)} mm, scone ${pScone.h.toFixed(0)}, statue ${pStatue.h.toFixed(0)}; ends at ${y2.toFixed(0)} mm (of ${BOX.h})`);
+
+    const sheets = [s1.c, s2.c];
+    for (const c of sheets) document.body.append(c);
+
+    // ---- the PDFs: each sheet centred on the page
+    for (const [name, size] of Object.entries(PAGES)) {
+      const pages = [];
+      for (const c of sheets) {
+        const page = canvas(size[0] * MM, size[1] * MM), g = page.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, page.width, page.height);
+        g.drawImage(c, Math.round((page.width - c.width) / 2), Math.round((page.height - c.height) / 2));
+        const jpeg = new Uint8Array(await (await blob(page, 'image/jpeg', 0.92)).arrayBuffer());
+        pages.push({ jpeg, w: page.width, h: page.height });
+      }
+      const file = await pdf(pages, size);
+      log(`poopy-goose-papercraft-${name}.pdf: ${await put(`site/papercraft/poopy-goose-papercraft-${name}.pdf`, file)} (${(file.size / 1e6).toFixed(1)} MB)`);
+    }
+    // ---- previews for the page
+    for (const [i, c] of sheets.entries()) {
+      const p = canvas(900, 900 * c.height / c.width); p.getContext('2d').drawImage(c, 0, 0, p.width, p.height);
+      log(`sheet-${i + 1}.webp: ${await put(`site/papercraft/sheet-${i + 1}.webp`, await blob(p, 'image/webp', 0.86))} (${p.width} x ${p.height})`);
+    }
+  } catch (e) {
+    log('error: ' + (e.stack || e) + '\n(Is the game repo checked out next to this one, and the server running from tools/serve.ps1?)');
+  }
+</script>
+</body>
+</html>

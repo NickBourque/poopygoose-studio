@@ -32,6 +32,7 @@ itself, but the dev pages in `tools/` save their output through `serve.ps1`.
 | `site/robots.txt`, `site/sitemap.xml`, `site/llms.txt` | For search engines and AI assistants (see "Search and AI"). |
 | `site/devlog/` | The dev diary: its list (`index.html`), one folder per diary, their stickers (`img/`) and the RSS feed, which also holds each diary's email (`feed.xml`). |
 | `site/press/` | The press kit: its page, `fact-sheet.txt` (the same words, for the zip), the stills and clips (`media/`) and the zip of everything, made by `tools/make-press-kit.ps1` (see "Press kit"). |
+| `site/papercraft/` | The papercraft: its page, the two-sheet PDFs (A4 and US Letter) and the sheets' previews, made by `tools/make-papercraft.html` (see "Papercraft"). |
 | `source/` | The original artwork: logo, 3D render, turnaround video. |
 | `tools/` | Dev pages for building and checking the art (open them through the local server). |
 | `assets-3d/`, `image-to-3d/`, `explorations/` | The earlier 3D-goose experiments, kept for reference. |
@@ -142,6 +143,23 @@ powershell -ExecutionPolicy Bypass -File tools\make-press-kit.ps1
 It recuts the clips from `_scratch/clips-raw/` (or `-Raw <folder>`; `-ZipOnly` keeps the ones there), then
 makes the thumbnails and the zip. A new screenshot also needs its `<figure>` on the page. If the zip's size
 changes, change it on the page's "Download everything" button too.
+
+## Papercraft
+
+<https://poopygoose.studio/papercraft/> is a free print-and-fold papercraft, linked from every page's footer:
+two sheets, the goose with a plop and the "Honk at paper." sign, and Bill with a scone and the swan statue.
+Each piece is a fold-over stand-up like the game's cut-outs: the front above a strip of grass and the back
+below it, upside down. The birds', the plop's and the scone's backs are their fronts mirrored (a cut-out's
+back), while the sign and the statue are turned round so their words read from behind, and they show their
+other sides: the sign honked ("POND →") and the statue improved. Fold in the middle of the grass, glue, snip
+the fold, and the two grass flaps bend out as feet.
+
+It's drawn by `tools/make-papercraft.html` (open it through the local server) from the game's own art: the
+birds from `site/press/media/` and the props from the game repo through `/game/` (`plop.png`, `scone.png`,
+`sign.png`, `statue.png` and `statue-goo.png`). It saves the PDFs (one 300 dpi JPEG a page, the same
+190 x 257 mm layout centred on A4 and on Letter) and the previews into `site/papercraft/`. Run it again when
+that art changes. Its steps are on sheet 1 and on the page: change both together. Print a sheet and make one
+after any change to the layout: the screen can't tell you if it stands up.
 
 ## Publishing
 

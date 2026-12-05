@@ -53,6 +53,7 @@ Poopy Goose Studio, the small independent game studio of Nick Bourque. The game 
 - [Dev diary RSS feed](https://poopygoose.studio/devlog/feed.xml): every diary in full
 - [Press kit](https://poopygoose.studio/press/): the fact sheet, descriptions to copy, the logo, the two birds, and screenshots and clips from the game, free to use in coverage
 - [Fact sheet](https://poopygoose.studio/press/fact-sheet.txt): the press kit as plain text
+- [Papercraft](https://poopygoose.studio/papercraft/): a free papercraft to print (A4 or US Letter PDF), cut and fold: the goose, Bill, a plop, a blueberry scone, a sign to honk at (its back says POND) and the swan statue, improved on the back
 
 ## Dev diaries
 

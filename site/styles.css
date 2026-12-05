@@ -394,3 +394,13 @@ p { margin: 0 0 1em; }
   .press-art img { height: 180px; }
   .press-clips { grid-template-columns: 1fr; }
 }
+
+/* ---------- Papercraft (site/papercraft/), on the press kit's layout ---------- */
+.craft-sheets { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); }
+.craft-sheets figure { margin: 0; }
+.craft-sheets img { width: 100%; height: auto; padding: 4%; background: #fff; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 8px 0 var(--ink); }
+.craft-sheets figure:first-child img { rotate: -1deg; }
+.craft-sheets figure:last-child img { rotate: 1deg; }
+.craft-sheets figcaption { font-weight: 700; color: var(--ink-soft); margin-top: 16px; text-align: center; }
+.craft-steps li::marker { font-weight: 800; }
+@media (max-width: 860px) { .craft-sheets { grid-template-columns: 1fr; } }
