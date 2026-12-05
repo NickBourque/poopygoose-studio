@@ -49,6 +49,7 @@ Poopy Goose Studio, the small independent game studio of Nick Bourque. The game 
 ## Pages
 
 - [Home](https://poopygoose.studio/): the game, the goose's and Bill's character files, and the questions above
+- [The worlds](https://poopygoose.studio/worlds/): the way south, world by world. The Pond (world 1, four levels, all built: Left Behind, Crumbs, Throw Me a Scone, Full of Beans; its paper trick is honking paper over) and The Picnic Park (world 2, hatching: Blustery and Jelly on a Plate so far; its paper trick is wind, always told 0.75 s ahead). What comes after is not announced yet
 - [Dev diary](https://poopygoose.studio/devlog/): notes from development, newest first
 - [Dev diary RSS feed](https://poopygoose.studio/devlog/feed.xml): every diary in full
 - [Press kit](https://poopygoose.studio/press/): the fact sheet, descriptions to copy, the logo, the two birds, and screenshots and clips from the game, free to use in coverage

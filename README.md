@@ -32,6 +32,7 @@ itself, but the dev pages in `tools/` save their output through `serve.ps1`.
 | `site/robots.txt`, `site/sitemap.xml`, `site/llms.txt` | For search engines and AI assistants (see "Search and AI"). |
 | `site/devlog/` | The dev diary: its list (`index.html`), one folder per diary, their stickers (`img/`) and the RSS feed, which also holds each diary's email (`feed.xml`). |
 | `site/press/` | The press kit: its page, `fact-sheet.txt` (the same words, for the zip), the stills and clips (`media/`) and the zip of everything, made by `tools/make-press-kit.ps1` (see "Press kit"). |
+| `site/worlds/` | The worlds page: each world, its levels and its paper trick, in the main nav. Its screenshots are the press kit's (`press/media/`) and its sticker strips (`img/`) are the game's map stickers (`Map/stickers.png`, `stickers-park.png`). Like diary #002, it shows The Picnic Park only up to its first two levels, and names no world past it until one is announced; when a level or world is built, add it here. |
 | `site/papercraft/` | The papercraft: its page, the two-sheet PDFs (A4 and US Letter) and the sheets' previews, made by `tools/make-papercraft.html` (see "Papercraft"). |
 | `source/` | The original artwork: logo, 3D render, turnaround video. |
 | `tools/` | Dev pages for building and checking the art (open them through the local server). |

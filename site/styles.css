@@ -82,7 +82,7 @@ p { margin: 0 0 1em; }
 .brand-name { font: 800 1.45rem/1 var(--display); color: var(--ink); }
 .brand-sub { font: 800 .72rem/1 var(--body); letter-spacing: .28em; text-transform: uppercase; color: var(--navy); margin-top: 3px; }
 .nav nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); }
-.nav nav a:not(.btn) { font-weight: 800; text-decoration: none; padding: 6px 2px; background: linear-gradient(var(--orange), var(--orange)) 0 100% / 0 3px no-repeat; transition: background-size .2s; }
+.nav nav a:not(.btn) { font-weight: 800; text-decoration: none; white-space: nowrap; padding: 6px 2px; background: linear-gradient(var(--orange), var(--orange)) 0 100% / 0 3px no-repeat; transition: background-size .2s; }
 .nav nav a:not(.btn):hover { background-size: 100% 3px; }
 
 /* Hero */
@@ -282,6 +282,14 @@ p { margin: 0 0 1em; }
   .flock-copy p { margin-inline: auto; }
   .flock-logo img { width: min(70vw, 340px); }
 }
+/* Four links and the button: tighten them on tablets, then keep only the pages (not the home page's sections) */
+@media (max-width: 900px) {
+  .nav nav { gap: 14px; }
+  .nav nav a:not(.btn) { font-size: .95rem; }
+}
+@media (max-width: 740px) {
+  .nav nav a[href$="#goose"], .nav nav a[href$="#game"] { display: none; }
+}
 @media (max-width: 560px) {
   .nav nav a:not(.btn) { display: none; }
   .drips { --h: 64px; }
@@ -404,3 +412,29 @@ p { margin: 0 0 1em; }
 .craft-sheets figcaption { font-weight: 700; color: var(--ink-soft); margin-top: 16px; text-align: center; }
 .craft-steps li::marker { font-weight: 800; }
 @media (max-width: 860px) { .craft-sheets { grid-template-columns: 1fr; } }
+
+/* ---------- The worlds (site/worlds/), on the press kit's layout ---------- */
+.world-map { margin: 0; }
+.world-map img, .world-shot img, .world-more img { width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); }
+.world-map img { rotate: -.5deg; }
+.world-map figcaption { font-weight: 700; color: var(--ink-soft); margin-top: 14px; text-align: center; }
+.world { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px clamp(28px, 4vw, 48px); align-items: center; }
+.world h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: .05em 0 .1em; }
+.world-copy .eyebrow { margin: 0; }
+.world-status { display: inline-block; font: 800 .8rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; background: var(--sage); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: .5em .9em; margin: 0 0 .6em; }
+.world-hatching { background: #FFC08A; }
+.world-shot { margin: 0; }
+.world-shot img { rotate: 1deg; }
+.world-levels .world-stickers { width: min(100%, 420px); height: auto; filter: drop-shadow(0 6px 8px rgba(72, 35, 25, .18)); }
+.world-levels ol { margin: 12px 0 0; padding-left: 1.3em; display: grid; gap: .45em; }
+.world-levels li::marker { color: var(--orange); font-weight: 800; }
+.world-more { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-self: start; }
+.world-more img:only-child { grid-column: 1 / -1; }
+.world-more img:nth-child(odd) { rotate: -1deg; }
+.world-more img:nth-child(even) { rotate: 1deg; }
+.world-further { display: block; text-align: center; max-width: 640px; margin: 0 auto; rotate: -.6deg; }
+.world-further h2 { margin-top: 0; }
+.world-further p:last-child { margin-bottom: 0; }
+@media (max-width: 860px) {
+  .world { grid-template-columns: 1fr; }
+}
