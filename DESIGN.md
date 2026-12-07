@@ -494,11 +494,10 @@ Poopy Goose) are the template for the game's look.
   (`#A3AAB1`, its belly `#868E97`, edged `#737B84`), hung on the kite's string laid end to end up out of sight, sliding
   to and fro. **Its rain** is **falling paper drops** (Nick's pick, over teardrops on threads and paper streaks; the
   first try, threads and blue tissue strips, read as a cage): little cut-out teardrops (`#BFDDEB`, a highlight
-  `#F2FAFD`, each with its own white border and ink outline) in two sizes, about ten to a 1.5 m piece, never a
-  stretched sheet: pieces laid end to end down to the ground. They fall **stop-motion**, six frames at 10 a second,
-  the big drops a third of a piece a frame and the small ones a sixth; a drop is only drawn whole, so no drop crosses a
-  seam, and each piece plays a few frames along from the one above, every other one mirrored, so the stack never shows
-  a repeat. **Wet paper** is washed a darker blue-grey
+  `#F2FAFD`, each with its own white border and ink outline) in two sizes, each drop its own cut-out (`raindrop.png`:
+  big and small, a tenth smaller than the first try), about 38 under a cloud, scattered in five lanes, some mirrored.
+  They fall **smoothly** (Nick, 2026-12-07: the stop-motion first try was too choppy), the big ones 5 m a second and
+  the small ones 2.5, each from behind the cloud down to behind the ground and round again. **Wet paper** is washed a darker blue-grey
   (`#B3C2DB`, multiplied over the art, on top of any Stare frost) and fades back to dry in its last 0.75 s.
   **The guard dog** is big, soft and shaggy, never scary: cream fur (`#EFDDBE`, the far legs `#D6B98E`, his muzzle
   `#FAF0DE`) with a **tufty scalloped outline**, floppy brown ears (`#A87A52`), a round ink nose, a red collar
