@@ -466,10 +466,12 @@ Poopy Goose) are the template for the game's look.
   rope wound round it, a red-knobbed crank, on a brown trestle; the wheel turns as the rope pays out and winds in.
 - **The fishing boat and piranhas (game):** a later world's (GAME.md section 23), built in the sandbox on the
   sailboat's hull for now. A **bamboo fishing rod** (`#E4CB7E`, its joints `#B3964A`) with a cork handle, a navy reel
-  and white guide rings; the line is the kite string's thin ink line. **Held**, the rod's butt is tucked behind the
-  bird and its cork handle sits in a **wing tip curled round it** just ahead of his chest, a little cut-out of its own
-  (`rod-grip.png`) in front of the rod: the goose's white (`#F4F5F4`, its fold `#C2CAB6`), Bill's brown (`#B4ACA7`, its
-  fold `#92887F`). Done with, a rod's tossed back over the shoulder, turning end over end, and lies where it lands. A
+  and white guide rings; the line is the kite string's thin ink line. **Held**, the rod's in the bird's **far wing,
+  behind him**: no extra arm, its handle hidden behind his body and the rod coming out from his front, the goose's just
+  over his near wing, Bill's on the move from behind his chest (a separate drawn wing tip read as a stray arm, Nick
+  2026-12-08). Bill standing about with his wings crossed has it stuck down between his folded arms: the rod in front
+  of his body, his folded arms (cut from his own drawing along their outlines, `bill-arms-folded.png`) laid over it.
+  Done with, a rod's tossed back over the shoulder, turning end over end, and lies where it lands. A
   round **bobber**, red (`#D9533F`) over white
   with a little white stick. **Piranhas**, 0.7 m nose to tail so they read leaping: a deep round silver-grey body
   (`#8E9AA6`) speckled darker, a fiery red-orange belly (`#E2553A`), a dark slate tail and dorsal fin (`#566270`), a
