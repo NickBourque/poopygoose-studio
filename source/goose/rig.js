@@ -374,17 +374,22 @@ function souwester(view) {
     `<path fill="${COAT_SHADE}" d="${turned ? 'M860 584Q1040 530 1226 548Q1040 536 860 596Z' : 'M830 570Q1022 534 1214 570Q1022 548 830 578Z'}"/>`;
 }
 
-// Out in the rain without the coat, the feathers on top of his head are plastered down into drippy tufts, a drop
-// hanging off each.
+// Out in the rain without the coat, the feathers on his head are plastered flat: one wet lock flopped down over his
+// brow (curling at its end, a drop hanging off it), the rest slicked down in a couple of fine strands either side, a
+// wet shine on the lock and a drop off the side of his head. Drawn on him, not as a cap on top.
 function wetTufts(view) {
   const turned = view === '34' || view === 'side';
-  const [x, y] = turned ? [1036, 414] : [1004, 430];
-  const tuft = (dx, len, lean) => {
-    const x0 = x + dx, y0 = y + 6, x1 = x0 + lean, y1 = y0 + len;
-    return `<path fill="${SKIN}" stroke="${INK}" stroke-width="12" stroke-linejoin="round" ` +
-      `d="M${x0 - 26} ${y0 - 4}Q${x0 - 26} ${y0 + len * 0.7} ${x1} ${y1}Q${x0 + 18} ${y0 + len * 0.55} ${x0 + 26} ${y0 - 4}Z"/>` +
-      `<path fill="${WET}" stroke="${INK}" stroke-width="8" d="M${x1} ${y1 + 4}Q${x1 + 18} ${y1 + 34} ${x1} ${y1 + 42}Q${x1 - 18} ${y1 + 34} ${x1} ${y1 + 4}Z"/>`;
-  };
-  return tuft(-60, 92, -34) + tuft(-12, 118, -14) + tuft(34, 84, 12) +
-    `<path fill="${WET_SHINE}" d="M${x - 70} ${y + 70}Q${x - 40} ${y + 52} ${x - 6} ${y + 50}Q${x - 40} ${y + 60} ${x - 64} ${y + 78}Z"/>`;
+  const [cx, top] = turned ? [1032, 414] : [1022, 431];
+  const lock = `M${cx - 36} ${top + 6}` +
+    `Q${cx - 34} ${top + 50} ${cx - 2} ${top + 74}Q${cx + 22} ${top + 90} ${cx + 34} ${top + 66}` +
+    `Q${cx + 22} ${top + 70} ${cx + 14} ${top + 54}Q${cx + 22} ${top + 30} ${cx + 32} ${top + 6}` +
+    `Q${cx - 2} ${top - 2} ${cx - 36} ${top + 6}Z`;
+  const drop = (x, y, s) =>
+    `<path fill="${WET}" stroke="${INK}" stroke-width="7" d="M${x} ${y}Q${x + 15 * s} ${y + 26 * s} ${x} ${y + 34 * s}Q${x - 15 * s} ${y + 26 * s} ${x} ${y}Z"/>`;
+  return `<path fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" d="` +
+      `M${cx - 62} ${top + 18}Q${cx - 78} ${top + 42} ${cx - 86} ${top + 70}` +
+      `M${cx + 58} ${top + 16}Q${cx + 74} ${top + 38} ${cx + 84} ${top + 64}"/>` +
+    `<path fill="${SKIN}" stroke="${INK}" stroke-width="9" stroke-linejoin="round" d="${lock}"/>` +
+    `<path fill="${WET_SHINE}" d="M${cx - 22} ${top + 14}Q${cx - 20} ${top + 40} ${cx - 2} ${top + 56}Q${cx - 14} ${top + 36} ${cx - 12} ${top + 14}Z"/>` +
+    drop(cx + 30, top + 84, 0.8) + drop(cx - 90, top + 80, 0.7);
 }

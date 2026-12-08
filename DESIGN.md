@@ -466,7 +466,11 @@ Poopy Goose) are the template for the game's look.
   rope wound round it, a red-knobbed crank, on a brown trestle; the wheel turns as the rope pays out and winds in.
 - **The fishing boat and piranhas (game):** a later world's (GAME.md section 23), built in the sandbox on the
   sailboat's hull for now. A **bamboo fishing rod** (`#E4CB7E`, its joints `#B3964A`) with a cork handle, a navy reel
-  and white guide rings; the line is the kite string's thin ink line. A round **bobber**, red (`#D9533F`) over white
+  and white guide rings; the line is the kite string's thin ink line. **Held**, the rod's butt is tucked behind the
+  bird and its cork handle sits in a **wing tip curled round it** just ahead of his chest, a little cut-out of its own
+  (`rod-grip.png`) in front of the rod: the goose's white (`#F4F5F4`, its fold `#C2CAB6`), Bill's brown (`#B4ACA7`, its
+  fold `#92887F`). Done with, a rod's tossed back over the shoulder, turning end over end, and lies where it lands. A
+  round **bobber**, red (`#D9533F`) over white
   with a little white stick. **Piranhas**, 0.7 m nose to tail so they read leaping: a deep round silver-grey body
   (`#8E9AA6`) speckled darker, a fiery red-orange belly (`#E2553A`), a dark slate tail and dorsal fin (`#566270`), a
   yellow eye under a heavy angry brow, and a jutting underbite of white teeth; shut, or chomping wide. They leap in
@@ -542,10 +546,21 @@ Poopy Goose) are the template for the game's look.
   and brim, a seam down the front and three toggles; his wing is the same yellow. **The sou'wester** sits on his head
   (crown, wide brim sloping down at the back, a seam), turned with it. On the hook it hangs as one cut-out, the hat
   over the coat; honked, the hook is left empty with a couple of drops on the glass. **Soggy**, a bird's head
-  feathers are plastered into three drippy tufts with a shine (the goose's in his white and grey, Bill's in his green),
-  a pale blue drop `#BFDDEB` at their tips, and a blue-grey wash (multiplied, up to 70% of the way to `#C2D1EB`) comes
+  feathers are plastered down: the goose's into one wet lock flopped from his crown over his brow, curling at its end
+  with a drop hanging off it and a shine on it, the rest slicked down in a couple of fine ink strands either side and a
+  drop off the side of his head (Nick, 2026-12-08: not spiky, and not a cap sitting on his head); Bill's into three drippy
+  tufts in his green; the drops pale blue `#BFDDEB`, and a blue-grey wash (multiplied, up to 70% of the way to `#C2D1EB`) comes
   over him as he gets wetter; a small paper raindrop falls off his bill now and then. Bill never gets a coat: he turns
   to the goose and glares (his stare frame), a "…" over him.
+  **The café kiosk**: a little cream kiosk (`#F2E4CC`, its side `#E2CFAF`) shut for the rain, a coral cornice and skirting
+  (the umbrellas' `#E9776A`), "CAFÉ" in coral on a paper fascia, a grey roller shutter down over the hatch with a gilt
+  padlock, a chalkboard ("TEA 80p / SCONES: SOLD OUT"), and a scalloped coral-and-cream awning out past its side on a
+  grey pole. **Park Road's bridge** over the underpass: stone blocks (`#B8B3A9`, lines `#97918A`), a pale coping and an ink
+  railing on top, the opening dark inside (`#4D545A`) with a faint high-water line, a stone fascia hanging into it, and a
+  "PARK RD." plate. **The shed's broken downpipe**: grey-green (`#7E9A88`, joints `#5E7A68`), snapped at a joint, a paper
+  stream of rain (`#BFDDEB`) gushing out to a splash, its white streaks a step further down in its second frame so it pours; and its runoff, a ribbon of rain-grey water (`#A7C3CC`) inked along both edges with white ripple chevrons, flat pieces laid end to end along the floor to the drain, running by turning over between two frames. **The paper rainbow** at the nest: six card bands, coral, orange,
+  sunny, sage, water and lavender (`#A99BC9`), its feet in two white clouds, hung on strings. A new keeper's sign,
+  "SUNKEN GARDEN. / KEEP TO THE PATH." (back: "It's a pond now."). The sky's backdrop is rain-grey, `#CBD8DC`.
 - **The feeding spot (game):** level 2's park at The Pond's far end, where people feed the ducks (GAME.md
   section 16), drawn at the goose's 300 px a metre to match the rocks and jetty: a **park bench** (wood slats
   `#E9C79A` on dark navy iron, a little brass plaque, crumbs left on the seat); a green **litter bin** (`#6E9A78`)
