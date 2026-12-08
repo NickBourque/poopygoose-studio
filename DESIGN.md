@@ -518,13 +518,17 @@ Poopy Goose) are the template for the game's look.
   `#98A2AA`) 5.5 m up that's stood on, a window with potted plants on the sill, and a green door (`#6E9A78`, the
   park's bin green) with his plate, "KEEPER / Knock.". **His water butt**: a green barrel (`#5E8F5A`) with ink hoops and
   a brass tap on a brick stand (`#C46A4E`, cream mortar). **Biscuit's kennel**: pale wood planks, a red roof (`#C96A5A`,
-  the boathouse's), a dark round door, his name on a board and a blue bowl. **The gate out**: a clipped hedge
+  the boathouse's), a dark round door, his name on a board and a blue bowl; out its front a porch, a shingled lean-to in
+  the same red tucked under its gable, on two plank posts over a little deck and his blue blanket (`#8FA6C7`), dry in
+  the rain. **The gate out**: a clipped hedge
   (`#7FA06F`, darker leaf marks `#6A8C5C`) with a scalloped top and an arch cut through it, an iron gate swung back and
   propped on a brick, and a "TO THE HILL" board. **Rex**, the statue: a stone dog sitting up very straight on the
   plinth, ears pricked, a collar with a gilt tag, "REX / Good boy."; improved, his eye pops and his mouth drops open.
   **The nest** is the keeper's green wellington boot (`#4E8B57`, a dark sole) fallen on its side, a few raindrops on
   it. **The yard**: terracotta flowerpots (`#D9825B`, rims `#B9623F`) stacked upside down, and his red wheelbarrow with
-  soil in it. **The keeper** is only ever seen far off, from behind: peaked navy cap, green jacket, pushing his barrow.
+  soil in it. **The keeper** is only ever seen far off, from behind: peaked navy cap, green jacket; in the rain
+  (level 3) walking away under a big green umbrella (`#3A5A44`, its ribs `#2C4535`, a wooden crook), the rain running
+  off its edge.
   Four new keeper's signs: "NO GEESE. THIS MEANS YOU." (back: "And the duck."), "DECKCHAIRS 50p. PER HOUR." ("Wet ones
   free."), "BEWARE OF THE DOG." ("He's a sweetheart.") and "NO CLIMBING THE TREES." ("It started it."). On the park's
   board its sticker is the grey rain cloud.
@@ -562,7 +566,17 @@ Poopy Goose) are the template for the game's look.
   "PARK RD." plate. **The shed's broken downpipe**: grey-green (`#7E9A88`, joints `#5E7A68`), snapped at a joint, a paper
   stream of rain (`#BFDDEB`) gushing out to a splash, its white streaks a step further down in its second frame so it pours; and its runoff, a ribbon of rain-grey water (`#A7C3CC`) inked along both edges with white ripple chevrons, flat pieces laid end to end along the floor to the drain, running by turning over between two frames. **The paper rainbow** at the nest: six card bands, coral, orange,
   sunny, sage, water and lavender (`#A99BC9`), its feet in two white clouds, hung on strings. A new keeper's sign,
-  "SUNKEN GARDEN. / KEEP TO THE PATH." (back: "It's a pond now."). The sky's backdrop is rain-grey, `#CBD8DC`.
+  "SUNKEN GARDEN. / KEEP TO THE PATH." (back: "It's a pond now."). **The sunken garden's stone**: a retaining wall
+  of grey stone courses (the statues' stone, `#C9C4BA`, light `#E2DED5`, joints `#ADA79C`) under a pale coping inked
+  along its edges, wet streaks down from the top and patches of moss spreading from the joints, the coping's edge and
+  the foot: soft cushions of all sizes huddled unevenly in a deep green (`#7C9A68`) under one ink outline, their tops
+  lighter (`#9DB38A`, highlights `#BCD0A0`), a stray bit or two beside each, every patch its own shape; 2 m pieces laid end to end
+  with no sticker border, so their courses run on unbroken, along the garden's back and across the rim's end, and its
+  steps a stone block in the same courses, inked all round. The garden's far side is **the shed's left side**: its
+  planks at the same heights as its front, so they meet at the corner the downpipe comes down, under the tin roof's
+  edge, a little darker towards the back. **Café tables**, shut for the rain: a round green bistro
+  table (the shelter's `#5E8F6A`) with a coral folding chair either side, rain beaded on its top. The sky's backdrop
+  is rain-grey, `#CBD8DC`.
 - **The feeding spot (game):** level 2's park at The Pond's far end, where people feed the ducks (GAME.md
   section 16), drawn at the goose's 300 px a metre to match the rocks and jetty: a **park bench** (wood slats
   `#E9C79A` on dark navy iron, a little brass plaque, crumbs left on the seat); a green **litter bin** (`#6E9A78`)
