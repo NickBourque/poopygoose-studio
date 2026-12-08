@@ -505,6 +505,47 @@ Poopy Goose) are the template for the game's look.
   asleep curled with his head on his paws (eyes shut arcs), sitting up (ears lifted, a brow over a round shiny eye),
   bounding stretched out (ears flying back) and gathered, eating with his head down at the ground and his tail up,
   and drowsy (head up, eyes half shut). Turning is a paper flip like the birds'.
+- **"Keep Off the Grass" (game):** The Picnic Park's level 3 (GAME.md section 24), drawn in props.html at 300 px a
+  metre. **The terrier**, the guard dog's mate, is the same hand and frames in a Jack Russell's colours (white
+  `#F8F4EC`, far legs `#E2D6C4`, tan ears `#B98250`, a blue collar `#4F7FB8`), drawn 0.9 m tall to his 1.47. **The
+  keeper's potting shed**: creosoted planks (`#A47552`, lines `#86593C`), a corrugated tin roof (`#B9C1C7`, ribs
+  `#98A2AA`) 5.5 m up that's stood on, a window with potted plants on the sill, and a green door (`#6E9A78`, the
+  park's bin green) with his plate, "KEEPER / Knock.". **His water butt**: a green barrel (`#5E8F5A`) with ink hoops and
+  a brass tap on a brick stand (`#C46A4E`, cream mortar). **Biscuit's kennel**: pale wood planks, a red roof (`#C96A5A`,
+  the boathouse's), a dark round door, his name on a board and a blue bowl. **The gate out**: a clipped hedge
+  (`#7FA06F`, darker leaf marks `#6A8C5C`) with a scalloped top and an arch cut through it, an iron gate swung back and
+  propped on a brick, and a "TO THE HILL" board. **Rex**, the statue: a stone dog sitting up very straight on the
+  plinth, ears pricked, a collar with a gilt tag, "REX / Good boy."; improved, his eye pops and his mouth drops open.
+  **The nest** is the keeper's green wellington boot (`#4E8B57`, a dark sole) fallen on its side, a few raindrops on
+  it. **The yard**: terracotta flowerpots (`#D9825B`, rims `#B9623F`) stacked upside down, and his red wheelbarrow with
+  soil in it. **The keeper** is only ever seen far off, from behind: peaked navy cap, green jacket, pushing his barrow.
+  Four new keeper's signs: "NO GEESE. THIS MEANS YOU." (back: "And the duck."), "DECKCHAIRS 50p. PER HOUR." ("Wet ones
+  free."), "BEWARE OF THE DOG." ("He's a sweetheart.") and "NO CLIMBING THE TREES." ("It started it."). On the park's
+  board its sticker is the grey rain cloud.
+  **It rains all level** (Nick, 2026-12-07): the same paper drops, in three layers that keep to the camera, two behind
+  the birds' lane and one in front (never in it, so no roof is rained through), falling slanted with a gust, which is
+  the gust's tell now that wet windsocks hang limp. **Cover**, drawn just behind the lane: **the bus shelter**, its
+  park-green posts and roof (`#5E8F6A`, the roof `#46704F`), a glass back (`#DCEBEE`) with slanting highlights, a
+  bench, a hook, and a timetable, "BUSES / SUNDAYS: / NONE." (the NONE in the boathouse red); **the gazebo**, white
+  posts with fretwork brackets and back railings under a peaked green shingled roof (the shed door's green, a gilt
+  finial), its eaves 4.5 m up; and **café umbrellas**, card, open (a scalloped canopy 2.4 m across in cream and coral
+  stripes `#E9776A`, a gilt finial, its top 2.8 m up) or shut (furled, a coral tie), on a grey weighted foot.
+  **Puddles** are flat decals lying on the grass, 2 m across, laid end to end for a long one: clear (rain-grey water
+  `#A7C3CC`, ripple rings `#86A9B4`, a white sky glint) or muddy (`#9A7452`, darker splodges `#7E5C3F`), laid along a
+  slope for a muddy one. **The drain cover** is a slate iron grate (`#5C666E`, bars `#454D54`), standing up on its hinge
+  over a dark mouth when open, lying flat when shut. **The plug's ring** is a gilt ring on a cork float, a bit of chain
+  under it. **The keeper's tool rack**: a board on two posts in the shed's planks, gilt pegs, his spade and fork, and
+  his fishing rod (the boat's) hung on it.
+  **The raincoat and soggy birds** (rig changes, in `source/goose/rig.js` and `source/bill/rig.js`; the game exports
+  each look as its own sheet with `?look=coat` or `?look=wet`). **The raincoat** is the goose's own body recoloured
+  below an inked collar (so it fits every pose): yellow `#FFD04A`, shaded `#EDB52E`, deep `#D99A1E` for the toggles
+  and brim, a seam down the front and three toggles; his wing is the same yellow. **The sou'wester** sits on his head
+  (crown, wide brim sloping down at the back, a seam), turned with it. On the hook it hangs as one cut-out, the hat
+  over the coat; honked, the hook is left empty with a couple of drops on the glass. **Soggy**, a bird's head
+  feathers are plastered into three drippy tufts with a shine (the goose's in his white and grey, Bill's in his green),
+  a pale blue drop `#BFDDEB` at their tips, and a blue-grey wash (multiplied, up to 70% of the way to `#C2D1EB`) comes
+  over him as he gets wetter; a small paper raindrop falls off his bill now and then. Bill never gets a coat: he turns
+  to the goose and glares (his stare frame), a "…" over him.
 - **The feeding spot (game):** level 2's park at The Pond's far end, where people feed the ducks (GAME.md
   section 16), drawn at the goose's 300 px a metre to match the rocks and jetty: a **park bench** (wood slats
   `#E9C79A` on dark navy iron, a little brass plaque, crumbs left on the seat); a green **litter bin** (`#6E9A78`)

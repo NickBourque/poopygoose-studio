@@ -45,7 +45,7 @@ const PECK_STRETCH = [150, 95];
 const FILES = { front: 'goose-front.svg', extras: 'goose-front-extras.svg', '34': 'goose-head-34.svg', side: 'goose-head-side.svg' };
 
 /** Loads the art. base: the URL of this folder (defaults to where this module lives). */
-export async function loadGooseRig(base = new URL('./', import.meta.url)) {
+export async function loadGooseRig(base = new URL('./', import.meta.url), { coat = false, wet = false } = {}) {
   const docs = {};
   for (const [key, file] of Object.entries(FILES)) {
     const text = await (await fetch(new URL(`${file}?${Date.now()}`, base))).text();
@@ -118,8 +118,13 @@ export async function loadGooseRig(base = new URL('./', import.meta.url)) {
     return [...copy.children].map(html).join('\n');
   }
 
-  const bodyGroup = html(group(docs.front, 'body'));
-  const wingGroup = html(group(docs.front, 'wing'));
+  // In the rain (GAME.md section 24): in his raincoat, his body below the neck is the coat (his own body's shapes
+  // in the coat's yellows, so it fits every pose) and his wing its sleeve, with a sou'wester on his head; out in it
+  // without, his head's feathers are plastered into drippy tufts.
+  const plainBody = html(group(docs.front, 'body')), plainWing = html(group(docs.front, 'wing'));
+  const bodyGroup = coat ? plainBody + raincoat(plainBody) : plainBody;
+  const wingGroup = coat ? recolour(plainWing, COAT_COLOURS) : plainWing;
+  const headExtras = view => (coat ? souwester(view) : wet ? wetTufts(view) : '');
   const clipped = (id, y, h, markup) =>
     `<defs><clipPath id="${id}"><rect x="${VIEWBOX.x}" y="${y}" width="${VIEWBOX.w}" height="${h}"/></clipPath></defs><g clip-path="url(#${id})">${markup}</g>`;
 
@@ -182,13 +187,14 @@ export async function loadGooseRig(base = new URL('./', import.meta.url)) {
       const peck = face.peck && view === '34';
       const [dx, up] = face.honk ? HONK_STRETCH[view] : peck ? PECK_STRETCH : [0, 0];
       const stretch = markup => (face.honk || peck ? stretchNeck(markup, dx, up) : markup);
-      const head = view === 'front' ? frontFace(face)
+      const headOnly = view === 'front' ? frontFace(face)
         : view === 'half' ? frontFace({ ...face, wink: false }, HALF_TURN)
         : drawnHead(docs[view], view, face);
+      const head = headOnly + headExtras(view);
       // chugging a can: the head tipped back, eyes shut on it, the can upended in his bill, a gulp going down
       if (view === '34' && face.chug) {
         const bend = neckBend(...CHUG);
-        const chugHead = drawnHead(docs[view], view, { blink: true, eat: 'hold-can' });
+        const chugHead = drawnHead(docs[view], view, { blink: true, eat: 'hold-can' }) + headExtras(view);
         return bent(chugHead, bend, gulpLump(...bend.warp(...GULP[face.chug - 1])));
       }
       if (view === '34' && face.lunge) return lunge(head, face.lunge);
@@ -321,4 +327,64 @@ export function mapPathPoints(d, fxy) {
   }
   flush();
   return out.join('');
+}
+
+// ---- The rain (GAME.md section 24) ----
+
+// The raincoat's yellows (a fisherman's oilskin, sunnier than the logo's orange), and what each of his own colours
+// becomes on the coat: white to the coat, his grey-green shading to its shade, his sage belly to a deeper shade.
+const COAT = '#FFD04A', COAT_SHADE = '#EDB52E', COAT_DEEP = '#D99A1E';
+const COAT_COLOURS = { '#f4f5f4': COAT, '#f4f5f3': COAT, '#c4c7b5': COAT_SHADE, '#c2cab6': COAT_SHADE, '#afc29d': COAT_DEEP };
+// The coat's collar runs across his shoulders here (logo px), just below where his neck bends: below it he's in the coat.
+const COLLAR = 'M600 934Q1030 950 1660 922';
+const WET = '#BFDDEB', WET_SHINE = '#F2FAFD';
+
+/** Markup with its fills swapped by a map of colours (lower case hex). */
+function recolour(markup, colours) {
+  return markup.replace(/fill="(#[0-9a-fA-F]{6})"/g, (all, c) => (colours[c.toLowerCase()] ? `fill="${colours[c.toLowerCase()]}"` : all));
+}
+
+// His raincoat over his body: his body again in the coat's colours below the collar, the collar's edge inked across his
+// neck (inside his outline), and three toggles down his front. All paths, so a stretched neck bends it with him.
+function raincoat(body) {
+  const base = body.match(/class="base"[^>]* d="([^"]*)"/)?.[1] ?? '';
+  const below = `${COLLAR}L1660 1300L600 1300Z`;
+  const toggle = (x, y) => `<path fill="${COAT_DEEP}" stroke="${INK}" stroke-width="10" d="M${x - 22} ${y - 9}L${x + 22} ${y - 9}Q${x + 30} ${y} ${x + 22} ${y + 9}L${x - 22} ${y + 9}Q${x - 30} ${y} ${x - 22} ${y - 9}Z"/>`;
+  return `<defs><clipPath id="rig-coat"><path d="${below}"/></clipPath><clipPath id="rig-coat-body"><path d="${base}"/></clipPath></defs>` +
+    `<g clip-path="url(#rig-coat)">${recolour(body, COAT_COLOURS)}</g>` +
+    `<g clip-path="url(#rig-coat-body)"><path fill="none" stroke="${INK}" stroke-width="18" d="${COLLAR}"/>` +
+    `<path fill="none" stroke="${COAT_DEEP}" stroke-width="10" d="M1060 950L1050 1180"/></g>` +
+    toggle(1104, 960) + toggle(1098, 1040) + toggle(1090, 1120);
+}
+
+// The sou'wester on his head, its crown over the top of his head and its brim, wide and drooping at the back, over his
+// brows: his face peeps out under it. Face on (and half turned) it sits square; turned, it's turned with his head.
+function souwester(view) {
+  const turned = view === '34' || view === 'side';
+  const brim = turned
+    ? 'M796 566Q842 476 1040 480Q1208 484 1254 532Q1264 556 1236 556Q1044 528 852 604Q796 618 796 566Z'
+    : 'M804 548Q1022 470 1240 548Q1258 578 1226 582Q1022 540 818 582Q786 578 804 548Z';
+  const crown = turned
+    ? 'M916 532C912 452 980 412 1042 412C1106 412 1166 452 1164 528Z'
+    : 'M902 530C898 452 960 416 1022 416C1084 416 1146 452 1142 530Z';
+  const seam = turned ? 'M924 500Q1040 482 1158 498' : 'M908 500Q1022 482 1136 500';
+  return `<path fill="${COAT}" stroke="${INK}" stroke-width="16" stroke-linejoin="round" d="${crown}"/>` +
+    `<path fill="none" stroke="${COAT_DEEP}" stroke-width="10" d="${seam}"/>` +
+    `<path fill="${COAT}" stroke="${INK}" stroke-width="16" stroke-linejoin="round" d="${brim}"/>` +
+    `<path fill="${COAT_SHADE}" d="${turned ? 'M860 584Q1040 530 1226 548Q1040 536 860 596Z' : 'M830 570Q1022 534 1214 570Q1022 548 830 578Z'}"/>`;
+}
+
+// Out in the rain without the coat, the feathers on top of his head are plastered down into drippy tufts, a drop
+// hanging off each.
+function wetTufts(view) {
+  const turned = view === '34' || view === 'side';
+  const [x, y] = turned ? [1036, 414] : [1004, 430];
+  const tuft = (dx, len, lean) => {
+    const x0 = x + dx, y0 = y + 6, x1 = x0 + lean, y1 = y0 + len;
+    return `<path fill="${SKIN}" stroke="${INK}" stroke-width="12" stroke-linejoin="round" ` +
+      `d="M${x0 - 26} ${y0 - 4}Q${x0 - 26} ${y0 + len * 0.7} ${x1} ${y1}Q${x0 + 18} ${y0 + len * 0.55} ${x0 + 26} ${y0 - 4}Z"/>` +
+      `<path fill="${WET}" stroke="${INK}" stroke-width="8" d="M${x1} ${y1 + 4}Q${x1 + 18} ${y1 + 34} ${x1} ${y1 + 42}Q${x1 - 18} ${y1 + 34} ${x1} ${y1 + 4}Z"/>`;
+  };
+  return tuft(-60, 92, -34) + tuft(-12, 118, -14) + tuft(34, 84, 12) +
+    `<path fill="${WET_SHINE}" d="M${x - 70} ${y + 70}Q${x - 40} ${y + 52} ${x - 6} ${y + 50}Q${x - 40} ${y + 60} ${x - 64} ${y + 78}Z"/>`;
 }

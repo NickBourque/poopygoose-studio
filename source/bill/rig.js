@@ -78,9 +78,12 @@ const TORSO = [[329, 500], [320, 509], [300, 523], [280, 532], [260, 539], [240,
   [620, 730], [634, 690], [632, 656], [620, 614], [600, 590], [580, 571], [560, 553], [540, 529], [521, 500]];
 
 /** Loads his master. base: the URL of this folder (defaults to where this module lives). */
-export async function loadBillRig(base = new URL('./', import.meta.url)) {
+export async function loadBillRig(base = new URL('./', import.meta.url), { wet = false } = {}) {
   const text = await (await fetch(new URL(`bill-34.svg?${Date.now()}`, base))).text();
-  const master = text.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<!--[\s\S]*?-->/g, '');
+  // Soaked in the rain (GAME.md section 24), the feathers on top of his head are plastered down into drippy tufts: on
+  // his master head, and again on his drawn head face on.
+  const tufts = wet ? wetTufts() : '';
+  const master = text.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<!--[\s\S]*?-->/g, '') + tufts;
   const clipped = (id, d, markup) => `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id})">${markup}</g>`;
   const box = (x0, y0, x1, y1) => `M${x0} ${y0}L${x1} ${y0}L${x1} ${y1}L${x0} ${y1}Z`;
 
@@ -100,7 +103,7 @@ export async function loadBillRig(base = new URL('./', import.meta.url)) {
         + (face === 'cough' || face === 'gag' ? coughMouth(uvula) : chewing ? chewMouth(face === 'chew') : '')
         + (face === 'retch' ? retchCheeks() : face === 'swallow' ? gulp() : '');
       // face on, the master's head is cut away above HEAD_CUT and his drawn one stands on his neck
-      const top = turned ? HEAD_CUT : 0, head = turned ? frontHead(face, view === 'half') : '';
+      const top = turned ? HEAD_CUT : 0, head = turned ? frontHead(face, view === 'half') + tufts : '';
       if (pose === 'crossed') {
         return clipped('bill-crossed', box(0, top, VIEWBOX.w, feet ? VIEWBOX.h : FEET_Y), master) + eyes + head;
       }
@@ -470,4 +473,18 @@ function smooth(pts) {
     d += `C${r(p1[0] + (p2[0] - p0[0]) / 6)} ${r(p1[1] + (p2[1] - p0[1]) / 6)} ${r(p2[0] - (p3[0] - p1[0]) / 6)} ${r(p2[1] - (p3[1] - p1[1]) / 6)} ${p2[0]} ${p2[1]}`;
   }
   return d + 'Z';
+}
+
+// Soaked (GAME.md section 24): the feathers on top of his head plastered down into three drippy tufts, swept back (he
+// faces right), a drop hanging off each, and a wet shine on his crown. Bill px.
+function wetTufts() {
+  const WET = '#BFDDEB', SHINE = '#9CC2A9';
+  const tuft = (x0, y0, len, lean) => {
+    const x1 = x0 + lean, y1 = y0 + len;
+    return `<path fill="${GREEN}" stroke="${INK}" stroke-width="11" stroke-linejoin="round" ` +
+      `d="M${x0 - 22} ${y0 - 4}Q${x0 - 24} ${y0 + len * 0.7} ${x1} ${y1}Q${x0 + 14} ${y0 + len * 0.55} ${x0 + 22} ${y0 - 4}Z"/>` +
+      `<path fill="${WET}" stroke="${INK}" stroke-width="7" d="M${x1} ${y1 + 3}Q${x1 + 15} ${y1 + 28} ${x1} ${y1 + 35}Q${x1 - 15} ${y1 + 28} ${x1} ${y1 + 3}Z"/>`;
+  };
+  return tuft(372, 66, 70, -34) + tuft(412, 56, 92, -20) + tuft(452, 62, 64, -6) +
+    `<path fill="${SHINE}" d="M318 120Q350 92 392 86Q356 100 328 128Z"/>`;
 }
