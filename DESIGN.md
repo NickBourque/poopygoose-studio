@@ -526,7 +526,7 @@ Poopy Goose) are the template for the game's look.
   plinth, ears pricked, a collar with a gilt tag, "REX / Good boy."; improved, his eye pops and his mouth drops open.
   **The nest** is the keeper's green wellington boot (`#4E8B57`, a dark sole) fallen on its side, a few raindrops on
   it. **The yard**: terracotta flowerpots (`#D9825B`, rims `#B9623F`) stacked upside down, and his red wheelbarrow with
-  soil in it. **The keeper** is only ever seen far off, from behind: peaked navy cap, green jacket; in the rain
+  soil in it. **The keeper** is only ever seen far off, from behind (until level 4, on watch close up, below): peaked navy cap, green jacket; in the rain
   (level 3) walking away under a big green umbrella (`#3A5A44`, its ribs `#2C4535`, a wooden crook), the rain running
   off its edge.
   Four new keeper's signs: "NO GEESE. THIS MEANS YOU." (back: "And the duck."), "DECKCHAIRS 50p. PER HOUR." ("Wet ones
@@ -577,6 +577,24 @@ Poopy Goose) are the template for the game's look.
   edge, a little darker towards the back. **Café tables**, shut for the rain: a round green bistro
   table (the shelter's `#5E8F6A`) with a coral folding chair either side, rain beaded on its top. The sky's backdrop
   is rain-grey, `#CBD8DC`.
+- **Above the Clouds (game, The Picnic Park's level 4; GAME.md section 25; built in the sandbox first, for Nick to
+  judge):** **the afternoon comes on along the level**: from the hill's foot to over the top the backdrop goes from
+  midday's pale blue to the golden afternoon's peach (`#F7DCC4`), the cut-outs warm to its tint (`#FFF0DF`) a step at a
+  time, and midday's small high sun sinks to halfway, where the golden afternoon's deeper, lower sun takes over.
+  **Clouds to stand on** are the honkable cloud's drawing (`drawCloud`) as big as the rain cloud (3.7 m across), card,
+  solid on top: white at midday, and past halfway along the afternoon the golden afternoon's look (cream `#FFF8EE`,
+  a peach belly `#FFD3A6` edged in orange `#FF9F55` underneath). **The park far below**: hazy strips of it seen from
+  high up, hung far back under the tops and laid end to end, no sticker border: soft sage lawns (`#D3DEC9`, patches
+  `#C2D1B7`), cream paths (`#F1ECDF`), the boating lake (`#BCD8DE`) or the bandstand's roof, round trees as dots
+  (`#AFC4A6`), all under a pale blue-grey haze (`#E4ECF0`) thickest at the top, furthest off. **The keeper close up**
+  for the first time, on his bench at the top of the hill, facing us: stout, round glasses, a stern grey moustache
+  (`#9A9590`), his peaked navy cap with a sunny badge (`#FFC56B`), green jacket (`#4F6B4A`) with gilt buttons, navy
+  trousers, dark boots; the bench's slats warm wood (`#B9855A`) on park-green iron ends (`#46704F`). Four poses:
+  binoculars up (dark `#3A3F44`, blue-grey lenses with a glint, elbows out), resting (binoculars down on their strap,
+  knuckling an eye), wiping his glasses in his hanky (eyes squeezed shut, a brown dab on one lens) and whistling
+  (cheeks out round a silver whistle, one hand holding it to his mouth, the other on his knee). **No pose holds an arm out straight and raised** (Nick, 2026-12-09: it reads as a salute); a gesture stays bent and close, a hand to the face, the hip or the knee. **Where he's looking** is a binoculars' view laid flat on the grass,
+  two rounds side by side in warm pale light (`#FFF1C4`, brighter in the middle `#FFF8E2`), a dashed gold ring
+  (`#E9B85C`) inside each: it sweeps the summit while he watches and is gone while he rests.
 - **The feeding spot (game):** level 2's park at The Pond's far end, where people feed the ducks (GAME.md
   section 16), drawn at the goose's 300 px a metre to match the rocks and jetty: a **park bench** (wood slats
   `#E9C79A` on dark navy iron, a little brass plaque, crumbs left on the seat); a green **litter bin** (`#6E9A78`)
