@@ -391,7 +391,7 @@ Poopy Goose) are the template for the game's look.
   stays, with only a few small pale unripe berries (`#9FB7A0`) left. On the HUD, in his stomach, it's a little heap of
   blueberries (`drawBlueberryHeap`). The keeper's sign by it: "PLEASE DO NOT PICK THE BLUEBERRIES.", its back "They're
   for the ducks."
-- **The plop HUD (game):** the game's one always-on piece of HUD, in the top left corner: the goose's
+- **The plop HUD (game):** the game's one always-on piece of HUD, at the bottom of the screen in the middle (Nick, 2026-12-09; it was the top left corner), the panel and its on-deck badge centred together: the goose's
   insides as a cute diagram, never gross (no colours of real insides beyond a soft pink, nothing wet). A
   paper panel drawn like the site's cards (paper `#FFFDF8`, 7px ink border at 600 px a metre, round
   corners, a hard ink shadow straight down), with no words on it. From the left: his gullet comes down from
@@ -414,7 +414,7 @@ Poopy Goose) are the template for the game's look.
   With the golden loaf got, the loaf sits swaying in the stomach for the rest of the level, and while gold is on deck
   with nothing to digest a gold plop slides down every 1.2s.
   With beans in him (bean toots, called Super Toots, GAME.md section 15) little heaps of beans fizz up through the stomach, fewer as they
-  wear off, and **the bean timer** hangs off the panel's bottom edge under the stomach: a little paper kitchen timer
+  wear off, and **the bean timer** stands on the panel's top edge over the stomach (it hung under it while the panel was at the top): a little paper kitchen timer
   drawn like the badge (a `paper` dial, a 7px ink border, a hard ink shadow straight down), ringed in bean sauce
   (`#C8502A`) with a sauce knob on top and a cream face ticked round like a clock (every third tick long). On the face
   a wedge of sauce (a lighter `#E0703F` shine along its rim, ink-edged) runs clockwise from twelve and winds back to
@@ -608,7 +608,9 @@ Poopy Goose) are the template for the game's look.
   The rope is pale hemp (`#D2AE78`) inked on both edges with a dashed twist (`#B08A57`). **The scuffle** is a big
   lumpy cartoon dust cloud (cream `#F1E8D8`, a darker belly `#DCCDB3`, swirls `#C7B699`), stars popping off it, a
   keeper's boot and a goose's webbed foot poking out, three frames bulging differently and swapped fast so it shakes;
-  plops and toot clouds (the game's own cut-outs) fly out of it in arcs, shrinking away in the air, never landing.
+  plops, toot puffs (four pale sage `#C8D7A5` blobs, inked) and once a keeper's cap, spinning, fly out of it in arcs,
+  shrinking away in the air, never landing (`scuffle-bits.png`, one to a cell; in the game one every 0.16 s, each gone
+  in 0.8 s, over the 2.5 s the cloud shakes).
   **Tied up after**, the two keepers sit on the bench in their underwear: bald with a grey fringe, a shine on the pate,
   glasses, glaring; string vests (`#FFFDF8`, mesh dots `#E4DDD0`), striped boxers (`#9CC3CF` and white), bare shins,
   socks (`#ECE5D8`) on suspenders, their shoes; three bands of rope round them both and the bench's back, a bow in the
@@ -624,11 +626,26 @@ Poopy Goose) are the template for the game's look.
   deepest; his grey neck ring still shows above the collar; moving, toggles or brass buttons down his front. **A
   rider keeps his outfit on**: his hat shows on his head poking out of the backpack, just its top over the rim when
   he ducks (`backpack.html?look=…`).
-  **The bag on the HUD** (`Tools/ArtExport/bag-preview.html`, a mock-up): what a bird has out sits on a paper tag (a
-  rounded card, a thick ink edge, a hard ink shadow, tipped a little) right of his plop panel, the thing drawn small on
-  it; **two or more get an orange "×2" badge** on its corner in Baloo 2; cycling, its neighbours show smaller and
-  dimmed either side for a moment. In co-op, small paper pills with the button's glyph under each panel: "Ride along"
-  and "Leave", a rider's only "Hop out".
+  **The bag on the HUD** (`Tools/ArtExport/bag.html` exports it; `bag-preview.html` is the mock-up): each player has a
+  card in a top corner (player 1 left, player 2 right), the whole drawn at 0.8: the site's card in little (180 px at
+  1080p before that, tipped 1.5° outward), "Player 1" or "Player 2" in Baloo 2 on a badge pill overlapping its bottom
+  edge under its outer half, and in it a headshot of the
+  bird they're playing, head and shoulders 3/4 on a soft sage ground (`#DCE6D3`) and facing in toward the middle, in
+  whatever outfit it wears. Choosing an outfit, the card is the carousel: the other outfits' player cards (at 72%, 45%
+  opacity) peek out either side behind it, like turning through a deck. While choosing what's out, "nothing" shows a
+  muted grey (`#B9B2A8`) no-entry sign on the tag; with nothing out after, there's no tag at all. The tag is drawn at
+  65% (98 px) over the card's inner top corner. what a bird has out
+  sits on a paper tag (150 px square at 1080p, 26 px corners, a thick ink edge, a hard ink shadow straight down, tipped
+  2.3°), on the inner top corner of the player's card, the thing drawn small on it: **the rod** (its
+  red bobber hanging), **a coil of the rope**, **the raincoat** (yellow `#FFD04A`, buttoned, under its sou'wester),
+  **the uniform** (the rig's own peaked cap), **the binoculars** (`#3A3F44`, pale blue lenses `#8FB6C2`) and **the
+  whistle** (brass `#FFC56B` with a deeper chamber, a dark slot, its cord looping up). No count: both birds share everything. Choosing (and
+  for 1.2 s after), the carousel opens: the neighbours slide out from behind the card, 45% opacity, and each step the
+  cards glide a place along (eased, about 0.1 s), growing as they come to the middle and fading out past the edges; then
+  they slide back in and the chosen tag settles to 80% of its size. Changed while it's shut, it pops in instead. In the
+  bottom corner on that player's side (where the join hint is), their hints on the site's badge pill, tipped 2° like it,
+  the button's glyph before each word: "Tie up" by the keepers; in
+  co-op "Ride along" and "Leave", a rider's only "Hop out".
   **Crouching** (Nick, 2026-12-09; Down held, never a toggle; rigs: the goose's `figure(view, { crouch, glance })`,
   Bill's `figure('free', face, { crouch })`; previews in `Tools/ArtExport/crouch.html`, frames in both birds' sheets):
   **legs tucked up inside the body**, which comes down onto the ground (the goose 98 logo px, Bill 100 of his), and
