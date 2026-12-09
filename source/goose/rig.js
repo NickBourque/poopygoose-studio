@@ -41,11 +41,15 @@ const NECK_BASE = 915;
 // Pecking (3/4: popping a co-op bubble with the tip of his bill), his neck stretches up and forward like the
 // honk's, [dx, up] (logo px), his bill shut and his eyes wide on what he's aiming at.
 const PECK_STRETCH = [150, 95];
+// Crouching (GAME.md section 26), his neck squashes down the other way, his head drawn in towards his shoulders [dx, up].
+const CROUCH_STRETCH = { front: [0, -100], half: [8, -100], '34': [28, -100], side: [32, -92] };
+// Glancing (keeping an eye out, crouched: glance -1 back, 1 ahead), his eyes slide this far (logo px), 3/4 and side.
+const GLANCE = 13;
 
 const FILES = { front: 'goose-front.svg', extras: 'goose-front-extras.svg', '34': 'goose-head-34.svg', side: 'goose-head-side.svg' };
 
 /** Loads the art. base: the URL of this folder (defaults to where this module lives). */
-export async function loadGooseRig(base = new URL('./', import.meta.url), { coat = false, wet = false } = {}) {
+export async function loadGooseRig(base = new URL('./', import.meta.url), { coat = false, wet = false, uniform = false } = {}) {
   const docs = {};
   for (const [key, file] of Object.entries(FILES)) {
     const text = await (await fetch(new URL(`${file}?${Date.now()}`, base))).text();
@@ -102,7 +106,7 @@ export async function loadGooseRig(base = new URL('./', import.meta.url), { coat
   // A drawn head (3/4 or side) with its layers switched for the expression. Eating (3/4 only) swaps the
   // bill for the gape, bite or a chew, and chewing puffs his cheek; the gape, the bite and a gulp in
   // progress widen his eyes like a honk.
-  function drawnHead(doc, view, { blink, honk, eat, gulp, peck }) {
+  function drawnHead(doc, view, { blink, honk, eat, gulp, peck, glance }) {
     const copy = doc.cloneNode(true);
     const get = id => copy.querySelector(`g#${id}`);
     const show = (id, on) => { const g = get(id); if (!g) return; if (on) g.removeAttribute('display'); else g.remove(); };
@@ -115,6 +119,12 @@ export async function loadGooseRig(base = new URL('./', import.meta.url), { coat
       for (const [id, [cx, cy]] of Object.entries(DRAWN_EYES[view])) get(id)?.setAttribute('transform', widen(cx, cy));
       for (const id of ['brow-near', 'brow-far']) get(id)?.setAttribute('transform', `translate(0 ${-HONK_BROWS})`);
     }
+    if (glance) {
+      for (const id of ['eye-near', 'eye-far', 'eye-near-shut', 'eye-far-shut']) {
+        const g = get(id);
+        g?.setAttribute('transform', `translate(${glance * GLANCE} 0) ${g.getAttribute('transform') ?? ''}`);
+      }
+    }
     return [...copy.children].map(html).join('\n');
   }
 
@@ -122,9 +132,11 @@ export async function loadGooseRig(base = new URL('./', import.meta.url), { coat
   // in the coat's yellows, so it fits every pose) and his wing its sleeve, with a sou'wester on his head; out in it
   // without, his head's feathers are plastered into drippy tufts.
   const plainBody = html(group(docs.front, 'body')), plainWing = html(group(docs.front, 'wing'));
-  const bodyGroup = coat ? plainBody + raincoat(plainBody) : plainBody;
-  const wingGroup = coat ? recolour(plainWing, COAT_COLOURS) : plainWing;
-  const headExtras = view => (coat ? souwester(view) : wet ? wetTufts(view) : '');
+  // In a keeper's uniform (GAME.md section 26), the same way: his body below the neck the green jacket, his wing its
+  // sleeve, and a keeper's peaked cap on his head.
+  const bodyGroup = coat ? plainBody + raincoat(plainBody) : uniform ? plainBody + jacket(plainBody) : plainBody;
+  const wingGroup = coat ? recolour(plainWing, COAT_COLOURS) : uniform ? recolour(plainWing, UNIFORM_COLOURS) : plainWing;
+  const headExtras = view => (coat ? souwester(view) : uniform ? keeperCap(view) : wet ? wetTufts(view) : '');
   const clipped = (id, y, h, markup) =>
     `<defs><clipPath id="${id}"><rect x="${VIEWBOX.x}" y="${y}" width="${VIEWBOX.w}" height="${h}"/></clipPath></defs><g clip-path="url(#${id})">${markup}</g>`;
 
@@ -185,8 +197,8 @@ export async function loadGooseRig(base = new URL('./', import.meta.url), { coat
     figure(view, face = {}) {
       const front = view === 'front' || view === 'half';
       const peck = face.peck && view === '34';
-      const [dx, up] = face.honk ? HONK_STRETCH[view] : peck ? PECK_STRETCH : [0, 0];
-      const stretch = markup => (face.honk || peck ? stretchNeck(markup, dx, up) : markup);
+      const [dx, up] = face.honk ? HONK_STRETCH[view] : peck ? PECK_STRETCH : face.crouch ? CROUCH_STRETCH[view] : [0, 0];
+      const stretch = markup => (face.honk || peck || face.crouch ? stretchNeck(markup, dx, up) : markup);
       const headOnly = view === 'front' ? frontFace(face)
         : view === 'half' ? frontFace({ ...face, wink: false }, HALF_TURN)
         : drawnHead(docs[view], view, face);
@@ -359,7 +371,7 @@ function raincoat(body) {
 
 // The sou'wester on his head, its crown over the top of his head and its brim, wide and drooping at the back, over his
 // brows: his face peeps out under it. Face on (and half turned) it sits square; turned, it's turned with his head.
-function souwester(view) {
+export function souwester(view) {
   const turned = view === '34' || view === 'side';
   const brim = turned
     ? 'M796 566Q842 476 1040 480Q1208 484 1254 532Q1264 556 1236 556Q1044 528 852 604Q796 618 796 566Z'
@@ -372,6 +384,51 @@ function souwester(view) {
     `<path fill="none" stroke="${COAT_DEEP}" stroke-width="10" d="${seam}"/>` +
     `<path fill="${COAT}" stroke="${INK}" stroke-width="16" stroke-linejoin="round" d="${brim}"/>` +
     `<path fill="${COAT_SHADE}" d="${turned ? 'M860 584Q1040 530 1226 548Q1040 536 860 596Z' : 'M830 570Q1022 534 1214 570Q1022 548 830 578Z'}"/>`;
+}
+
+// ---- The keepers' uniform (GAME.md section 26) ----
+
+// The park keepers' green (the game's keepers, Tools/ArtExport/props.html), and what each of his own colours becomes on
+// the jacket, as for the raincoat; the cap's navy, its black band and the brass of its badge and the jacket's buttons.
+const UNIFORM = '#4F6B4A', UNIFORM_SHADE = '#435D3F', UNIFORM_DEEP = '#384F35';
+const UNIFORM_COLOURS = { '#f4f5f4': UNIFORM, '#f4f5f3': UNIFORM, '#c4c7b5': UNIFORM_SHADE, '#c2cab6': UNIFORM_SHADE, '#afc29d': UNIFORM_DEEP };
+const CAP = '#26394E', CAP_BAND = '#3A3F44', BRASS = '#FFC56B';
+// Both outfits' colours, for Bill's rig to dress him in the same: the main colour, its shade and its deepest.
+export const OUTFITS = { coat: [COAT, COAT_SHADE, COAT_DEEP], uniform: [UNIFORM, UNIFORM_SHADE, UNIFORM_DEEP] };
+export const BRASS_BUTTON = BRASS;
+
+// His keeper's jacket over his body: his body again in the green below the collar, the collar's edge inked across his
+// neck with a little V of white at his throat where it's open, and brass buttons down his front.
+function jacket(body) {
+  const base = body.match(/class="base"[^>]* d="([^"]*)"/)?.[1] ?? '';
+  const below = `${COLLAR}L1660 1300L600 1300Z`;
+  const button = (x, y) => `<circle fill="${BRASS}" stroke="${INK}" stroke-width="8" cx="${x}" cy="${y}" r="17"/>`;
+  return `<defs><clipPath id="rig-jacket"><path d="${below}"/></clipPath><clipPath id="rig-jacket-body"><path d="${base}"/></clipPath></defs>` +
+    `<g clip-path="url(#rig-jacket)">${recolour(body, UNIFORM_COLOURS)}</g>` +
+    `<g clip-path="url(#rig-jacket-body)"><path fill="${SKIN}" stroke="${INK}" stroke-width="10" stroke-linejoin="round" d="M1040 938L1104 1004L1166 934Z"/>` +
+    `<path fill="none" stroke="${INK}" stroke-width="18" d="${COLLAR}"/>` +
+    `<path fill="none" stroke="${UNIFORM_DEEP}" stroke-width="10" d="M1104 1004L1090 1200"/></g>` +
+    button(1100, 1040) + button(1096, 1110) + button(1092, 1180);
+}
+
+// A keeper's peaked cap on his head: a navy crown, flat on top and a little wider than its band, the black band with a
+// brass badge on its front, and the shiny black peak over his brows. Face on (and half turned) it sits square; turned,
+// it's turned with his head, its peak out over his bill.
+export function keeperCap(view) {
+  const turned = view === '34' || view === 'side';
+  const crown = turned
+    ? 'M924 524L906 458Q1036 404 1178 450L1160 524Z'
+    : 'M912 526L892 460Q1022 410 1152 460L1132 526Z';
+  const band = turned ? 'M920 494L1164 494L1160 530L924 530Z' : 'M908 496L1136 496L1132 532L912 532Z';
+  const peak = turned
+    ? 'M1046 524Q1182 520 1250 552Q1248 570 1220 568Q1130 554 1040 556Z'
+    : 'M918 526Q1022 516 1126 526Q1140 560 1022 570Q904 560 918 526Z';
+  const [bx, by] = turned ? [1100, 470] : [1022, 470];
+  return `<path fill="${CAP}" stroke="${INK}" stroke-width="16" stroke-linejoin="round" d="${crown}"/>` +
+    `<path fill="${CAP_BAND}" stroke="${INK}" stroke-width="12" stroke-linejoin="round" d="${band}"/>` +
+    `<path fill="${BRASS}" stroke="${INK}" stroke-width="8" d="${roundPath(bx, by, 20)}"/>` +
+    `<path fill="${CAP_BAND}" stroke="${INK}" stroke-width="14" stroke-linejoin="round" d="${peak}"/>` +
+    `<path fill="none" stroke="#6E747A" stroke-width="8" stroke-linecap="round" d="${turned ? 'M1100 538Q1160 540 1206 552' : 'M960 540Q1022 534 1084 540'}"/>`;
 }
 
 // Out in the rain without the coat, the feathers on his head are plastered flat: one wet lock flopped down over his
@@ -392,4 +449,11 @@ function wetTufts(view) {
     `<path fill="${SKIN}" stroke="${INK}" stroke-width="9" stroke-linejoin="round" d="${lock}"/>` +
     `<path fill="${WET_SHINE}" d="M${cx - 22} ${top + 14}Q${cx - 20} ${top + 40} ${cx - 2} ${top + 56}Q${cx - 14} ${top + 36} ${cx - 12} ${top + 14}Z"/>` +
     drop(cx + 30, top + 84, 0.8) + drop(cx - 90, top + 80, 0.7);
+}
+
+// A circle as a path of four curves (absolute, so mapPathPoints can warp it with the neck).
+function roundPath(cx, cy, r) {
+  const k = 0.5523 * r;
+  return `M${cx + r} ${cy}C${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r}C${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy}` +
+    `C${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r}C${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy}Z`;
 }

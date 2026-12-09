@@ -23,7 +23,7 @@
 // fist in front of his bill, as a proper duck's does: fist(). On the move, it's bent at the elbow to a little fist
 // and pumps like any bloke jogging: runArm().
 
-import { mapPathPoints } from '../goose/rig.js';
+import { mapPathPoints, OUTFITS, BRASS_BUTTON, souwester, keeperCap } from '../goose/rig.js';
 
 export const VIEWBOX = { x: 0, y: 0, w: 671, h: 1000 };
 export const POSES = ['crossed', 'free'];
@@ -65,6 +65,8 @@ const NECK_Y = 521, FEET_Y = 866;
 // Pecking, everything above HEAD_Y (his head) moves by PECK_STRETCH [dx, up] (Bill px), and his green neck
 // between there and NECK_Y stretches, easing into it, so its outlines keep one smooth curve.
 const HEAD_Y = 380, PECK_STRETCH = [110, 90];
+// Crouching (GAME.md section 26: free only), his neck squashes down the other way: his head drops this far [dx, up].
+const CROUCH_STRETCH = [18, -96];
 const TAIL = [[0, 520], [176, 520], [176, 580], [160, 600], [150, 640], [142, 660], [112, 676], [152, 690],
   [160, 705], [130, 720], [148, 735], [196, 750], [244, 765], [250, 792], [0, 792]];
 
@@ -78,7 +80,7 @@ const TORSO = [[329, 500], [320, 509], [300, 523], [280, 532], [260, 539], [240,
   [620, 730], [634, 690], [632, 656], [620, 614], [600, 590], [580, 571], [560, 553], [540, 529], [521, 500]];
 
 /** Loads his master. base: the URL of this folder (defaults to where this module lives). */
-export async function loadBillRig(base = new URL('./', import.meta.url), { wet = false } = {}) {
+export async function loadBillRig(base = new URL('./', import.meta.url), { wet = false, coat = false, uniform = false } = {}) {
   const text = await (await fetch(new URL(`bill-34.svg?${Date.now()}`, base))).text();
   // Soaked in the rain (GAME.md section 24), the feathers on top of his head are plastered down into drippy tufts: on
   // his master head, and again on his drawn head face on.
@@ -86,8 +88,13 @@ export async function loadBillRig(base = new URL('./', import.meta.url), { wet =
   const master = text.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<!--[\s\S]*?-->/g, '') + tufts;
   const clipped = (id, d, markup) => `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id})">${markup}</g>`;
   const box = (x0, y0, x1, y1) => `M${x0} ${y0}L${x1} ${y0}L${x1} ${y1}L${x0} ${y1}Z`;
+  // In a raincoat or a keeper's uniform (GAME.md sections 24 and 26): his own shapes in the outfit's colours (so it fits
+  // every pose and face), the hat the goose wears made to his head.
+  const outfit = coat ? OUTFITS.coat : uniform ? OUTFITS.uniform : null;
+  const dyed = markup => (outfit ? dye(markup, outfit) : markup);
+  const hat = view => (coat ? souwester(view) : keeperCap(view));
 
-  return {
+  const rig = {
     /**
      * Markup for Bill in a pose with a face. feet: false leaves his feet off (legs drawn separately); wing:
      * false leaves the free pose's near wing off (drawn separately, to turn: wing()); peck (free only)
@@ -96,8 +103,8 @@ export async function loadBillRig(base = new URL('./', import.meta.url), { wet =
      * master's head), 'front' (his head turned to face us: standing about) or 'half' (halfway between, as it
      * turns); face on, his faces are grumpy, blink and stare.
      */
-    figure(pose = 'crossed', face = 'grumpy', { feet = true, wing = true, peck = false, uvula = 0, view = '34' } = {}) {
-      const turned = view !== '34' && !peck;
+    figure(pose = 'crossed', face = 'grumpy', { feet = true, wing = true, peck = false, crouch = false, uvula = 0, view = '34' } = {}) {
+      const turned = view !== '34' && !peck && !crouch;
       const chewing = face === 'chew' || face === 'chew-shut';
       const eyes = turned ? '' : (face === 'grumpy' || chewing ? '' : drawEyes(face))
         + (face === 'cough' || face === 'gag' ? coughMouth(uvula) : chewing ? chewMouth(face === 'chew') : '')
@@ -108,12 +115,14 @@ export async function loadBillRig(base = new URL('./', import.meta.url), { wet =
         return clipped('bill-crossed', box(0, top, VIEWBOX.w, feet ? VIEWBOX.h : FEET_Y), master) + eyes + head;
       }
       // free: the drawn torso, then the master's tail, head and neck (and feet) over it
-      const [dx, up] = peck ? PECK_STRETCH : [0, 0];
+      // pecking his neck stretches up; crouching (crouch) it squashes down
+      const [dx, up] = peck ? PECK_STRETCH : crouch ? CROUCH_STRETCH : [0, 0];
+      const moved = peck || crouch;
       return torso(wing)
         + clipped('bill-tail', 'M' + TAIL.map(p => p.join(' ')).join('L') + 'Z', master)
-        + clipped('bill-head', box(0, turned ? top : -up, VIEWBOX.w + dx, NECK_Y), peck ? stretchNeck(master) : master)
+        + clipped('bill-head', box(0, turned ? top : Math.min(0, -up), VIEWBOX.w + dx, NECK_Y), moved ? stretchNeck(master, dx, up) : master)
         + (feet ? clipped('bill-feet', box(0, FEET_Y, VIEWBOX.w, VIEWBOX.h), master) : '')
-        + (peck && eyes ? `<g transform="translate(${dx} ${-up})">${eyes}</g>` : eyes) + head;
+        + (moved && eyes ? `<g transform="translate(${dx} ${-up})">${eyes}</g>` : eyes) + head;
     },
     /** Where the tip of his bill is (Bill px) pecking: his head's furthest point forward, carried by the stretch. */
     peckTip() {
@@ -144,11 +153,48 @@ export async function loadBillRig(base = new URL('./', import.meta.url), { wet =
       return [x - ARM_BACK, y - ARM_UP];
     },
   };
+  if (!outfit) return rig;
+  // Dressed, his figure below the collar is drawn again in the outfit's colours, the collar's edge inked over it, and
+  // the hat goes on his head (carried with it when he pecks); his wings and arms are its sleeves.
+  return {
+    ...rig,
+    figure(pose = 'crossed', face = 'grumpy', opts = {}) {
+      const markup = rig.figure(pose, face, opts);
+      const turned = (opts.view ?? '34') !== '34' && !opts.peck && !opts.crouch;
+      const [dx, up] = opts.peck ? PECK_STRETCH : opts.crouch && pose === 'free' ? CROUCH_STRETCH : [0, 0];
+      const hatOn = `<g transform="translate(${dx} ${-up}) ${turned ? HAT_FRONT : HAT_34}">${hat(turned ? 'front' : '34')}</g>`;
+      return clipped('bill-dress-below', `${COLLAR}L${VIEWBOX.w} ${VIEWBOX.h}L0 ${VIEWBOX.h}Z`, dyed(markup))
+        + clipped('bill-dress-above', `${COLLAR}L${VIEWBOX.w} -400L0 -400Z`, markup)
+        + clipped('bill-dress-body', smooth(TORSO), `<path fill="none" stroke="${INK}" stroke-width="15" d="${COLLAR}"/>`)
+        + (pose === 'free' ? BUTTONS.map(([x, y]) => (coat
+          ? `<path fill="${outfit[2]}" stroke="${INK}" stroke-width="9" d="M${x - 20} ${y - 8}L${x + 20} ${y - 8}Q${x + 27} ${y} ${x + 20} ${y + 8}L${x - 20} ${y + 8}Q${x - 27} ${y} ${x - 20} ${y - 8}Z"/>`
+          : `<circle fill="${BRASS_BUTTON}" stroke="${INK}" stroke-width="7" cx="${x}" cy="${y}" r="15"/>`)).join('') : '')
+        + hatOn;
+    },
+    wing: () => dyed(rig.wing()),
+    fist: () => dyed(rig.fist()),
+    runArm: () => dyed(rig.runArm()),
+    flapArm: () => dyed(rig.flapArm()),
+  };
+}
+
+// Dressed: where the collar runs round the bottom of his neck (Bill px), and the goose's hats (logo px) put on his head
+// face on and turned.
+const COLLAR = 'M0 520Q430 560 671 500';
+const HAT_FRONT = 'translate(404 70) scale(1.15) translate(-1022 -431)', HAT_34 = 'translate(396 68) scale(1.15) translate(-1040 -431)';
+// Free, down his front: the uniform's brass buttons, or the raincoat's toggles.
+const BUTTONS = [[584, 606], [596, 668], [600, 730]];
+// His colours, and which of the outfit's each becomes: his greys and belly the main colour, their shades and his speckles
+// its shade, his maroon chest its deepest.
+const DYE = { '#92877e': 0, '#92887f': 0, '#b4aca7': 0, '#b5aaa3': 0, '#8b8079': 0, '#c8c7c7': 0, '#c6c6c6': 0,
+  '#6f6260': 1, '#6e6262': 1, '#a6a3a6': 1, '#a6a4a7': 1, '#805b57': 1, '#835b59': 1, '#786a69': 1, '#4f2929': 2, '#50282a': 2 };
+function dye(markup, outfit) {
+  return markup.replace(/(fill|stroke)="(#[0-9a-fA-F]{6})"/g, (all, attr, c) => (c.toLowerCase() in DYE ? `${attr}="${outfit[DYE[c.toLowerCase()]]}"` : all));
 }
 
 // Stretches his neck for a peck (every point of the master's paths: the head clip keeps only the head and neck).
-function stretchNeck(markup) {
-  const [dx, up] = PECK_STRETCH, ease = t => t * t * (3 - 2 * t);
+function stretchNeck(markup, dx = PECK_STRETCH[0], up = PECK_STRETCH[1]) {
+  const ease = t => t * t * (3 - 2 * t);
   const warp = (x, y) => {
     const t = ease(Math.max(0, Math.min(1, (NECK_Y - y) / (NECK_Y - HEAD_Y))));
     return [x + dx * t, y - up * t];

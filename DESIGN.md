@@ -556,7 +556,8 @@ Poopy Goose) are the template for the game's look.
   with a drop hanging off it and a shine on it, the rest slicked down in a couple of fine ink strands either side and a
   drop off the side of his head (Nick, 2026-12-08: not spiky, and not a cap sitting on his head); Bill's into three drippy
   tufts in his green; the drops pale blue `#BFDDEB`, and a blue-grey wash (multiplied, up to 70% of the way to `#C2D1EB`) comes
-  over him as he gets wetter; a small paper raindrop falls off his bill now and then. Bill never gets a coat: he turns
+  over him as he gets wetter; a small paper raindrop falls off his bill now and then. (Since 2026-12-09, GAME.md section
+  26: there are two coats, and Bill gets his own, below in Above the Clouds; what follows is how it was.) Bill never gets a coat: he turns
   to the goose and glares (his stare frame), a "…" over him.
   **The café kiosk**: a little cream kiosk (`#F2E4CC`, its side `#E2CFAF`) shut for the rain, a coral cornice and skirting
   (the umbrellas' `#E9776A`), "CAFÉ" in coral on a paper fascia, a grey roller shutter down over the hatch with a gilt
@@ -595,6 +596,47 @@ Poopy Goose) are the template for the game's look.
   (cheeks out round a silver whistle, one hand holding it to his mouth, the other on his knee). **No pose holds an arm out straight and raised** (Nick, 2026-12-09: it reads as a salute); a gesture stays bent and close, a hand to the face, the hip or the knee. **Where he's looking** is a binoculars' view laid flat on the grass,
   two rounds side by side in warm pale light (`#FFF1C4`, brighter in the middle `#FFF8E2`), a dashed gold ring
   (`#E9B85C`) inside each: it sweeps the summit while he watches and is gone while he rests.
+  **Two keepers on watch, the rope and the scuffle** (Nick, 2026-12-09; GAME.md section 26; drawn in
+  `Tools/ArtExport/props.html`, `?preview` shows them without saving): **two keepers share the bench**, each cut into a
+  body (watching, resting, wiping, whistling) and **a head on his neck as its own cut-out** that turns as he sweeps:
+  looking left, ahead or right (his face, binoculars and the hands on them slid ±18 px that way, the far ear hidden),
+  resting (a hand knuckling his eye), wiping (squinting, no glasses) and whistling. **His line of sight is two dashed
+  ink lines** from his binoculars to the edges of his patch on the grass (not a see-through beam), stopping at anything
+  in the way, the patch cut short there. **The rope's sign** is a keeper's enamel sign, "ROPE." (back: "Not to be used
+  for restraint of keepers."), its rope the coil drawn flat and tilted 45° on the board's top right corner, resting
+  over it, a third of it over the board (Nick: not hung from the corner, not round it); the coil is its own cut-out.
+  The rope is pale hemp (`#D2AE78`) inked on both edges with a dashed twist (`#B08A57`). **The scuffle** is a big
+  lumpy cartoon dust cloud (cream `#F1E8D8`, a darker belly `#DCCDB3`, swirls `#C7B699`), stars popping off it, a
+  keeper's boot and a goose's webbed foot poking out, three frames bulging differently and swapped fast so it shakes;
+  plops and toot clouds (the game's own cut-outs) fly out of it in arcs, shrinking away in the air, never landing.
+  **Tied up after**, the two keepers sit on the bench in their underwear: bald with a grey fringe, a shine on the pate,
+  glasses, glaring; string vests (`#FFFDF8`, mesh dots `#E4DDD0`), striped boxers (`#9CC3CF` and white), bare shins,
+  socks (`#ECE5D8`) on suspenders, their shoes; three bands of rope round them both and the bench's back, a bow in the
+  middle; a second frame struggling (leaning apart, a cross squiggle over them).
+  **The birds' outfits** (rig changes in `source/goose/rig.js` and `source/bill/rig.js`, `{ coat }` or `{ uniform }`;
+  `Tools/ArtExport/outfits.html` shows them): **both birds wear either**, each outfit his own body's shapes recoloured
+  below an inked collar, so it fits every pose and face, his wing its sleeve. **The keeper's uniform**: the jacket
+  green `#4F6B4A`, shaded `#435D3F`, deep `#384F35`; on the goose a little white V at his throat and three brass buttons
+  (`#FFC56B`) down his front; **the peaked cap**, a navy crown (`#26394E`) a little wider than its black band
+  (`#3A3F44`), a brass badge, and a shiny black peak, square face on and turned with his head, its peak out over his
+  bill. **Bill's raincoat and uniform** are the goose's colours and hats made to him (the hats 1.15 times the goose's,
+  on his head): his greys and belly the main colour, their shades and his speckles its shade, his maroon chest its
+  deepest; his grey neck ring still shows above the collar; moving, toggles or brass buttons down his front. **A
+  rider keeps his outfit on**: his hat shows on his head poking out of the backpack, just its top over the rim when
+  he ducks (`backpack.html?look=…`).
+  **The bag on the HUD** (`Tools/ArtExport/bag-preview.html`, a mock-up): what a bird has out sits on a paper tag (a
+  rounded card, a thick ink edge, a hard ink shadow, tipped a little) right of his plop panel, the thing drawn small on
+  it; **two or more get an orange "×2" badge** on its corner in Baloo 2; cycling, its neighbours show smaller and
+  dimmed either side for a moment. In co-op, small paper pills with the button's glyph under each panel: "Ride along"
+  and "Leave", a rider's only "Hop out".
+  **Crouching** (Nick, 2026-12-09; Down held, never a toggle; rigs: the goose's `figure(view, { crouch, glance })`,
+  Bill's `figure('free', face, { crouch })`; previews in `Tools/ArtExport/crouch.html`, frames in both birds' sheets):
+  **legs tucked up inside the body**, which comes down onto the ground (the goose 98 logo px, Bill 100 of his), and
+  **the neck squashed down** like a shortened neck, the head drawn in onto the shoulders (the peck's neck warp run the
+  other way: the goose's head down 100, 28 forward at 3/4; Bill's down 96, 18 forward), hats and all coming with it.
+  **Eyes keep a lookout**: they dart back, ahead and forward, each look held a moment, with a little jolt to each side
+  (the goose's pupils slide 13 logo px; Bill uses his glance faces). **Sneaking**, he shuffles at half his waddle, low,
+  his body bobbing 7 px and just his feet peeking out under it, paddling in short steps.
 - **The feeding spot (game):** level 2's park at The Pond's far end, where people feed the ducks (GAME.md
   section 16), drawn at the goose's 300 px a metre to match the rocks and jetty: a **park bench** (wood slats
   `#E9C79A` on dark navy iron, a little brass plaque, crumbs left on the seat); a green **litter bin** (`#6E9A78`)
