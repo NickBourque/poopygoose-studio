@@ -494,7 +494,10 @@ Poopy Goose) are the template for the game's look.
   blankets** are the hamper's gingham in red (`#E2564B` over cream) spread on the lawn, their upwind corner lifting
   in a gust and blowing up and over as soft cloth, not card (Nick, 2026-12-14): it creases up off the lawn (the grass
   showing where it was), its plain underside (`#F1E3CF`, the gingham faint through it, `#E2CFB4` shading the crease and
-  a fold) billowing up in curves to a crest, and its gingham top rolled over the crest and hanging down the far side. Its **keeper's signs**: "NO GEESE."
+  a fold) billowing up in curves to a crest, and its gingham top rolled over the crest and hanging down the far side. It
+  moves like cloth too (Nick, 2026-12-14): three frames peel it up as the gust is told, then while it blows it flaps
+  through a loop of twelve frames at twelve a second (one flap a second), billowed high, blown over, sagging with its
+  corner flopped, then caught and lifted again, its corner following the crest a beat late so it flicks over. Its **keeper's signs**: "NO GEESE."
   ("Ducks welcome."), "PLEASE DO NOT BOUNCE ON THE JELLY." ("It's a pudding, not a trampoline."), "NO KITE FLYING NEAR
   THE TREES." ("Tell him.") and "KITES ONLY." ("You're not a kite.").
 - **The shower and the guard dog (game):** The Picnic Park's level 3 (GAME.md section 21), drawn in props.html, first
