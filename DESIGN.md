@@ -516,7 +516,7 @@ Poopy Goose) are the template for the game's look.
   `#F8F4EC`, far legs `#E2D6C4`, tan ears `#B98250`, a blue collar `#4F7FB8`), drawn 0.9 m tall to his 1.47. **The
   keeper's potting shed**: creosoted planks (`#A47552`, lines `#86593C`), a corrugated tin roof (`#B9C1C7`, ribs
   `#98A2AA`) 5.5 m up that's stood on, a window with potted plants on the sill, and a green door (`#6E9A78`, the
-  park's bin green) with his plate, "KEEPER / Knock.". **His water butt**: a green barrel (`#5E8F5A`) with ink hoops and
+  park's bin green) with his plate, "GROUNDSKEEPER / Knock.". **His water butt**: a green barrel (`#5E8F5A`) with ink hoops and
   a brass tap on a brick stand (`#C46A4E`, cream mortar). **Biscuit's kennel**: pale wood planks, a red roof (`#C96A5A`,
   the boathouse's), a dark round door, his name on a board and a blue bowl; out its front a porch, a shingled lean-to in
   the same red tucked under its gable, on two plank posts over a little deck and his blue blanket (`#8FA6C7`), dry in
@@ -584,10 +584,8 @@ Poopy Goose) are the template for the game's look.
   time, and midday's small high sun sinks to halfway, where the golden afternoon's deeper, lower sun takes over.
   **Clouds to stand on** are the honkable cloud's drawing (`drawCloud`) as big as the rain cloud (3.7 m across), card,
   solid on top: white at midday, and past halfway along the afternoon the golden afternoon's look (cream `#FFF8EE`,
-  a peach belly `#FFD3A6` edged in orange `#FF9F55` underneath). **The park far below**: hazy strips of it seen from
-  high up, hung far back under the tops and laid end to end, no sticker border: soft sage lawns (`#D3DEC9`, patches
-  `#C2D1B7`), cream paths (`#F1ECDF`), the boating lake (`#BCD8DE`) or the bandstand's roof, round trees as dots
-  (`#AFC4A6`), all under a pale blue-grey haze (`#E4ECF0`) thickest at the top, furthest off. **The keeper close up**
+  a peach belly `#FFD3A6` edged in orange `#FF9F55` underneath). (The park far below, hazy
+  strips hung under the tops, was taken out, Nick, 2026-12-14: seen side-on it floated in the background.) **The keeper close up**
   for the first time, on his bench at the top of the hill, facing us: stout, round glasses, a stern grey moustache
   (`#9A9590`), his peaked navy cap with a sunny badge (`#FFC56B`), green jacket (`#4F6B4A`) with gilt buttons, navy
   trousers, dark boots; the bench's slats warm wood (`#B9855A`) on park-green iron ends (`#46704F`). Four poses:
@@ -602,8 +600,8 @@ Poopy Goose) are the template for the game's look.
   looking left, ahead or right (his face, binoculars and the hands on them slid ±18 px that way, the far ear hidden),
   resting (a hand knuckling his eye), wiping (squinting, no glasses) and whistling. **His line of sight is two dashed
   ink lines** from his binoculars to the edges of his patch on the grass (not a see-through beam), stopping at anything
-  in the way, the patch cut short there. **The rope's sign** is a keeper's enamel sign, "ROPE." (back: "Not to be used
-  for restraint of keepers."), its rope the coil drawn flat and tilted 45° on the board's top right corner, resting
+  in the way, the patch cut short there. **The rope's sign** is a keeper's enamel sign, "ROPE." (back: "Not for restraint of
+  groundskeepers."), its rope the coil drawn flat and tilted 45° on the board's top right corner, resting
   over it, a third of it over the board (Nick: not hung from the corner, not round it); the coil is its own cut-out.
   The rope is pale hemp (`#D2AE78`) inked on both edges with a dashed twist (`#B08A57`). **The scuffle** is a big
   lumpy cartoon dust cloud (cream `#F1E8D8`, a darker belly `#DCCDB3`, swirls `#C7B699`), stars popping off it, a
@@ -614,7 +612,15 @@ Poopy Goose) are the template for the game's look.
   **Tied up after**, the two keepers sit on the bench in their underwear: bald with a grey fringe, a shine on the pate,
   glasses, glaring; string vests (`#FFFDF8`, mesh dots `#E4DDD0`), striped boxers (`#9CC3CF` and white), bare shins,
   socks (`#ECE5D8`) on suspenders, their shoes; three bands of rope round them both and the bench's back, a bow in the
-  middle; a second frame struggling (leaning apart, a cross squiggle over them).
+  middle; a second frame struggling (leaning apart, a cross squiggle over them). **Each has a plop on his bald head**
+  (Nick, 2026-12-14): the plop's goo with its face, pleased with itself, a little of its goo run down onto the middle
+  of his forehead. **Goo drips** (Nick, 2026-12-14; `goo-drip.png`, three frames a food: a bead, stretched long on a
+  thin neck, and the drop, a teardrop, no sticker border), all one with the goo while it hangs (no ink across its
+  top, its sides the goo's drip's own carried on down) until the drop lets go, play now and then where a drip of goo ends: between the
+  groundskeepers' eyes, taking turns, the drop gone at their vests; and off every improved statue's goo onto its
+  plinth, in the colours of the plop that improved it.
+  **On signs they're "groundskeepers"** (Nick, 2026-12-14): the rope's sign's back is "Not for restraint of
+  groundskeepers.", the shed's plate "GROUNDSKEEPER / Knock.", the statue "THE HEAD GROUNDSKEEPER".
   **The birds' outfits** (rig changes in `source/goose/rig.js` and `source/bill/rig.js`, `{ coat }` or `{ uniform }`;
   `Tools/ArtExport/outfits.html` shows them): **both birds wear either**, each outfit his own body's shapes recoloured
   below an inked collar, so it fits every pose and face, his wing its sleeve. **The keeper's uniform**: the jacket
@@ -626,6 +632,25 @@ Poopy Goose) are the template for the game's look.
   deepest; his grey neck ring still shows above the collar; moving, toggles or brass buttons down his front. **A
   rider keeps his outfit on**: his hat shows on his head poking out of the backpack, just its top over the rim when
   he ducks (`backpack.html?look=…`).
+  **The level's own** (2026-12-09, drawn in props.html at 300 px a metre): **the Head Keeper**, the statue, in bronze
+  (`#C99257`, light `#E2B47C`, shade `#9C6B3D`) on the plinth, "THE HEAD GROUNDSKEEPER / Forty years. Not one goose.": a stout
+  keeper from long ago in the same peaked cap (its badge gilt), a long coat belted and buttoned over his belly, a bushy
+  moustache, his whistle to his lips in his near hand and **one finger raised beside his shoulder** (the elbow down and
+  bent: wait right there, not a raised arm), stern, facing left; improved, his eyes pop and his brows shoot up. His
+  cap's top about 3.3 m up. **The nest** is the keepers' spare binoculars' case, brown leather (`#8A5A3B`, deep
+  `#6E4530`) with cream stitching and a brass clasp, its lid flopped open behind, lined in soft green felt (`#6E9A6E`),
+  empty, its strap trailing on the grass. **Gorse** is the hill's brambles: dark spiny mounds (`#5E7D4E`, spines
+  `#4A6640`) dotted with little yellow flowers (`#FFD04A`), the size of a rose bed. **The south gate**: two brick piers
+  (the shed's brick `#C46A4E`, mortar lines) with stone caps and stone balls, the iron gates swung open flat against the
+  clipped hedge either side (as level 3's arch), and a wrought-iron arch between the piers with "SOUTH GATE" on a wood
+  board. Behind its hedge, far back, **The Village**: cottage walls (`#EED9BE`) with lit windows (`#FFD991`), roofs in
+  terracotta (`#C9785A`) and slate (`#7C8696`), brick chimneys with their pots, a stone church tower with a clock and
+  a slate spire, round warm trees, all under a warm haze. **A fingerpost** like the park's own: "THE VILLAGE" on, "PICNIC
+  PARK" back. Four new keeper's signs: "TOP OF THE HILL. 300 yds." (back: "Further for geese."), "NO PLANTING." ("Too
+  late."), "How." ("No, really. How.") and "MIND THE STEP." ("It's quite a big step."). **The end of the world's card**:
+  "That's The Picnic Park." with "Nap time.". On the park's board its sticker is the binoculars' case on peach
+  (`#F6D9B8`), and the far end's fingerpost now leads on to The Village. The Village stands on **fields running back to it** from
+  the park's lawn (Nick, 2026-12-14: it floated behind the lawn's edge), a few trees dotted along them.
   **The bag on the HUD** (`Tools/ArtExport/bag.html` exports it; `bag-preview.html` is the mock-up): each player has a
   card in a top corner (player 1 left, player 2 right), the whole drawn at 0.8: the site's card in little (180 px at
   1080p before that, tipped 1.5° outward), "Player 1" or "Player 2" in Baloo 2 on a badge pill overlapping its bottom
