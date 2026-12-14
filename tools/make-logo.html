@@ -20,7 +20,8 @@
 <body>
 <pre id="log">working…</pre>
 <script type="module">
-  const save = new URLSearchParams(location.search).has('save');
+  const q = new URLSearchParams(location.search), save = q.has('save');
+  const WEBP_Q = +(q.get('q') ?? 0.8); // WebP quality: 0.8 keeps logo-1000.webp near the old logo's weight, with no visible loss
   const lines = [], log = s => { lines.push(s); document.getElementById('log').textContent = lines.join('\n'); };
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const put = async (file, c, type = 'image/png', quality) =>
@@ -43,7 +44,18 @@
 
   // 2. Web sizes
   const scaled = w => { const h = Math.round(H * w / W), c = canvas(w, h), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(L, 0, 0, w, h); return c; };
-  const L1000 = scaled(1000), L480 = scaled(480);
+  // Gemini's matte leaves faint alpha noise (pixels at 250–254 inside the sticker, 1–6 outside it), which
+  // more than doubles the files' weight; snap it to solid and clear. The sticker's soft edge is untouched.
+  const snapAlpha = c => {
+    const g = c.getContext('2d', { willReadFrequently: true }), im = g.getImageData(0, 0, c.width, c.height), d = im.data;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] >= 250) d[i + 3] = 255;
+      else if (d[i + 3] <= 6) d[i] = d[i + 1] = d[i + 2] = d[i + 3] = 0;
+    }
+    g.putImageData(im, 0, 0); return c;
+  };
+  snapAlpha(L);
+  const L1000 = snapAlpha(scaled(1000)), L480 = snapAlpha(scaled(480));
   log(`logo.png ${W}×${H}, logo-1000 ${L1000.width}×${L1000.height}, logo-480 ${L480.width}×${L480.height}`);
   document.body.append(L);
 
@@ -64,8 +76,8 @@
     log('saving: ' + [
       await put('site/assets/logo.png', L),
       await put('site/assets/logo-1000.png', L1000),
-      await put('site/assets/logo-1000.webp', L1000, 'image/webp', 0.9),
-      await put('site/assets/logo-480.webp', L480, 'image/webp', 0.9),
+      await put('site/assets/logo-1000.webp', L1000, 'image/webp', WEBP_Q),
+      await put('site/assets/logo-480.webp', L480, 'image/webp', WEBP_Q),
       await put('site/og-image.jpg', O, 'image/jpeg', 0.9),
     ].join(' '));
   }
