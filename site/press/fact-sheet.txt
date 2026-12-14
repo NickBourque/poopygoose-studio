@@ -2,7 +2,7 @@ POOPY GOOSE: PRESS FACT SHEET
 https://poopygoose.studio/press/
 
 Game:           Poopy Goose
-Developer:      Poopy Goose Studio (Nick Bourque)
+Developer:      Poopy Goose Software (Nick Bourque)
 Genre:          Side-scrolling platformer, in a little world made of paper
 Players:        1 or 2, with local couch co-op
 Status:         In development
@@ -46,14 +46,14 @@ Poopy Goose: a very cute goose with a very bad habit. Class: agent of chaos. Hom
 Bill: a mallard who has seen everything and wasn't impressed by any of it. The goose's partner, the second player in co-op, and the straight man to the chaos. Home: the pond (he was here first). Likes: quiet, order, not being honked at. Signature move: The Stare.
 
 
-THE STUDIO
+THE COMPANY
 
-Poopy Goose Studio is the small independent game studio of Nick Bourque (https://nick-bourque.ca). The dev diary follows the game as it hatches: https://poopygoose.studio/devlog/
+Poopy Goose Software is the small independent game studio of Nick Bourque (https://nick-bourque.ca). The dev diary follows the game as it hatches: https://poopygoose.studio/devlog/
 
 
 IN THIS KIT
 
-- logo.png: the Poopy Goose Studio logo, on a transparent background
+- logo.png: the Poopy Goose Software logo, on a transparent background
 - goose.png, bill.png, birds.png: the two birds, alone and together, about 1500 px tall, on transparent backgrounds
 - screenshots/: nine screenshots from the game (1920 x 1080 PNG, in development)
 - poopy-goose-honk.mp4, poopy-goose-drop.mp4, poopy-goose-stare.mp4: short clips from the game (1280 x 720, no sound, in development)

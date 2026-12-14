@@ -17,7 +17,7 @@ form.addEventListener('submit', async e => {
     return;
   }
   if (!KIT_FORM_ID) {
-    const body = `Hi Poopy Goose Studio,\n\nPlease add ${email} to the flock for dev updates.\n\nHonk!`;
+    const body = `Hi Poopy Goose Software,\n\nPlease add ${email} to the flock for dev updates.\n\nHonk!`;
     window.location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent('Add me to the flock')}&body=${encodeURIComponent(body)}`;
     msg.textContent = 'Your email app should open with a note to us. Hit send and you’re in!';
     return;

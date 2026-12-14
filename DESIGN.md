@@ -42,7 +42,7 @@ a touch different because they were tuned against the logo's pixels.
 | `paper` | `#FFFDF8` | Cards, inputs, ghost buttons (white card stock) |
 | `ink` | `#482319` | Text, outlines, borders, hard shadows, dark bands (the logo's drippy brown) |
 | `ink-soft` | `#6E4A3E` | Secondary text |
-| `navy` | `#26394E` | Small labels, "STUDIO", accents (from the logo's "STUDIO") |
+| `navy` | `#26394E` | Small labels, "SOFTWARE", accents (from the logo's "SOFTWARE") |
 | `orange` | `#FE8920` | Primary buttons, highlights, focus ring (beak and feet) |
 | `orange-deep` | `#E06F0B` | Eyebrow labels, orange on cream when it must be readable |
 | `sage` | `#B7C7AB` | Sign-up band, blobs, grass (the belly splotch) |
@@ -91,7 +91,7 @@ Both are free Google Fonts (SIL Open Font License), so they can ship in the game
 
 - **Sizes on the site:** hero h1 2.9–5.4rem; h2 2.1–3.2rem; h3 1.55rem; body 1.075rem.
 - **Eyebrow label:** Nunito 800, 0.8rem, uppercase, tracking 0.14em, `orange-deep`.
-- **Small caps labels** (fact titles, "STUDIO"): Nunito 800, uppercase, tracking 0.12–0.28em, `navy`.
+- **Small caps labels** (fact titles, "SOFTWARE"): Nunito 800, uppercase, tracking 0.12–0.28em, `navy`.
 - **Squiggle emphasis:** a wavy orange underline under one key word ("Zero *manners.*").
 - **Marquee and shouty words:** Baloo 2 800, uppercase, with an orange ✦ between words.
 
@@ -125,7 +125,7 @@ Both are free Google Fonts (SIL Open Font License), so they can ship in the game
 | Badge pill | Paper pill, faint navy border, pulsing orange dot ("A game in the nest"). |
 | Text input | Paper pill, 3px ink border, Nunito 700. |
 | Nav | Cream, slightly see-through with a blur; a faint ink hairline appears once scrolled. Links get an orange 3px underline that grows on hover. |
-| Brand mark | Goose-head sticker + "Poopy Goose" (Baloo 2) over "STUDIO" (Nunito, tracked, navy). On hover the head tips -10° and grows 8%, with a bounce. |
+| Brand mark | Goose-head sticker + "Poopy Goose" (Baloo 2) over "SOFTWARE" (Nunito, tracked, navy). On hover the head tips -10° and grows 8%, with a bounce. |
 | FAQ | "You asked. / We *honked.*" under a "Good questions" eyebrow: question cards in two columns (one on phones), the questions in Baloo 2, each answered in one `ink-soft` paragraph of 40 to 60 words, plain then a wink, that makes sense lifted out on its own (search and AI answers quote it whole). The first question (what the game is) is a bordered card across the top, tilted -0.4°, the rest soft-shadowed paper tilted ±0.6°, flat on phones. Links underlined 3px in orange. |
 | Move cards | Under "What we're making", one feature tile per move (Honk at paper, The Drop, Bill's Stare), soft-shadowed paper tilted ±1°, each topped by a muted 16:9 loop from the game: a 3px ink border, 16px radius, `cream-deep` behind it, nudged out to the card's edges like a photo stuck on. It plays while on screen and has a small paper Pause / Play pill in its corner; with reduced motion it waits for Play. A card without its clip shows its line icon instead (a star, a plop, Bill's eye). |
 | Press kit | `/press/`, for writers: the diary's page head (eyebrow, squiggled two-line headline, lede) with the "Download everything" orange pill and a ghost pill for the email. Then the fact sheet as a paper card tilted -0.6° holding the character files' cream fact tiles, beside the descriptions as quotes with an orange 4px rule down their left and a small ghost Copy pill under each. Screenshots sit three across (the clips under them, smaller) with the move clips' 3px ink border and 16px radius and a hard 6px ink shadow; the logo, each bird and the two together stand in paper cards tilted ±1°, four across (two under 1000px), the art 180px tall. One column under 860px. |
@@ -1181,7 +1181,8 @@ everything (one big one: "HONK!").
 | `source/bill/` | Bill's master drawing (`bill-sketch.jpg`), its trace (`bill-34.svg`) and `rig.js`, which puts him together for a pose and face |
 | `site/assets/goose-sprite.png` | The goose cut-out plus his moving pieces (wing, blink, open bill) |
 | `site/assets/goose-head-sticker.png` | Head sticker, used as the brand mark and favicon |
-| `site/assets/logo-*.png/.webp` | The logo at web sizes |
+| `source/logo-software.webp` | The brand logo, "Poopy Goose / SOFTWARE" (the company's registered name; "Studio" is reserved in Nova Scotia), cut out with its white sticker border. Redrawn by Gemini from the original, so its goose differs a little from `source/logo.jpg`, which stays the tracing master and still reads STUDIO |
+| `site/assets/logo-*.png/.webp` | The brand logo at web sizes, and the share image `site/og-image.jpg`; `tools/make-logo.html` makes them all from `source/logo-software.webp` |
 | `site/assets/goose-paper.png` | A still of the paper goose |
 | `site/paper-art.js` | Palette, goose drawing (legs, walk cycle, sticker border), all scenery art |
 | `site/paper-diorama.js` | The paper world: island, pond, standees, camera, goose behaviour and timings |

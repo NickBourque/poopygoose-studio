@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make logo</title>
+<!--
+  Dev page: makes the web logo files from the master brand logo, source/logo-software.webp ("Poopy Goose /
+  SOFTWARE", drawn by Gemini after the company was registered as Poopy Goose Software; "Studio" is reserved
+  in Nova Scotia). The master is already cut out on a transparent background with its white sticker border;
+  this crops it to that border plus a small margin and scales it.
+  Saves, through the preview server's PUT route (only with ?save=1; otherwise it just shows them):
+    site/assets/logo.png (full size), logo-1000.png and .webp, logo-480.webp
+    site/og-image.jpg: the share image, with the logo laid over the cream where the old one sat
+    (it starts from source/retired/og-image-studio.jpg, so this can be re-run)
+  Prints the new sizes: the pages' width/height attributes and the JSON-LD logo sizes must match them.
+  The goose's model sheet is still traced from source/logo.jpg, not from this.
+-->
+<style>body { font: 14px/1.5 system-ui; margin: 16px; background: #9DB38F; } canvas { max-width: 600px; display: block; margin-top: 8px; }</style>
+</head>
+<body>
+<pre id="log">working…</pre>
+<script type="module">
+  const save = new URLSearchParams(location.search).has('save');
+  const lines = [], log = s => { lines.push(s); document.getElementById('log').textContent = lines.join('\n'); };
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const put = async (file, c, type = 'image/png', quality) =>
+    (await fetch('/' + file, { method: 'PUT', body: await new Promise(r => c.toBlob(r, type, quality)) })).status;
+  const load = async f => createImageBitmap(await (await fetch(f)).blob());
+
+  // 1. Crop the master to its sticker (alpha) plus a margin, so the drop shadow has room
+  const src = await load('/source/logo-software.webp');
+  const S = canvas(src.width, src.height), sg = S.getContext('2d', { willReadFrequently: true });
+  sg.drawImage(src, 0, 0);
+  const px = sg.getImageData(0, 0, S.width, S.height).data;
+  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (let y = 0; y < S.height; y++) for (let x = 0; x < S.width; x++)
+    if (px[(y * S.width + x) * 4 + 3] > 8) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const M = 4;
+  x0 = Math.max(0, x0 - M); y0 = Math.max(0, y0 - M); x1 = Math.min(S.width, x1 + 1 + M); y1 = Math.min(S.height, y1 + 1 + M);
+  const W = x1 - x0, H = y1 - y0, L = canvas(W, H);
+  L.getContext('2d').drawImage(S, x0, y0, W, H, 0, 0, W, H);
+  log(`master ${S.width}×${S.height}, cropped to ${W}×${H} at ${x0},${y0}`);
+
+  // 2. Web sizes
+  const scaled = w => { const h = Math.round(H * w / W), c = canvas(w, h), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(L, 0, 0, w, h); return c; };
+  const L1000 = scaled(1000), L480 = scaled(480);
+  log(`logo.png ${W}×${H}, logo-1000 ${L1000.width}×${L1000.height}, logo-480 ${L480.width}×${L480.height}`);
+  document.body.append(L);
+
+  // 3. Share image: the old logo filled this box on the cream (left half); cover it, centre the new one in it
+  const OLD = { x: 61, y: 66, w: 528, h: 499 };
+  const og = await load('/source/retired/og-image-studio.jpg');
+  const O = canvas(og.width, og.height), og2 = O.getContext('2d', { willReadFrequently: true });
+  og2.drawImage(og, 0, 0);
+  const c = og2.getImageData(8, 8, 1, 1).data;
+  og2.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`;
+  og2.fillRect(OLD.x - 12, OLD.y - 12, OLD.w + 24, OLD.h + 24);
+  const k = Math.min(OLD.w / W, OLD.h / H), w = W * k, h = H * k;
+  og2.imageSmoothingQuality = 'high';
+  og2.drawImage(L, OLD.x + (OLD.w - w) / 2, OLD.y + (OLD.h - h) / 2, w, h);
+  document.body.append(O);
+
+  if (save) {
+    log('saving: ' + [
+      await put('site/assets/logo.png', L),
+      await put('site/assets/logo-1000.png', L1000),
+      await put('site/assets/logo-1000.webp', L1000, 'image/webp', 0.9),
+      await put('site/assets/logo-480.webp', L480, 'image/webp', 0.9),
+      await put('site/og-image.jpg', O, 'image/jpeg', 0.9),
+    ].join(' '));
+  }
+  log('done');
+</script>
+</body>
+</html>

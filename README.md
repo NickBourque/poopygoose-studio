@@ -1,4 +1,4 @@
-# Poopy Goose Studio
+# Poopy Goose Software
 
 The landing page for [poopygoose.studio](https://poopygoose.studio): a cozy-chaos game about a very cute
 goose with a very bad habit. The page is a static site (HTML, CSS and JavaScript, no build step). Its
@@ -36,7 +36,7 @@ itself, but the dev pages in `tools/` save their output through `serve.ps1`.
 | `site/about/` | The about page: who makes the game (Nick, part-time around a full-time job; tools beyond Unity stay unnamed), what the studio cares about (GAME.md's pillars, in the site's voice), why paper, and where to follow along. Linked from every page's footer. Its pictures are the press kit's. |
 | `site/404.html` | The page-not-found page, which GitHub Pages serves for any address that isn't a page. Every link in it starts at the site root (`/`), since it's shown at whatever address was asked for; so through the local server its styles don't load: check it on the live site. Not in the sitemap (it's `noindex`). |
 | `site/papercraft/` | The papercraft: its page, the two-sheet PDFs (A4 and US Letter) and the sheets' previews, made by `tools/make-papercraft.html` (see "Papercraft"). |
-| `source/` | The original artwork: logo, 3D render, turnaround video. |
+| `source/` | The original artwork: logo (`logo.jpg`, the goose tracing master) and the brand logo (`logo-software.webp`), 3D render, turnaround video. |
 | `tools/` | Dev pages for building and checking the art (open them through the local server). |
 | `assets-3d/`, `image-to-3d/`, `explorations/` | The earlier 3D-goose experiments, kept for reference. |
 
@@ -177,7 +177,7 @@ whose ID is `KIT_FORM_ID` in `site/main.js` (the number in the form's embed code
 confirmation email and keeps the list. While the ID is empty, the form opens an email to
 hello@poopygoose.studio instead.
 
-Studio mail (hello@poopygoose.studio) is on Google Workspace. The domain's DNS is managed at Squarespace.
+Company mail (hello@poopygoose.studio) is on Google Workspace. The domain's DNS is managed at Squarespace.
 
 ## Dev diary
 

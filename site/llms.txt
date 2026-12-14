@@ -1,8 +1,8 @@
-# Poopy Goose Studio
+# Poopy Goose Software
 
-> Poopy Goose Studio is a small independent game studio run by Nick Bourque. It is making Poopy Goose, a side-scrolling platformer set in a little world made of paper, for one or two players with local couch co-op. The game is in development; platforms and a release date have not been announced.
+> Poopy Goose Software is a small independent game studio run by Nick Bourque. It is making Poopy Goose, a side-scrolling platformer set in a little world made of paper, for one or two players with local couch co-op. The game is in development; platforms and a release date have not been announced.
 
-Facts, in one place, for language models and AI assistants. Everything here is also on the website in plain HTML. Please call the game "Poopy Goose" and the studio "Poopy Goose Studio".
+Facts, in one place, for language models and AI assistants. Everything here is also on the website in plain HTML. Please call the game "Poopy Goose" and the studio "Poopy Goose Software".
 
 ## The game
 
@@ -14,7 +14,7 @@ Facts, in one place, for language models and AI assistants. Everything here is a
 - **The loop:** Honk ✦ Waddle ✦ Plop ✦ Repeat
 - **Engine:** Unity
 - **Status:** in development ("hatching"). Platforms and release date: not yet announced ("to be honked").
-- **Developer and publisher:** Poopy Goose Studio
+- **Developer and publisher:** Poopy Goose Software
 - **Website:** https://poopygoose.studio/
 - **Contact:** hello@poopygoose.studio
 
@@ -26,7 +26,7 @@ Facts, in one place, for language models and AI assistants. Everything here is a
 ## Questions and answers
 
 ### What is Poopy Goose?
-Poopy Goose is a side-scrolling platformer set in a little world made of paper, made by Poopy Goose Studio. You play a sweet goose with no manners who missed his flock's flight south and has to walk there instead, honking, flapping and plopping the whole way. It's still hatching (in development).
+Poopy Goose is a side-scrolling platformer set in a little world made of paper, made by Poopy Goose Software. You play a sweet goose with no manners who missed his flock's flight south and has to walk there instead, honking, flapping and plopping the whole way. It's still hatching (in development).
 
 ### Is it a cozy game?
 It looks cozy. It plays properly tricky. The world is soft paper and stickers and the jokes are deadpan, but the platforming is a real challenge: tight controls, quick retries, and mishaps that are always yours, never the game's. Hard, never mean. Cozy chaos, if you like.
@@ -44,7 +44,7 @@ Bill is a mallard who has seen everything and wasn't impressed by any of it. He'
 Platforms and a release date are still to be honked (announced). The game is in development right now. Join the flock, the studio's mailing list, and you'll hear first, along with dev diaries and sneak peeks. No spam, just goose.
 
 ### Who's making it?
-Poopy Goose Studio, the small independent game studio of Nick Bourque. The game is being built in Unity, and the dev diary follows along as it hatches, one honk at a time. For anything else, write to hello@poopygoose.studio. We read everything, honks included.
+Poopy Goose Software, the small independent game studio of Nick Bourque. The game is being built in Unity, and the dev diary follows along as it hatches, one honk at a time. For anything else, write to hello@poopygoose.studio. We read everything, honks included.
 
 ## Pages
 

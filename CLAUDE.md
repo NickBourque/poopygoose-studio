@@ -1,4 +1,4 @@
-# Poopy Goose Studio (the website and the design system)
+# Poopy Goose Software (the website and the design system)
 
 This repo has a sibling, `poopygoose-game` (the Unity game), checked out next to it (`../poopygoose-game`).
 Its art export pages (`Tools/ArtExport/`) read DESIGN.md's art straight from here: `site/paper-art.js` and
