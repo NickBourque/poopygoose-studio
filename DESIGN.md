@@ -784,7 +784,7 @@ Poopy Goose) are the template for the game's look.
   tongue with a thumb hole out of a dark slot, pulled down to `orangeDark`; **stairs** of three card steps with wood
   treads; a **footbridge** in two halves, planks on posts with a rope rail, standing up on their banks like
   drawbridges when folded; a **cottage front**, whitewash with a little brick showing, thatch (`#D9B26A`, its straws
-  `#B98F48`) with a flat ridge, a brick chimney, a sage door under a porch canopy and windows with window boxes. A
+  `#B98F48`) with a flat ridge, a brick chimney, a sage door under a porch canopy and windows with window boxes. Its **places to stand** are wooden ledges with a pale tread (`#FBE7C2`) along the top and brackets under them, so they read as steps from across the screen: the porch canopy, an eave board out past each corner of the roof and a board along the ridge; any pop-up's tops are drawn the same way. A
   **street lamp** in dark green iron (`#3E4A48`). **Lit** pieces are separate sheets laid over their art and exempt from
   the night's tint: the lamp's glass and the cottage's window panes in `#FFD978` with a pale `#FFEFB8` glint, the
   moon (`#FFF6D8`, soft craters `#EFE2B8`, on its string) and the stars (`#FFF3C4`), which hang far out behind
