@@ -790,6 +790,16 @@ Poopy Goose) are the template for the game's look.
   moon (`#FFF6D8`, soft craters `#EFE2B8`, on its string) and the stars (`#FFF3C4`), which hang far out behind
   everything. The night tints the ground's grass and card too. The lamp pools, curtains and the rain's thinner drops
   are still to draw.
+  **Level 1, "Lighting-Up Time" (decided 2026-12-17, GAME.md section 28; not drawn yet):** dusk, never quite night, the
+  street lamps flickering twice and coming on with a clunk as the birds near. **Nettles** are The Village's hazard
+  (as brambles and rose beds were): tall jagged paper leaves in two greens along verges and back walls. **Mrs.
+  Pettifer's notices**: a typed sheet in a plastic sleeve cable-tied to a lamp post, capitals underlined in biro, her
+  name at the foot, her words on the back when honked. **Marmalade** sits tall on a wall, tail curled round her feet,
+  her head following the nearer bird; honked she springs off with a yowl, fur up; stared down by Bill she's frozen,
+  ears flat. **The page-turn tab** is an outsized orange tab at the page's edge. **Percival**, the statue, a fat stone
+  pig with a rosette carved on his side on a plinth outside the pub (The Prize Pig): "PERCIVAL / Best Pig, Village
+  Show, 1902. / Never let anyone forget it.", affronted when splatted. **The nest**: an upturned bread basket lined
+  with a tea towel on the bakery's front step under its lit window.
 - **Giving up (game):** GAME.md section 5. Holding give up (about a second), a bird **scrunches himself into a ball of
   paper**, eyes squeezed shut, in three steps: a third of the way (his own drawing pulled in towards the ball,
   twisting a little, crinkled and creased), two thirds (mostly wrapped up in the ball already, only his head and feet
