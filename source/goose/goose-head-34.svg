@@ -213,6 +213,29 @@
     <circle fill="#e0505c" stroke="#462418" stroke-width="5" cx="1400" cy="566" r="10"/>
     <circle fill="#e0505c" stroke="#462418" stroke-width="5" cx="1446" cy="740" r="8"/>
   </g>
+  <!-- the bite on porridge instead (GAME.md section 27; colours are paper-art.js's PORRIDGE): a thick dollop of oat
+       porridge clamped in the bill, sagging out of it in lumpy folds where the bread's chunk would be, oats showing in
+       it, a drizzle of golden syrup over its top, and a gloopy string of it hanging down from under his bill -->
+  <g id="bill-bite-porridge" display="none" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#d8c08e" stroke="#462418" stroke-width="14" d="M1166 650C1184 600 1250 580 1306 590C1350 598 1384 626 1384 660C1406 676 1408 712 1390 734C1396 768 1372 796 1334 798C1312 830 1270 832 1252 808C1226 812 1196 796 1188 772Z"/>
+    <path fill="#b89a63" d="M1196 772C1222 790 1252 796 1264 800C1282 820 1310 818 1326 794C1358 794 1382 774 1384 746C1352 770 1300 778 1250 770C1230 776 1210 776 1196 772Z"/>
+    <path fill="#fbf4e2" d="M1244 606C1284 598 1334 610 1356 636C1330 628 1290 624 1250 630C1232 626 1230 612 1244 606Z"/>
+    <path fill="#e8a73a" stroke="#462418" stroke-width="5" d="M1222 616C1252 600 1300 600 1340 616C1352 622 1352 636 1342 640C1334 660 1328 676 1318 676C1308 676 1310 656 1308 644C1282 640 1252 642 1230 644C1212 644 1208 626 1222 616Z"/>
+    <ellipse fill="#f6cb72" cx="1290" cy="616" rx="22" ry="5" transform="rotate(-4 1290 616)"/>
+    <g fill="#a8884f">
+      <ellipse cx="1240" cy="700" rx="9" ry="5" transform="rotate(20 1240 700)"/>
+      <ellipse cx="1300" cy="724" rx="9" ry="5" transform="rotate(-30 1300 724)"/>
+      <ellipse cx="1344" cy="690" rx="8" ry="4.5" transform="rotate(50 1344 690)"/>
+      <ellipse cx="1270" cy="760" rx="8" ry="4.5" transform="rotate(-10 1270 760)"/>
+    </g>
+    <g transform="rotate(10 1060 700)">
+      <use href="#tq-bill-lower-shape" class="orange-deep" fill="#f56f23" stroke="#462418" stroke-width="17"/>
+    </g>
+    <use href="#tq-bill-upper-shape" class="orange" fill="#f88b2d" stroke="#462418" stroke-width="18"/>
+    <use href="#tq-bill-upper-marks"/>
+    <!-- a gloopy string of porridge hanging from under his bill, a blob at its end -->
+    <path fill="#d8c08e" stroke="#462418" stroke-width="6" d="M1204 776C1208 800 1206 826 1200 842C1192 862 1214 872 1222 856C1226 842 1222 818 1222 790Z"/>
+  </g>
   <!-- a can of baked beans instead (GAME.md section 15; colours are paper-art.js's BEANS): he grabs it by its top
        end, the can sticking straight out of his bill along it (so tipping his head back to chug it upends it), its
        sauce-red label with the cream oval, its bottom's ribbed end showing. bill-bite-can is the crack as he bites

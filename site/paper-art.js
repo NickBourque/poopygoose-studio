@@ -576,6 +576,87 @@ export function drawBlueberryHeap(g, cx, bottom, { w = 80, lw = 4 } = {}) {
   for (const [dx, dy, k] of berries) drawBlueberry(g, cx + dx * w * 0.5, bottom + dy * r, r * k, { lw, crown: k >= 1 });
 }
 
+// Porridge (GAME.md section 27), the food and its colours: thick oat porridge, creamy beige with paler swirls and oats
+// showing in it, a drizzle of golden syrup on top, in a blue-and-white striped bowl cooling on a windowsill. The game's
+// bowl, the goose's beakful, the HUD's dollop in his stomach and the porridge plop use these.
+export const PORRIDGE = {
+  body: '#D8C08E', light: '#E8D8B0', pale: '#FBF4E2', deep: '#B89A63', oat: '#A8884F',
+  syrup: '#E8A73A', syrupLight: '#F6CB72',
+  bowl: '#FFFDF8', bowlShade: '#E6E0D4', stripe: '#6F8FB8', spoon: '#C9CED6', spoonLight: '#EEF1F4',
+};
+
+// A few oats showing in porridge: little pale-brown flakes over a box, clipped by the caller.
+function porridgeOats(g, spots, k = 1) {
+  g.fillStyle = PORRIDGE.oat;
+  for (const [x, y, rot] of spots) { g.beginPath(); g.ellipse(x, y, 6 * k, 3.4 * k, rot, 0, Math.PI * 2); g.fill(); }
+}
+
+// A dollop of porridge on its own, its middle at (cx, cy), r across (half): a lumpy heaped blob, deeper underneath,
+// oats in it and a drizzle of syrup over its top. What's in the goose's stomach on the HUD, and on top of the bowl.
+export function drawPorridgeDollop(g, cx, cy, { r = 34, lw = 5, syrup = true } = {}) {
+  const p = new Path2D(), n = 6;
+  for (let i = 0; i <= n; i++) {
+    const a = Math.PI + (i / n) * Math.PI, k = 1 + 0.1 * Math.sin(i * 2.3);
+    const x = cx + Math.cos(a) * r * k, y = cy + Math.sin(a) * r * 0.75 * k;
+    if (i === 0) p.moveTo(x, y);
+    else { const am = a - Math.PI / (2 * n); p.quadraticCurveTo(cx + Math.cos(am) * r * 1.16, cy + Math.sin(am) * r * 0.86, x, y); }
+  }
+  p.quadraticCurveTo(cx + r * 0.9, cy + r * 0.5, cx, cy + r * 0.45);
+  p.quadraticCurveTo(cx - r * 0.9, cy + r * 0.5, cx - r, cy);
+  p.closePath();
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  g.fillStyle = PORRIDGE.body; g.fill(p);
+  g.save(); g.clip(p);
+  g.fillStyle = PORRIDGE.deep; g.beginPath(); g.ellipse(cx, cy + r * 0.5, r * 1.1, r * 0.3, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = PORRIDGE.light; g.beginPath(); g.ellipse(cx - r * 0.15, cy - r * 0.35, r * 0.55, r * 0.25, -0.2, 0, Math.PI * 2); g.fill();
+  porridgeOats(g, [[cx - r * 0.5, cy + r * 0.05, 0.4], [cx + r * 0.3, cy + r * 0.15, -0.6], [cx + r * 0.05, cy - r * 0.15, 1.1], [cx - r * 0.1, cy + r * 0.3, -0.2]], r / 34);
+  g.restore();
+  g.strokeStyle = INK; g.lineWidth = lw; g.stroke(p);
+  if (syrup) {
+    const s = path(`M ${cx - r * 0.55} ${cy - r * 0.5} C ${cx - r * 0.2} ${cy - r * 0.78} ${cx + r * 0.3} ${cy - r * 0.76} ${cx + r * 0.6} ${cy - r * 0.48} ` +
+      `C ${cx + r * 0.66} ${cy - r * 0.3} ${cx + r * 0.5} ${cy - r * 0.12} ${cx + r * 0.44} ${cy - r * 0.3} C ${cx + r * 0.1} ${cy - r * 0.42} ${cx - r * 0.3} ${cy - r * 0.36} ${cx - r * 0.55} ${cy - r * 0.5} Z`);
+    g.fillStyle = PORRIDGE.syrup; g.fill(s); g.lineWidth = lw * 0.6; g.stroke(s);
+    g.fillStyle = PORRIDGE.syrupLight; g.beginPath(); g.ellipse(cx, cy - r * 0.6, r * 0.22, r * 0.05, -0.05, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
+
+// A bowl of porridge standing with its bottom's middle at (cx, bottom), w across: a round white bowl with two blue
+// stripes round it on a little foot, heaped with porridge (drawPorridgeDollop) and a spoon standing up in it. Empty,
+// it's the bowl scraped clean, a smear left in it and the spoon lying across it.
+export function drawPorridgeBowl(g, cx, bottom, { w = 110, lw = 5, empty = false } = {}) {
+  const rx = w / 2, h = w * 0.46, top = bottom - h, foot = w * 0.2;
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  // the spoon behind the heap
+  if (!empty) {
+    const handle = path(`M ${cx + rx * 0.2} ${top - w * 0.05} L ${cx + rx * 0.55} ${top - w * 0.62}`);
+    g.strokeStyle = INK; g.lineWidth = w * 0.1 + lw; g.stroke(handle);
+    g.strokeStyle = PORRIDGE.spoon; g.lineWidth = w * 0.1; g.stroke(handle);
+    g.strokeStyle = PORRIDGE.spoonLight; g.lineWidth = w * 0.03; g.stroke(path(`M ${cx + rx * 0.28} ${top - w * 0.12} L ${cx + rx * 0.52} ${top - w * 0.54}`));
+    drawPorridgeDollop(g, cx - rx * 0.05, top + w * 0.02, { r: rx * 0.78, lw });
+  }
+  const bowl = path(`M ${cx - rx} ${top} C ${cx - rx} ${top + h * 0.8} ${cx - rx * 0.45} ${bottom - foot * 0.4} ${cx - foot} ${bottom - foot * 0.35} ` +
+    `L ${cx - foot * 1.1} ${bottom} L ${cx + foot * 1.1} ${bottom} L ${cx + foot} ${bottom - foot * 0.35} ` +
+    `C ${cx + rx * 0.45} ${bottom - foot * 0.4} ${cx + rx} ${top + h * 0.8} ${cx + rx} ${top} Z`);
+  g.fillStyle = PORRIDGE.bowl; g.fill(bowl);
+  g.save(); g.clip(bowl);
+  g.fillStyle = PORRIDGE.bowlShade; g.beginPath(); g.ellipse(cx + rx * 0.3, bottom, rx * 0.9, h * 0.45, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = PORRIDGE.stripe; g.lineWidth = w * 0.05;
+  for (const v of [0.22, 0.4]) { g.beginPath(); g.moveTo(cx - rx, top + h * v); g.quadraticCurveTo(cx, top + h * (v + 0.14), cx + rx, top + h * v); g.stroke(); }
+  g.restore();
+  g.strokeStyle = INK; g.lineWidth = lw; g.stroke(bowl);
+  // its rim, seen a little from above
+  g.beginPath(); g.ellipse(cx, top, rx, w * 0.06, 0, 0, Math.PI * 2);
+  g.fillStyle = empty ? PORRIDGE.bowlShade : PORRIDGE.body; g.fill(); g.stroke();
+  if (empty) {
+    g.fillStyle = PORRIDGE.light; g.beginPath(); g.ellipse(cx - rx * 0.2, top, rx * 0.4, w * 0.025, 0, 0, Math.PI * 2); g.fill();
+    const spoon = path(`M ${cx - rx * 1.05} ${top - w * 0.06} L ${cx + rx * 0.9} ${top - w * 0.02}`);
+    g.strokeStyle = INK; g.lineWidth = w * 0.08 + lw; g.stroke(spoon);
+    g.strokeStyle = PORRIDGE.spoon; g.lineWidth = w * 0.08; g.stroke(spoon);
+  }
+  g.restore();
+}
+
 // The colours of each food's plops (GAME.md section 15): a new food is a new row here, and every frame below
 // draws in it. Gold for the golden loaf, purple for blueberries. Their order is the game's PlopFood order.
 export const PLOP_FOODS = {
@@ -594,6 +675,9 @@ export const PLOP_FOODS = {
   // Jelly (GAME.md section 23): a glossy raspberry red, a white shine on its shoulder, and a glacé cherry sitting on
   // its peak like a pudding's: it's the bouncy one (a trampoline), and the cherry says "pudding" at a glance.
   jelly: { body: JELLY.body, halo: JELLY.light, cap: JELLY.pale, gloss: true, cherry: true },
+  // Porridge (GAME.md section 27): oat beige, oats showing in it and a drizzle of golden syrup over its peak; it's the
+  // thick one, so its wall frame is its own: clinging to the side of a wall as a little shelf (drawPlopCling).
+  porridge: { body: PORRIDGE.body, halo: PORRIDGE.light, cap: PORRIDGE.pale, oats: true, syrup: true, clings: true },
 };
 
 // Sunflower seeds showing in a plop whose colours have them (colours.seeds): little dark teardrops with a pale
@@ -604,6 +688,7 @@ const PLOP_SEED_SPOTS = [[46, 112, 0.4], [70, 98, -0.6], [100, 108, 0.9], [122, 
 function plopSeeds(g, colours, scale = 1, dx = 0, dy = 0) {
   if (colours.beans) return plopBeans(g, colours, scale, dx, dy);
   if (colours.gloss) return plopGloss(g, scale, dx, dy);
+  if (colours.oats) return plopOats(g, scale, dx, dy);
   if (!colours.seeds) return;
   g.save(); g.scale(scale, scale); g.translate(dx, dy);
   for (const [x, y, rot] of PLOP_SEED_SPOTS) {
@@ -621,6 +706,7 @@ function plopSeeds(g, colours, scale = 1, dx = 0, dy = 0) {
 function plopSprout(g, colours, x, y, lw, tilt = 0, size = 1) {
   if (colours.tendril) return plopTendril(g, x, y, lw, tilt, size);
   if (colours.cherry) return plopCherry(g, x, y, lw, tilt, size);
+  if (colours.syrup) return plopSyrup(g, x, y, lw, tilt, size);
   if (colours.crown) return plopCrown(g, x, y, lw, tilt, size);
   if (!colours.sprout) return;
   g.save(); g.translate(x, y); g.rotate(tilt); g.scale(size, size);
@@ -661,6 +747,52 @@ function plopTendril(g, x, y, lw, tilt = 0, size = 1) {
   g.fillStyle = PAL.sage; g.fill(leaf);
   g.lineWidth = Math.max(3, lw * 0.6); g.strokeStyle = INK; g.stroke(leaf);
   g.restore();
+}
+
+// Oats showing in a porridge plop (colours.oats), scattered as the seeds are, clipped to its body by the caller.
+const PLOP_OAT_SPOTS = [[48, 112, 0.5], [96, 106, -0.6], [122, 116, 0.9], [74, 84, -0.2], [104, 80, 0.7], [36, 102, -1], [64, 120, 1.2], [88, 60, 0.2]];
+function plopOats(g, scale = 1, dx = 0, dy = 0) {
+  g.save(); g.scale(scale, scale); g.translate(dx, dy);
+  porridgeOats(g, PLOP_OAT_SPOTS, 1.1);
+  g.restore();
+}
+
+// Golden syrup drizzled over a porridge plop's peak (colours.syrup): a glossy amber pour over the tip and down one
+// side in a drip, a shine on it, inked thinly. Like the seedling, drawn on top, so it reads by its shape.
+function plopSyrup(g, x, y, lw, tilt = 0, size = 1) {
+  g.save(); g.translate(x, y); g.rotate(tilt); g.scale(size, size);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const pour = path('M -16 8 C -14 -4 -4 -10 4 -10 C 14 -10 20 -2 18 8 C 17 16 19 26 14 30 C 9 33 7 26 8 18 C 2 16 -6 16 -12 14 C -16 13 -17 11 -16 8 Z');
+  g.fillStyle = PORRIDGE.syrup; g.fill(pour);
+  g.lineWidth = Math.max(2.5, lw * 0.45); g.strokeStyle = INK; g.stroke(pour);
+  g.fillStyle = PORRIDGE.syrupLight; g.beginPath(); g.ellipse(-2, -4, 7, 2.4, -0.3, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+
+// A porridge plop stuck to the side of a wall (its wall frame, colours.clings: GAME.md section 27), seen side on: the
+// wall is on its left at x 80, and it sticks out to the right as a lumpy little shelf, its flat top at y 60 (a bird
+// stands on it), sagging underneath in lobes with two drips hanging, oats in it, syrup on its top and its face looking
+// out, a bit surprised to be there. Inked all round, its wall side too (the wall's its own cut-out).
+function drawPlopCling(g, lw, colours) {
+  const k = lw / 9;
+  const body = path('M 80 56 L 80 108 C 88 112 96 106 100 100 C 108 108 120 106 124 96 C 136 96 146 86 144 74 C 150 66 146 56 136 56 Z');
+  const drips = [path('M 92 104 L 92 118 C 92 126 102 126 102 118 L 102 102 Z'), path('M 128 92 L 128 100 C 128 106 135 106 135 100 L 135 90 Z')];
+  g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = lw * 1.5;
+  for (const p of [body, ...drips]) g.stroke(p);
+  g.fillStyle = colours.body;
+  for (const p of [body, ...drips]) g.fill(p);
+  g.save(); g.clip(body);
+  g.fillStyle = colours.halo; g.fill(path('M 80 56 L 140 56 C 144 66 138 76 124 78 C 110 80 94 76 80 80 Z'));
+  g.fillStyle = colours.cap; g.fill(path('M 80 56 L 130 56 C 132 62 124 66 112 66 C 100 66 90 64 80 66 Z'));
+  if (colours.oats) porridgeOats(g, [[96, 90, 0.4], [118, 84, -0.6], [132, 70, 1], [106, 98, -0.2]], 1.1);
+  g.restore();
+  // its top edge, flat where a bird stands, and the syrup run along it and over the end
+  if (colours.syrup) {
+    const s = path('M 84 56 C 100 52 122 52 138 56 C 146 60 146 70 140 74 C 136 78 134 70 134 64 C 118 62 100 62 86 62 C 80 62 80 58 84 56 Z');
+    g.fillStyle = PORRIDGE.syrup; g.fill(s); g.lineWidth = Math.max(2.5, lw * 0.45); g.strokeStyle = INK; g.stroke(s);
+    g.fillStyle = PORRIDGE.syrupLight; g.beginPath(); g.ellipse(108, 56, 12, 2, 0, 0, Math.PI * 2); g.fill();
+  }
+  plopFace(g, 114, 82, k, { spread: 10, eye: 6, look: [2, 0], mouth: 'o' });
 }
 
 // A jelly plop's gloss (colours.gloss): a white shine streaked down its left shoulder and a dot beside it, as on
@@ -871,6 +1003,7 @@ export function drawPlopFrame(g, frame, lw = 9, colours = PLOP) {
     plopSprout(g, colours, 82, 103, lw, -0.2, 0.85);
     return;
   }
+  if (frame === 'wall' && colours.clings) return drawPlopCling(g, lw, colours);
   if (frame === 'wall') {
     // face on, stuck where it hit: a ring of rounded lobes about its middle, two drips running down, the pale
     // cap where it hit hardest. The drips are joined to it (inked behind, filled over), so it's all one shape.

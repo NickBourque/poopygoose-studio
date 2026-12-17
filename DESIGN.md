@@ -757,6 +757,39 @@ Poopy Goose) are the template for the game's look.
   bows on its tail), on a thin ink string pegged in the ground. A wicker **hamper** with gingham under its lid, and a
   round **barbecue** with three wobbles of heat in `orangeLight` rising off it (its warm air lifts a glide). Drawn by
   the game repo's `Tools/ArtExport/props.html`; for now only in the sandbox.
+- **The Village (game, world 3; decided 2026-12-17, first pieces drawn):** GAME.md section 27. **Dusk into night**, as
+  section 12's table in GAME.md has it: dusk a lilac backdrop fading to orange near the ground, a half-set sun and the
+  first stars, the cut-outs dimmer and a little purple; night deep navy paper, a cut-out moon on a string, punched-out
+  paper stars, the cut-outs blue-grey at about two-thirds bright. **Lit things stay at full brightness** under the
+  tint, and their light is **warm yellow** (`#FFC56B`, sunny), never orange, which still means "you can use this":
+  lit windows are cut-out holes with yellow tissue behind and a curtain; a street lamp throws a soft flat yellow pool on
+  the ground and a cone of pale tissue under it. Its light rain is the park's paper teardrops, thinner and fewer, with
+  puddles holding the lamp light. **Pop-ups** (the world's mechanic) are card pieces with **dashed score lines** where
+  they fold, so a flat one reads as a pop-up before it moves; their **pull tabs** are orange, linked to the pop-up by a
+  dashed line, and they stand up with a papery thwip in 0.35 s after a creak and a quiver. The village: cottages in
+  brick and whitewash with slate and thatch, a high street (a bakery, a sweet shop, a pub), the church on the green,
+  garden walls, picket fences, washing lines, street lamps, a red post box and phone box, allotments, and the woods.
+  Its regulars: **Mrs. Pettifer**, the Neighbourhood Watch, an old lady at her lit window with binoculars, a whistle
+  and a notebook, and her notices on the lamp posts ("A GOOSE was seen in the high street.", "AGAIN.", "With a DUCK.
+  In UNIFORM."); and **Marmalade**, a big ginger cat on walls and roofs, never scary. Its map board pops up, each
+  level's buildings folding up off it as its sticker is reached.
+  **First pieces drawn (2026-12-17, the game's sandbox):** in the game's `Tools/ArtExport/props.html`.
+  **Porridge** (`PORRIDGE` in `site/paper-art.js`: oat cream `#D8C08E`, pale `#FBF4E2`, deep `#B89A63`, oat flecks
+  `#A8884F`, a golden syrup swirl `#E8A73A`): a white bowl with a blue band and a spoon standing in it, a dollop (the
+  HUD's stomach), and the bowl scraped clean with the spoon across it. Its plop is the oat cream with oat flecks and a
+  syrup swirl on its cap; frame 4 (the wall frame, unused by other plops) is **the cling**, the plop slapped against a
+  wall on its left, a shelf on top and drips under, mirrored for a wall on the right. The goose holds a dollop in
+  his bill eating it (`bite-porridge`, 3/4 head: the dollop with its syrup and a gloopy string). **Pop-ups** are
+  card (`#F2E4CC`, deeper `#E3D0AE`) with dashed score lines (ink at 60%, 18 on 14 off): the **pull tab** an orange card
+  tongue with a thumb hole out of a dark slot, pulled down to `orangeDark`; **stairs** of three card steps with wood
+  treads; a **footbridge** in two halves, planks on posts with a rope rail, standing up on their banks like
+  drawbridges when folded; a **cottage front**, whitewash with a little brick showing, thatch (`#D9B26A`, its straws
+  `#B98F48`) with a flat ridge, a brick chimney, a sage door under a porch canopy and windows with window boxes. A
+  **street lamp** in dark green iron (`#3E4A48`). **Lit** pieces are separate sheets laid over their art and exempt from
+  the night's tint: the lamp's glass and the cottage's window panes in `#FFD978` with a pale `#FFEFB8` glint, the
+  moon (`#FFF6D8`, soft craters `#EFE2B8`, on its string) and the stars (`#FFF3C4`), which hang far out behind
+  everything. The night tints the ground's grass and card too. The lamp pools, curtains and the rain's thinner drops
+  are still to draw.
 - **Giving up (game):** GAME.md section 5. Holding give up (about a second), a bird **scrunches himself into a ball of
   paper**, eyes squeezed shut, in three steps: a third of the way (his own drawing pulled in towards the ball,
   twisting a little, crinkled and creased), two thirds (mostly wrapped up in the ball already, only his head and feet
