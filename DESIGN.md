@@ -774,6 +774,30 @@ Poopy Goose) are the template for the game's look.
   and down to the flag in 0.55 s. In co-op the bin pops up near the bird still playing and he rises up out of it in his
   bubble instead. The bin folds back down flat (0.3 s) once he's out. Drawn by the game repo's
   `Tools/ArtExport/giving-up.html`; Phil D. Bin, who does the binning, is in section 8.
+- **The Village's pop-up folds and its night (game, GAME.md section 27; built in the sandbox's Village Lane first, for
+  Nick to judge):** the village is **built like a pop-up book**. **A pull tab** is orange card (`#FE8920`, its underside
+  `#E06A10`): orange is "you can use this", and in the dark it's what you look for. Its end is rounded, "PULL" in white
+  Baloo 2 and a white arrow the way it pulls; a plain orange strip (inked along its edges only, stretched to fit) runs
+  back to its slit, cut 0.12 m up in a little cream card block (`#F6F1E7`) on the ground, printed with **the tab's
+  symbol** (a star, circle, diamond or heart). The fold it works carries the same symbol, so it's plain which tab works
+  which. **A fold** lies back flat on its page (the ground, or a ditch's bottom), turned away from us, and stands up as
+  its tab comes out; the creases where its card folds are **dashed in faint ink** (`rgba(72,35,25,0.45)`, dashes 18 on 14),
+  so it reads as a pop-up standing or lying. Folds so far: **fold-out stairs** (three coursed stone steps, `#E2DED5` with
+  paler treads `#F1EEE8`, rising to the left), **a pop-up cottage front** (a flat-topped terraced cottage: cream walls
+  `#EED9BE`, brick chimney stacks with terracotta pots, a green door `#5E8A68` with a fanlight, blue-grey panes `#9FB3C2`
+  in white frames, and a brown window box of geraniums under one upstairs window), **a footbridge** rising out of a
+  ditch (a 13 m stone arch, its voussoirs drawn round it, a low coped wall along its deck) and **a shop's awning** that
+  slides out of its wall (red `#D9534A` and cream stripes, a scalloped valance). **Dusk and night come on along the
+  lane** as the afternoon did on the hill: from the golden afternoon the backdrop goes lilac (`#C7B3D4`) with the
+  cut-outs dimmer and a little purple (tint `#DBC9E6`) and the golden sun setting, then deep navy (`#21304A`) with the
+  cut-outs blue-grey at about two-thirds bright (tint `#99A6CC`); the card sides of the ground dim with the light and
+  the grass with the tint. **Lit things keep their full brightness** at dusk and night, drawn as frames of their own
+  laid over their owner: a cottage's panes glowing butter yellow (`#FFE6A0`, deeper `#FFC861` at their foot), a
+  **streetlamp**'s glass (a black iron post `#3E4650`, 3.2 m, its lantern's glass glowing with a pale heart
+  `#FFF7DC`) and **its light on the lane**, a warm pale oval laid flat (`#FFF1C4`, `#FFF8E2` in the middle), as the
+  keeper's sight was. Once night's half come on, **the moon** hangs on its thread (a butter crescent `#FFF2B8` with a
+  few faint craters) and **punched-out paper stars** (`#FFF6CF`) hang far back. Drawn in the game repo's
+  `Tools/ArtExport/props.html`. Not drawn yet: the birds holding a tab (they walk with it for now).
 - **The map (game):** GAME.md section 20: each world is a **paper board game** lying flat, seen from 40° down (the one
   place the camera isn't at 18°), on thick card like a level's banks. The Pond's is 26 x 14 m: a `paper` margin, an ink
   frame with round corners, sage printed with paler mown patches and tufts, and the pond **seen from above** (a
