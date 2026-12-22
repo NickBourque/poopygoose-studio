@@ -798,6 +798,23 @@ Poopy Goose) are the template for the game's look.
   keeper's sight was. Once night's half come on, **the moon** hangs on its thread (a butter crescent `#FFF2B8` with a
   few faint craters) and **punched-out paper stars** (`#FFF6CF`) hang far back. Drawn in the game repo's
   `Tools/ArtExport/props.html`. Not drawn yet: the birds holding a tab (they walk with it for now).
+- **The Village's people and the uniform (game, GAME.md section 27; built in the sandbox and the Preview first, for Nick
+  to judge):** the people are drawn as the park's keepers are (ink outline, small dot eyes, a plain round nose), 2.4 m
+  tall, turned 3/4 the way they walk. **Villagers:** a man in a moss flat cap (`#7F8B6A`), a long tan coat (`#B08A5E`) and
+  a rust scarf (`#C46A4E`), with a grey moustache; a woman in a spotted mustard headscarf (`#E3A94F`) and a plum coat
+  (`#8E6C8A`). Their looks: two steps of a stroll, standing, a nod with the eyes shut, suspicious (leaning in, squinting,
+  a hand to the chin), shooing (both hands flapping low, elbows bent: **no arm held out straight and raised**) and guilty
+  (bolt upright, eyes wide, hands behind the back, a bead of sweat). What they say pops up in a white bubble ("Evening.",
+  "Shoo!"), and suspicion is **a "?" on a stick**, a round cream card; all kept at full brightness at night. **Light on the
+  ground is what people see by**, as the keeper's sight was: `#FFF1C4` with `#FFF8E2` in the middle and a dashed
+  `#E9B85C` line just inside its edge. A torch's is a 4 m wedge along the lane; a window's is a pool widening towards us.
+  **The curtain-twitcher** is only ever **a soft amber shadow behind lace** (`#C08F4F` on the window's `#FFE6A0`), in clean
+  profile: smooth hair in a bun with a needle through it, a small nose, one thin glint of her spectacles. Never a dark
+  face, and no eyes. Her lace twitches (fingers round its edge), she leans in, she raps on the glass; steamed up, the
+  window goes pale grey-white with drips. Her **notes** are cream card in plain Nunito, propped in the next window.
+  Out of the bag, **the binoculars** hang on a strap at a bird's chest and come up to its eyes, lenses to us; **the
+  whistle** (brass, `#E3B04B`) hangs on a cord and is blown at the bill, its noise three or four ink strokes. Drawn in the
+  game repo's `Tools/ArtExport/props.html`. Not drawn yet: the birds' wings holding them.
 - **The map (game):** GAME.md section 20: each world is a **paper board game** lying flat, seen from 40° down (the one
   place the camera isn't at 18°), on thick card like a level's banks. The Pond's is 26 x 14 m: a `paper` margin, an ink
   frame with round corners, sage printed with paler mown patches and tufts, and the pond **seen from above** (a
