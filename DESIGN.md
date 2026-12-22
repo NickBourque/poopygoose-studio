@@ -383,6 +383,15 @@ Poopy Goose) are the template for the game's look.
   quivers back up**: flat to 40% of its height for 0.06s, then wobbling back past sitting and down to it (16 rad/s,
   dying away over 0.8s), slower and longer than a plop settling, so it reads as jelly; a jumped bounce squashes it
   flatter (to 20%).
+- **Porridge (game):** The Village's food (GAME.md section 27), thick, its plop the one that sticks. (`PORRIDGE`,
+  `drawPorridgeBowl` in `site/paper-art.js`: oat grey-beige `#C9B89C`, lighter `#E0D3BC`, deeper `#A8957A`, pale oats
+  `#F6EFE0`.) It comes in a white bowl with two blue stripes (`#6E93B5`), in one of four states told apart by shape: **just
+  right**, a soft peak and one curl of steam; **too hot**, bubbling over the brim under three; **too cold**, sunk, its
+  wrinkled skin slid over the rim; and scraped **empty**. In his stomach on the HUD it's a lump (`drawPorridgeLump`). Its
+  plop is the same beige, flecked with oats, with **a wooden spoon stood up in it** (`#B98A5A`): its shape mark. Stuck to a
+  wall it's drawn side on, **a thick shelf** flat on top, smeared up the wall and running down it. Its time nearly up it
+  sags, tipping away from the wall over 0.75 s, then drops off, turning. Too hot, a red **"!"** on a round cream card pops
+  up over him.
 - **Blueberries (game):** The Picnic Park's food that makes purple plops (GAME.md section 23), which roll (the Plop
   row above; a scone's plops are plain). A blueberry bush about 1.1 m across (`BLUEBERRIES` in
   `site/paper-art.js`): a mound of small leaves, `#5E8452` underneath and `#7FA36E` over it, one ink outline round
@@ -818,6 +827,18 @@ Poopy Goose) are the template for the game's look.
   Out of the bag, **the binoculars** hang on a strap at a bird's chest and come up to its eyes, lenses to us; **the
   whistle** (brass, `#E3B04B`) hangs on a cord and is blown at the bill, its noise three or four ink strokes. Drawn in the
   game repo's `Tools/ArtExport/props.html`. Not drawn yet: the birds' wings holding them.
+- **The Village's porridge and cat (game, GAME.md section 27; built in the sandbox and the Preview first, for Nick to
+  judge):** **the cat** is big, long and ginger (`#E8944A`, stripes `#C96F2C`), with a white muzzle, paws and tail tip,
+  pink ears and green eyes (`#9CC25B`), his head turned to us. He's drawn to be bored, never fierce: **no claws, no teeth, no
+  hiss**. Asleep he lies along his wall, his back flat enough to stand on, tail and one paw hanging down it. His tell is
+  the tail flicking from side to side, five times a second, with **one eye half open**. The swipe is one long lazy arm down
+  over the edge, pink pads showing, his eyes half shut, very pleased with himself. Something rolling and his eyes go huge:
+  a wiggle with his bottom up, a run in two frames (stretched, gathered), and then on his back with all four paws in the
+  air. Walked on, he gives 8%. **The wool** is a red ball (`#D9534A`) out of a wicker knitting basket with blue-topped
+  needles; it turns as it rolls, shrinks by a quarter as it unwinds, and leaves a red strand along the lane. **The garden
+  wall** is grey stone blocks (`#AFA79B`, so a ginger cat shows up on it) under pale flat coping, mossy, with ivy. **The
+  cottage kitchens** are cream render under thatch (`#D9B36C`), a low wide window, lit, over a deep stone sill. Drawn in
+  the game repo's `Tools/ArtExport/props.html`.
 - **The map (game):** GAME.md section 20: each world is a **paper board game** lying flat, seen from 40° down (the one
   place the camera isn't at 18°), on thick card like a level's banks. The Pond's is 26 x 14 m: a `paper` margin, an ink
   frame with round corners, sage printed with paler mown patches and tufts, and the pond **seen from above** (a
@@ -983,7 +1004,9 @@ These rules are fixed. Changing them needs the creator's sign-off.
   lighter flute `#F28A8E`, a white shine `#FFF6F2`) bulging out above and below it, wobble lines beside it and two red
   droplets flying off; the plate stays behind on the ground. A beakful of blueberries (game) he munches like a
   scone, his bill clamped on five plump blueberries bulging out of it (each with its bloom shine and crown) and two
-  flying off, then chews; the bush stays behind, picked. Bill's blueberry scone
+  flying off, then chews; the bush stays behind, picked. Porridge (game) he takes in two big gulps, a thick beige dollop
+  clamped in his bill and drooping off it in two fat drips; the bowl stays behind, empty. From a bowl that's too hot he
+  comes straight back out with his bill wide open; one that's too cold he pokes, and leaves. Bill's blueberry scone
   (game) is eaten like the slice was, but what he bites off is a craggy chunk of scone (scone bake `#E2A55C`, a
   paler torn end `#F6DDAA`, a blueberry or two in it) with scone crumbs and a blueberry flying off. A can of beans
   (game) he grabs by its top end, the can sticking straight out of his bill along it; biting it he **cracks it open**

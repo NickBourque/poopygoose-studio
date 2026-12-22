@@ -458,6 +458,81 @@ export const JELLY = {
   cherry: '#9A1832', cherryShine: '#F5B9BF', plate: '#FFFDF8', plateWell: '#F1E9DE', plateCrimp: '#D9CCBB',
 };
 
+// Porridge (GAME.md section 27), the food and its colours: oat grey-beige with paler and deeper oats in it, in a blue
+// and white striped bowl, a wooden spoon. The game's bowls, the goose's bite and the porridge plop all use these.
+export const PORRIDGE = {
+  body: '#C9B89C', light: '#E0D3BC', pale: '#F6EFE0', deep: '#A8957A', skin: '#D9C9A6',
+  bowl: '#FFFDF8', stripe: '#6E93B5', bowlDeep: '#DDD3C4', spoon: '#B98A5A', spoonLight: '#D9B07F',
+};
+
+// A bowl standing with its foot's middle at (cx, bottom), w across its rim. What's in it: 'right' (a soft peak and a curl
+// of steam), 'hot' (bubbling over the brim, a lot of steam), 'cold' (sunk, with a wrinkled skin) or 'empty' (scraped).
+export function drawPorridgeBowl(g, cx, bottom, { w = 100, lw = 5, state = 'right' } = {}) {
+  const s = w / 100;
+  g.save(); g.translate(cx, bottom); g.scale(s, s);
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  const ink = (p, fill, width = lw / s) => { if (fill) { g.fillStyle = fill; g.fill(p); } g.strokeStyle = INK; g.lineWidth = width; g.stroke(p); };
+  // steam, behind, in fat paper curls
+  const steam = (x, y, size, flip = 1) => {
+    const curl = path('M 0 0 C -12 -10 12 -20 0 -32 C -8 -41 6 -48 2 -56');
+    g.save(); g.translate(x, y); g.scale(size * flip, size);
+    g.strokeStyle = INK; g.lineWidth = 13; g.stroke(curl);
+    g.strokeStyle = '#FFFFFF'; g.lineWidth = 7; g.stroke(curl);
+    g.restore();
+  };
+  if (state === 'right') steam(4, -66, 0.62);
+  if (state === 'hot') { steam(-28, -68, 0.85, -1); steam(2, -76, 1.05); steam(30, -68, 0.85); }
+  // the back of the rim and the inside
+  ink(path('M -50 -48 C -50 -60 50 -60 50 -48 C 50 -36 -50 -36 -50 -48 Z'), state === 'empty' ? PORRIDGE.bowlDeep : PORRIDGE.body);
+  if (state === 'empty') {
+    g.fillStyle = PORRIDGE.body; g.fill(path('M -34 -46 C -20 -52 4 -44 20 -50 C 34 -52 38 -44 24 -42 C 4 -38 -28 -40 -34 -46 Z'));
+  }
+  if (state === 'right') {
+    ink(path('M -44 -48 C -36 -62 -22 -58 -14 -66 C -6 -74 8 -72 14 -62 C 24 -62 38 -60 44 -48 C 30 -40 -30 -40 -44 -48 Z'), PORRIDGE.body);
+    g.fillStyle = PORRIDGE.light; g.fill(path('M -28 -52 C -18 -58 -10 -62 -2 -66 C 8 -64 8 -56 0 -54 C -10 -50 -20 -48 -28 -52 Z'));
+  }
+  if (state === 'hot') {
+    ink(path('M -48 -46 C -52 -58 -38 -66 -30 -58 C -28 -72 -8 -74 -4 -62 C 2 -78 24 -74 24 -60 C 34 -68 50 -60 48 -46 C 34 -38 -34 -38 -48 -46 Z'), PORRIDGE.body);
+    for (const [x, y, r] of [[-26, -56, 7], [2, -60, 9], [30, -56, 6]]) ink(path(`M ${x - r} ${y} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0`), PORRIDGE.pale, 3);
+  }
+  if (state === 'cold') {
+    ink(path('M -46 -47 C -40 -60 -14 -56 0 -58 C 18 -60 42 -58 46 -47 C 34 -38 -34 -38 -46 -47 Z'), PORRIDGE.skin, 4);
+    g.strokeStyle = PORRIDGE.deep; g.lineWidth = 3;
+    g.stroke(path('M -30 -50 q 6 -6 12 0 t 12 0 t 12 0 t 12 0 t 12 0 M -18 -44 q 6 -4 12 0 t 12 0 t 12 0'));
+  }
+  // the bowl's front
+  const front = path('M -50 -48 C -48 -20 -32 -8 -20 -6 L -20 0 L 20 0 L 20 -6 C 32 -8 48 -20 50 -48 C 40 -37 -40 -37 -50 -48 Z');
+  g.fillStyle = PORRIDGE.bowl; g.fill(front);
+  g.save(); g.clip(front);
+  g.strokeStyle = PORRIDGE.stripe; g.lineWidth = 6;
+  g.stroke(path('M -52 -33 C -34 -21 34 -21 52 -33 M -48 -20 C -30 -10 30 -10 48 -20'));
+  g.fillStyle = 'rgba(80,60,40,0.10)'; g.fillRect(18, -60, 40, 62);
+  g.restore();
+  ink(front);
+  if (state === 'hot') ink(path('M -40 -42 C -42 -34 -40 -24 -34 -24 C -28 -24 -28 -34 -26 -40 Z'), PORRIDGE.body, 3.5);
+  // cold: the skin's slid over the rim in a wrinkled flap; empty: a dribble left on the rim
+  if (state === 'cold') {
+    ink(path('M -4 -40 C 8 -38 24 -40 36 -44 C 40 -32 38 -20 30 -18 C 24 -16 22 -24 16 -22 C 8 -19 -4 -26 -4 -40 Z'), PORRIDGE.skin, 4);
+    g.strokeStyle = PORRIDGE.deep; g.lineWidth = 2.5; g.stroke(path('M 6 -34 q 1 5 5 6 M 26 -36 q 2 6 1 11'));
+  }
+  if (state === 'empty') ink(path('M 24 -40 C 24 -32 25 -28 29 -28 C 33 -28 34 -34 34 -42 Z'), PORRIDGE.body, 3);
+  g.restore();
+}
+
+// A lump of porridge on its own, its middle at (cx, cy), r across (half): what's in the goose's stomach on the HUD.
+export function drawPorridgeLump(g, cx, cy, { r = 34, lw = 5 } = {}) {
+  g.save(); g.translate(cx, cy); g.scale(r / 40, r / 40); g.lineJoin = 'round'; g.lineCap = 'round';
+  const p = path('M -40 20 C -50 4 -36 -10 -26 -8 C -26 -28 -4 -34 6 -24 C 20 -34 36 -20 32 -6 C 46 -4 48 18 38 24 C 24 34 -26 34 -40 20 Z');
+  g.fillStyle = PORRIDGE.body; g.fill(p);
+  g.save(); g.clip(p);
+  g.fillStyle = PORRIDGE.deep; g.beginPath(); g.ellipse(4, 30, 42, 11, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = PORRIDGE.light; g.beginPath(); g.ellipse(-4, -10, 20, 11, -0.3, 0, Math.PI * 2); g.fill();
+  g.fillStyle = PORRIDGE.pale; for (const [x, y] of [[-20, 8], [16, 2], [2, 14], [28, 12], [-6, -14]]) { g.beginPath(); g.ellipse(x, y, 4.5, 2.6, x, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+  g.strokeStyle = INK; g.lineWidth = lw * 40 / r; g.stroke(p);
+  g.restore();
+}
+
 // A white paper plate seen nearly edge on, its bottom's middle at (cx, bottom): a shallow oval with a crimped rim,
 // the well inside it a shade darker. w is its width, lw its ink.
 export function drawPaperPlate(g, cx, bottom, { w = 110, lw = 5 } = {}) {
@@ -594,6 +669,9 @@ export const PLOP_FOODS = {
   // Jelly (GAME.md section 23): a glossy raspberry red, a white shine on its shoulder, and a glacé cherry sitting on
   // its peak like a pudding's: it's the bouncy one (a trampoline), and the cherry says "pudding" at a glance.
   jelly: { body: JELLY.body, halo: JELLY.light, cap: JELLY.pale, gloss: true, cherry: true },
+  // Porridge (GAME.md section 27): a grey-beige, thick with oats, and a wooden spoon stood up in it: it's the one that
+  // sticks. Its wall frame is a ledge out from a wall on its left, side on, to stand on (thick).
+  porridge: { body: PORRIDGE.body, halo: PORRIDGE.light, cap: PORRIDGE.pale, thick: true, spoon: true },
 };
 
 // Sunflower seeds showing in a plop whose colours have them (colours.seeds): little dark teardrops with a pale
@@ -604,6 +682,7 @@ const PLOP_SEED_SPOTS = [[46, 112, 0.4], [70, 98, -0.6], [100, 108, 0.9], [122, 
 function plopSeeds(g, colours, scale = 1, dx = 0, dy = 0) {
   if (colours.beans) return plopBeans(g, colours, scale, dx, dy);
   if (colours.gloss) return plopGloss(g, scale, dx, dy);
+  if (colours.thick) return plopOats(g, scale, dx, dy);
   if (!colours.seeds) return;
   g.save(); g.scale(scale, scale); g.translate(dx, dy);
   for (const [x, y, rot] of PLOP_SEED_SPOTS) {
@@ -622,6 +701,7 @@ function plopSprout(g, colours, x, y, lw, tilt = 0, size = 1) {
   if (colours.tendril) return plopTendril(g, x, y, lw, tilt, size);
   if (colours.cherry) return plopCherry(g, x, y, lw, tilt, size);
   if (colours.crown) return plopCrown(g, x, y, lw, tilt, size);
+  if (colours.spoon) return plopSpoon(g, x, y, lw, tilt, size);
   if (!colours.sprout) return;
   g.save(); g.translate(x, y); g.rotate(tilt); g.scale(size, size);
   g.lineCap = 'round'; g.lineJoin = 'round';
@@ -671,6 +751,34 @@ function plopGloss(g, scale = 1, dx = 0, dy = 0) {
   g.beginPath(); g.ellipse(48, 100, 12, 4.5, -0.75, 0, Math.PI * 2); g.fill();
   g.beginPath(); g.arc(38, 112, 3.2, 0, Math.PI * 2); g.fill();
   g.beginPath(); g.ellipse(72, 66, 7, 3, -1.1, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+
+// A wooden spoon stood up in a porridge plop's peak (colours.spoon), handle in, its bowl in the air, inked. Like the
+// seedling, drawn on top, so it reads by its shape.
+function plopSpoon(g, x, y, lw, tilt = 0, size = 1) {
+  // it's tall: smaller where it would stick out of the frame (falling), and to one side of a flattened plop's face
+  if (y > 0) size = Math.min(size, (y + 14) / 42);
+  if (y > 80) { x += 30; size = Math.max(size, 0.95); }
+  g.save(); g.translate(x, y); g.rotate(tilt); g.scale(size, size);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const handle = path('M 0 8 L 0 -20');
+  g.strokeStyle = INK; g.lineWidth = 9.5; g.stroke(handle);
+  g.strokeStyle = PORRIDGE.spoon; g.lineWidth = 5; g.stroke(handle);
+  const bowl = path('M 0 -15 C -9 -17 -12 -28 -8 -36 C -5 -42 5 -42 8 -36 C 12 -28 9 -17 0 -15 Z');
+  g.fillStyle = PORRIDGE.spoon; g.fill(bowl);
+  g.fillStyle = PORRIDGE.spoonLight; g.beginPath(); g.ellipse(0, -29, 4.4, 7.4, 0, 0, Math.PI * 2); g.fill();
+  g.lineWidth = Math.max(3, lw * 0.6); g.strokeStyle = INK; g.stroke(bowl);
+  g.restore();
+}
+
+// Oats showing in porridge (colours.thick): little pale flakes and a few deeper ones, scattered as the seeds are.
+function plopOats(g, scale = 1, dx = 0, dy = 0) {
+  g.save(); g.scale(scale, scale); g.translate(dx, dy);
+  for (const [i, [x, y, rot]] of PLOP_SEED_SPOTS.entries()) {
+    g.fillStyle = i % 3 ? PORRIDGE.pale : PORRIDGE.deep;
+    g.beginPath(); g.ellipse(x, y, 4.6, 2.7, rot, 0, Math.PI * 2); g.fill();
+  }
   g.restore();
 }
 
@@ -869,6 +977,17 @@ export function drawPlopFrame(g, frame, lw = 9, colours = PLOP) {
     plopDrops(g, lw, colours, [[8, 78, 5], [46, 64, 4], [90, 56, 3.5], [124, 58, 5], [160, 82, 4]]);
     plopFace(g, 80, 110, k, { spread: 14, eye: 6.5, mouth: 'dazed' });
     plopSprout(g, colours, 82, 103, lw, -0.2, 0.85);
+    return;
+  }
+  if (frame === 'wall' && colours.thick) {
+    // stuck to a wall on its left (x 20), side on: a thick shelf out from it, flat on top to stand on, smeared up the
+    // wall and running down it, sagging at its lip
+    plopBody(g, lw, colours,
+      path('M 20 20 C 25 22 27 32 38 33 L 122 34 C 140 34 146 48 140 60 C 137 70 126 68 122 76 C 118 88 106 90 98 83 C 92 78 84 82 82 90 C 78 104 62 104 56 96 C 50 92 44 98 42 108 C 39 122 27 128 20 126 Z'),
+      path('M 20 26 C 40 40 80 36 118 38 C 134 40 134 54 122 56 C 104 60 92 54 78 60 C 60 68 44 62 20 72 Z'),
+      path('M 30 34 C 60 34 90 34 116 37 C 126 39 124 46 114 46 C 90 49 60 45 32 50 Z'));
+    plopFace(g, 94, 60, k, { spread: 13, look: [1, 3], mouth: 'smile' });
+    plopSprout(g, colours, 52, 34, lw, -0.18, 1.1);
     return;
   }
   if (frame === 'wall') {
