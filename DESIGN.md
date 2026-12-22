@@ -839,6 +839,15 @@ Poopy Goose) are the template for the game's look.
   wall** is grey stone blocks (`#AFA79B`, so a ginger cat shows up on it) under pale flat coping, mossy, with ivy. **The
   cottage kitchens** are cream render under thatch (`#D9B36C`), a low wide window, lit, over a deep stone sill. Drawn in
   the game repo's `Tools/ArtExport/props.html`.
+- **Washing day and the lamps (game, GAME.md section 28; built in the sandbox and the Preview first, for Nick to judge):**
+  the washing hangs between two wooden props (`#B98A5A`) on cream rope (`#EFE4CC`): a big cream sheet with a blue stripe
+  down each side, brick-red buttoned long johns (`#D9705E`) and two odd socks (`#E3A94F`, `#8E6C8A`), on wooden dolly pegs
+  (`#E3B878`). It hangs straight in the calm, leans for the tell, and blows out along the line in a gust. **The peg bag** is
+  a fat bag striped cream and blue (`#7FA8C9`), pegs poking out of its mouth, on a flat wooden hanger 1.4 m wide with a brass
+  wheel (`#E3B04B`) that runs along a sloping line. **The greengrocer's crates**, two high, show red and green apples
+  between their slats. **A streetlamp comes on** with a stutter: a blink, dark again for a moment, then on, its pool of light
+  popping out over the lane. **A lamp's light never gets a bird seen, and has a plain ink edge**; light that people see by
+  (a torch, the curtain-twitcher's window) has the dashed one. Drawn in the game repo's `Tools/ArtExport/props.html`.
 - **The map (game):** GAME.md section 20: each world is a **paper board game** lying flat, seen from 40° down (the one
   place the camera isn't at 18°), on thick card like a level's banks. The Pond's is 26 x 14 m: a `paper` margin, an ink
   frame with round corners, sage printed with paler mown patches and tufts, and the pond **seen from above** (a
