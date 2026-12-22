@@ -795,8 +795,11 @@ Poopy Goose) are the template for the game's look.
   laid over their owner: a cottage's panes glowing butter yellow (`#FFE6A0`, deeper `#FFC861` at their foot), a
   **streetlamp**'s glass (a black iron post `#3E4650`, 3.2 m, its lantern's glass glowing with a pale heart
   `#FFF7DC`) and **its light on the lane**, a warm pale oval laid flat (`#FFF1C4`, `#FFF8E2` in the middle), as the
-  keeper's sight was. Once night's half come on, **the moon** hangs on its thread (a butter crescent `#FFF2B8` with a
-  few faint craters) and **punched-out paper stars** (`#FFF6CF`) hang far back. Drawn in the game repo's
+  keeper's sight was. Once night's half come on, **the moon** (a butter crescent `#FFF2B8` with a few faint craters)
+  and **punched-out paper stars** (`#FFF6CF`) hang far back, each on an ink thread that runs off the top of the screen.
+  **They never just appear: they drop in from above** (the moon in 0.8 s, then the stars in 0.6 s each, one after
+  another), are caught by their threads with a small bounce, and swing in from alternate sides (7 to 10°), settling over
+  about 4 s to a slight sway. As it gets light they're whisked back up. Drawn in the game repo's
   `Tools/ArtExport/props.html`. Not drawn yet: the birds holding a tab (they walk with it for now).
 - **The Village's people and the uniform (game, GAME.md section 27; built in the sandbox and the Preview first, for Nick
   to judge):** the people are drawn as the park's keepers are (ink outline, small dot eyes, a plain round nose), 2.4 m
