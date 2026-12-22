@@ -848,6 +848,19 @@ Poopy Goose) are the template for the game's look.
   between their slats. **A streetlamp comes on** with a stutter: a blink, dark again for a moment, then on, its pool of light
   popping out over the lane. **A lamp's light never gets a bird seen, and has a plain ink edge**; light that people see by
   (a torch, the curtain-twitcher's window) has the dashed one. Drawn in the game repo's `Tools/ArtExport/props.html`.
+- **"Lighting-Up Time" laid out (game, GAME.md section 28):** The Village's level 1. **The parish council's signs** are cream card
+  (`#FFF6E2`) with near-black lettering (`#2B2622`) and a thin black line round the edge, on a white post, always polite;
+  the back's what the council thinks. **The town crier**, its statue, is the Head Keeper's bronze on the usual plinth: a
+  round man in a tricorn braided in gilt, a long coat and buckled shoes, facing left, head back, eyes shut with the
+  effort and mouth wide open to the sky, a gilt bell held low. The goo goes **in his mouth**, and his eyes pop. **Buildings
+  you climb over** are a front laid flat on the block's near side, edge to edge with no sticker border: the greengrocer's
+  in blush with white quoins and a green board ("A. SPROUT & DAUGHTERS"), a row of baker, cobbler and post office in
+  butter, sage and pink, a plain cream house, and a brick garden wall with ivy. Shut shops hang a CLOSED card. **Buildings
+  to look at** stand back from the lane: three cottages (tile, slate and thatch, roses by the door), and far off the
+  village roofs and church, cut out with no haze so a dark sky shows round them. Every building's lit panes are a drawing
+  of their own over it (`#FFE6A0`, `#FFC861` below), and only some are lit. **A pillar box** (`#C93B33`) says NEXT Tuesday.
+  **The nest** is among geraniums (`#E0533F`, `#F08A96`) in a wooden window box, under a gable ("Mon repos") with green
+  shutters and a lit window, whose curtain twitches at the end. Drawn in the game repo's `Tools/ArtExport/props.html`.
 - **The map (game):** GAME.md section 20: each world is a **paper board game** lying flat, seen from 40° down (the one
   place the camera isn't at 18°), on thick card like a level's banks. The Pond's is 26 x 14 m: a `paper` margin, an ink
   frame with round corners, sage printed with paler mown patches and tufts, and the pond **seen from above** (a
