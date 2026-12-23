@@ -273,6 +273,16 @@ Poopy Goose) are the template for the game's look.
   colours. **The park keeper is only ever half seen,** until he's designed: a bottle-green peaked cap (`#2F5A45`, a
   darker band `#22443A`, a small gold badge, an ink peak) over two wide glaring eyes, brows down hard, peeking over a
   hedge, and a bottle-green sleeve with a darker cuff and a pale fist (`#F2C9A8`), curled fingers inked.
+- **The Village's storybook (game; passed by Nick).** The same again (`storybook-village.js`,
+  `storybook.html?book=village`), **in the evening**. The picture is drawn in its day colours on paper and a flat dusk
+  wash multiplied over it, a page later each time (`#E9DAE6`, `#D9CCE3`, `#C9C3E0`), so the sky stays pale enough for
+  ink words; whatever's lit (windows, lamps and their pools, the clock) goes on over the wash at full brightness, and
+  the birds take only a light one (`#EFE6F1`), so they stand out. Grass is greener (`#ABD08F`) so the lilac doesn't
+  grey it. The moon hangs small on its thread at the page's edge, where the sun would be, clear of the fold.
+  The birds are in their keepers' uniforms throughout. The bakery is seen **from inside**: warm striped wallpaper, crusty
+  slashed loaves (`#D98F45`, darker `#B96F30` base) on wooden shelves, the shop's name back to front on the glass, and
+  breath on it as a plain white oval. The church has a slate spire of round-ended tiles and a gold weathercock.
+  The curtain-twitcher is only ever her silhouette.
 - **The flock (game): Canada geese,** not copies of the goose, so he's the odd one out of his own flock: a black
   head and neck (`#2F2A27`) with a white chinstrap round the cheek and throat, a black bill and feet, a brown body
   (`#8C6E55`, lighter `#B39A80` below) with a darker folded wing (`#6F5643`) scalloped in the light brown, a pale
@@ -772,7 +782,7 @@ Poopy Goose) are the template for the game's look.
   Its regulars: **Mrs. Pettifer**, the Neighbourhood Watch, an old lady at her lit window with binoculars, a whistle
   and a notebook, and her notices on the lamp posts ("A GOOSE was seen in the high street.", "AGAIN.", "With a DUCK.
   In UNIFORM."); and **Marmalade**, a big ginger cat on walls and roofs, never scary. Its map board pops up, each
-  level's buildings folding up off it as its sticker is reached.
+  level's buildings folding up off it as its sticker is reached (drawn: see The map).
   **First pieces drawn (2026-12-17, the game's sandbox):** in the game's `Tools/ArtExport/props.html`.
   **Porridge** (`PORRIDGE` in `site/paper-art.js`: oat cream `#D8C08E`, pale `#FBF4E2`, deep `#B89A63`, oat flecks
   `#A8884F`, a golden syrup swirl `#E8A73A`): a white bowl with a blue band and a spoon standing in it, a dollop (the
@@ -831,7 +841,18 @@ Poopy Goose) are the template for the game's look.
   gingham picnic blankets, a clipped hedge along its far side, and the boating lake (a stone edge, water with a deeper
   middle, two paper boats, Neptune's round fountain in the middle). Its stickers are Blustery's kite on sky blue and
   Jelly on a Plate's jelly on pink. Each board ends in a fingerpost: The Pond's leads on to the park's, and the park's
-  starts at one back to The Pond. Drawn by the game repo's `Tools/ArtExport/map.html`.
+  starts at one back to The Pond. **The Village's board** is the same card **at dusk**: a lilac backdrop (`#C7B3D4`) and a
+  lilac tint (`#DBC9E6`) over everything but its lit things, so its grass is printed greener than sage (`#ABD08F`, paler
+  `#C9E4B2`) to stay green under it. A stream and a plank bridge, the high street as a wide lane (`#EFE3C4`, ink edged), rooftops
+  from above (tile `#C8775A`, slate `#7E8797`, thatch `#D9B26A`, the far slope shaded, a chimney and a skylight), the
+  green with its duck pond, allotments, and the woods in scalloped `#557A5E`. **Lit**, on a sheet of its own kept bright:
+  skylights, and flat pools of light (`#F6DE9C`, `#FFEDB9` in the middle) under the lamps, the bakery and Grandma's.
+  **Its buildings are pop-ups**, small and chunky with a sticker border, 1.8 to 4 m tall: cottages, the
+  greengrocer's, the church with its weathercock, the bakery with loaves in its lit windows, pines, and Grandma's thatched
+  cottage (somebody with ears in the window). They lie flat on their backs until their level's sticker flips, then fold up in
+  turn, 0.35 s each and 0.15 s apart, a little past standing and back. Its stickers are a lit streetlamp on lilac, the
+  porridge on pale blue, a CLOSED shop sign on terracotta and two eyes in the dark on navy. Drawn by the game repo's
+  `Tools/ArtExport/map.html`.
 
 ### Drawing new art (characters, props, scenery)
 
