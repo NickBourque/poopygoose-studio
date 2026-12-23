@@ -875,7 +875,14 @@ Poopy Goose) are the template for the game's look.
   gingham picnic blankets, a clipped hedge along its far side, and the boating lake (a stone edge, water with a deeper
   middle, two paper boats, Neptune's round fountain in the middle). Its stickers are Blustery's kite on sky blue and
   Jelly on a Plate's jelly on pink. Each board ends in a fingerpost: The Pond's leads on to the park's, and the park's
-  starts at one back to The Pond. Drawn by the game repo's `Tools/ArtExport/map.html`.
+  starts at one back to The Pond. **The Village's board** is the same card at **dusk**: blue-grey (`#8C93A6`) with a pale lilac
+  margin, on a lilac table. A mauve lane (`#C3B5BE`) crosses a stream at a ford and runs past hipped rooftops seen from above,
+  their dormers lit (`#FFE6A0`), into dark woods (`#56607C`). Light on the ground is a flat warm oval with a plain edge. Its
+  footprints are **cream** (`#FFF6DC`; mauve until they're walked). The board, stickers and footprints keep their own colours;
+  what stands on it takes the game's dusk tint, but for its lit windows: the church on its green, the shops, street lamps,
+  firs, and Grandma's thatched cottage deep in the woods, a red hood at the window. Its stickers are a lit street lamp on
+  lilac, a bowl of porridge on pink, a loaf on blue and two pairs of yellow eyes on navy. Its fingerposts say THE VILLAGE and
+  THE BIG SHOW. Drawn by the game repo's `Tools/ArtExport/map.html`.
 
 ### Drawing new art (characters, props, scenery)
 
